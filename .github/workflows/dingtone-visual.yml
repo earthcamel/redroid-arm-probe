@@ -1,0 +1,107 @@
+name: dingtone-visual
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - name: redroid（自愈重试 + host GPU 若有 DRI）
+        run: |
+          set +e
+          sudo modprobe binder_linux && echo MODPROBE_OK
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs && echo BINDERFS_OK
+          echo "=== DRI ==="; ls -l /dev/dri/ 2>/dev/null || echo NO_DRI
+          STARTED=0
+          for attempt in 1 2 3; do
+            echo "--- attempt $attempt ---"
+            sudo docker rm -f rd 2>/dev/null
+            rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+            if [ -d /dev/dri ] && [ "$attempt" = "1" ]; then
+              GPUMODE=host
+              sudo docker run -d --privileged --name rd \
+                -v /dev/binderfs:/dev/binderfs -v /dev/dri:/dev/dri \
+                -v /tmp/rd/data:/data -p 5555:5555 \
+                redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=host
+            else
+              GPUMODE=guest
+              sudo docker run -d --privileged --name rd \
+                -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+                redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+            fi
+            echo "gpu_mode=$GPUMODE"
+            for i in $(seq 1 9); do
+              sleep 10
+              st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+              echo "[$((i*10))s] '$st'"
+              if echo "$st" | grep -qi "Up"; then STARTED=1; break; fi
+              if echo "$st" | grep -qi "Exited"; then break; fi
+            done
+            if [ "$STARTED" = "1" ]; then echo "STARTED_OK"; break; fi
+            echo "=== attempt $attempt 失败, logs: ==="
+            sudo docker ps -a --format '{{.Names}} {{.Status}}'
+            sudo docker logs rd 2>&1 | tail -15
+          done
+          [ "$STARTED" = "1" ] || { echo FINAL_FAIL; exit 1; }
+          sudo docker ps
+
+      - name: 装 + 基线截图（launcher）
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 8
+          timeout 40 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 15 adb -s 127.0.0.1:5555 shell "getprop ro.product.cpu.abi; getprop ro.hardware.egl; getprop ro.opengles.version"
+          mkdir -p /tmp/shots
+          timeout 40 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/01_launcher.png
+          ls -l /tmp/shots/
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 240 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+
+      - name: 拉起 + 分秒取证 + 截图
+        run: |
+          set +e
+          timeout 20 adb -s 127.0.0.1:5555 root >/dev/null 2>&1
+          sleep 8
+          timeout 40 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 20 adb -s 127.0.0.1:5555 logcat -c
+          echo "=== am start ==="
+          timeout 30 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.WelcomeActivity 2>&1
+          for t in 5 10 20 30 45 60; do
+            sleep 5
+            p=$(timeout 12 adb -s 127.0.0.1:5555 shell "pidof me.dingtone.app.im" 2>/dev/null | tr -d '\r')
+            f=$(timeout 12 adb -s 127.0.0.1:5555 shell "dumpsys window | grep mCurrentFocus" 2>/dev/null | head -1 | sed 's/.*u0 //' | cut -c1-60)
+            echo "[${t}s] pid='$p' focus='$f'"
+          done
+          timeout 40 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/02_dingtone.png
+          ls -l /tmp/shots/
+          echo "=== 进程全量 ==="
+          timeout 15 adb -s 127.0.0.1:5555 shell "ps -A | grep -iE 'dingtone|zygote'" | head -10
+          echo "=== activity 记录 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "dumpsys activity activities | grep -iE 'dingtone|mResumedActivity'" | head -10
+          echo "=== dingtone 全量日志（不过滤）==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -i "dingtone" | tail -40
+          echo "=== 崩溃关键字 ==="
+          timeout 20 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "FATAL|AndroidRuntime|ANR in|died|kill" | tail -20
+
+      - name: 容器内视角
+        run: |
+          set +e
+          echo "=== docker logs 尾 80 ==="
+          sudo docker logs rd 2>&1 | tail -80
+          echo "=== 容器内 logcat: SurfaceFlinger/EGL ==="
+          sudo docker exec rd logcat -d -v brief 2>/dev/null | grep -iE "surfaceflinger|EGL|gralloc|composer" | tail -25
+
+      - name: 上传截图
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: /tmp/shots/*.png
+          if-no-files-found: warn
