@@ -1,0 +1,59 @@
+name: redroid-arm-probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - name: 环境
+        run: |
+          echo "=== uname ==="; uname -a
+          echo "=== cpu ==="; lscpu | head -12
+          echo "=== mem ==="; free -m
+          echo "=== kernel modules dir ==="
+          ls /lib/modules/$(uname -r)/kernel/drivers/android/ 2>/dev/null || echo "NO_ANDROID_DIR"
+          find /lib/modules/$(uname -r) -name 'binder*' 2>/dev/null | head -5 || true
+
+      - name: binder 直接试
+        run: |
+          set +e
+          sudo modprobe binder_linux && echo "BINDER_OK" || echo "BINDER_FAIL_$?"
+          ls -l /dev/binder* 2>/dev/null || echo "NO_DEV_BINDER"
+
+      - name: 装 modules-extra 再试
+        run: |
+          set +e
+          sudo apt-get update -qq
+          KREL=$(uname -r)
+          sudo apt-get install -y -qq "linux-modules-extra-${KREL}" 2>&1 | tail -3 || \
+            sudo apt-get install -y -qq linux-modules-extra-$(echo $KREL | cut -d- -f1-2) 2>&1 | tail -3
+          sudo depmod -a 2>/dev/null || true
+          sudo modprobe binder_linux && echo "BINDER_OK2" || echo "BINDER_FAIL2"
+          ls -l /dev/binder* 2>/dev/null || echo "NO_DEV_BINDER2"
+
+      - name: docker 现状
+        run: |
+          docker version --format '{{.Server.Version}}' 2>&1 || echo "NO_DOCKER"
+          docker info 2>&1 | grep -iE 'storage driver|cgroup|runtime' | head -5 || true
+
+      - name: 起 redroid（arm64 镜像）
+        run: |
+          set +e
+          mkdir -p /tmp/rd/data
+          sudo docker run -d --privileged --name rd \
+            -v /tmp/rd/data:/data \
+            -p 5555:5555 \
+            redroid/redroid:13.0.0_arm64-latest
+          echo "run_exit=$?"
+          sleep 30
+          echo "=== docker ps ==="; sudo docker ps -a | head -5
+          echo "=== logs ==="; sudo docker logs rd 2>&1 | tail -25
+          echo "=== adb 能连吗 ==="
+          sudo apt-get install -y -qq android-tools-adb 2>&1 | tail -2
+          adb connect 127.0.0.1:5555 2>&1 | head -3
+          sleep 5
+          adb devices
+          adb -s 127.0.0.1:5555 shell getprop ro.build.version.release 2>&1 | head -3
