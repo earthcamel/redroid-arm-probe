@@ -1,0 +1,62 @@
+name: dingtone-redroid8
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    steps:
+      - name: binderfs + redroid(swiftshader)
+        run: |
+          set +e
+          sudo modprobe binder_linux && echo MODPROBE_OK
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs && echo BINDERFS_OK
+          rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+          sudo docker rm -f rd 2>/dev/null
+          sudo docker run -d --privileged --name rd \
+            -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+            redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=swiftshader
+          for i in $(seq 1 12); do
+            sleep 10
+            st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+            echo "[$((i*10))s] $st"
+            echo "$st" | grep -qi "Up" && break
+          done
+          sudo docker ps -a | head -3
+
+      - name: 装（全程 timeout 保护）
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 6
+          timeout 30 adb -s 127.0.0.1:5555 wait-for-device
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 180 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+          timeout 20 adb -s 127.0.0.1:5555 root >/dev/null 2>&1
+          sleep 6
+          timeout 30 adb -s 127.0.0.1:5555 wait-for-device
+
+      - name: 拉起（不带 -W）+ 每 15 秒拍一次
+        run: |
+          set +e
+          timeout 20 adb -s 127.0.0.1:5555 logcat -c
+          echo "=== am start（20s 上限）==="
+          timeout 25 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.WelcomeActivity 2>&1 | head -6
+          echo "exit=$?"
+          for i in 1 2 3 4 5 6 7 8; do
+            sleep 15
+            f=$(timeout 12 adb -s 127.0.0.1:5555 shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1 | cut -c1-95)
+            p=$(timeout 12 adb -s 127.0.0.1:5555 shell ps -A 2>/dev/null | grep -c dingtone)
+            echo "[$((i*15))s] proc=$p | $f"
+          done
+          echo "=== 渲染/崩溃 ==="
+          timeout 20 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "flutter|libapp|EGL|GLES|SurfaceFlinger|RenderThread|swiftshader|gralloc|FATAL|ANR in" | tail -18
+          echo "=== UI 文字 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell uiautomator dump /sdcard/u.xml 2>&1 | tail -1
+          timeout 15 adb -s 127.0.0.1:5555 shell cat /sdcard/u.xml 2>/dev/null | grep -o 'text="[^"]*"' | sort -u | head -25
