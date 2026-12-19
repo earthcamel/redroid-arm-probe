@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# launch_robust.py — redroid 启动鲁棒化：校验 binderfs、失败打日志、多策略重试
+# launch_robust.py v2 — 先验 binder 模块（无模块立刻判本 runner 不可用），再五策略起 redroid
 import subprocess, time, sys
 
 def sh(cmd, t=180):
@@ -7,70 +7,93 @@ def sh(cmd, t=180):
         r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=t)
         return (r.stdout or "") + (r.stderr or "")
     except Exception as e:
-        return f"<timeout/err {e}>"
+        return f"<timeout {e}>"
 
-def show(tag, s, n=1200):
-    print(f"--- {tag} ---")
-    print((s or "").strip()[:n])
+def sec(t):
+    print(f"\n===== {t} =====", flush=True)
 
-print("### 1. binder 模块")
-show("modprobe", sh("sudo modprobe binder_linux 2>&1; lsmod | grep -c binder"))
-show("binderfs 目录", sh("ls /dev/binderfs 2>&1"))
+# ---------- 0. 环境体检 ----------
+sec("0. 内核 / binder 模块")
+print("uname:", sh("uname -r").strip(), flush=True)
+print("modprobe:", (sh("sudo modprobe binder_linux 2>&1 || true").strip() or "(静默)")[:200], flush=True)
+lsm = sh("lsmod | grep -i binder").strip()
+print("lsmod:", lsm or "(空)", flush=True)
+ko = sh("find /lib/modules/$(uname -r) -name 'binder*' 2>/dev/null | head -3").strip()
+print("ko 文件:", ko or "(无)", flush=True)
+if not lsm:
+    print("NO_BINDER_ON_THIS_RUNNER —— 试 modules-extra", flush=True)
+    krel = sh("uname -r").strip()
+    sh(f"sudo apt-get install -y -qq linux-modules-extra-{krel} 2>&1 | tail -2")
+    sh("sudo depmod -a")
+    sh("sudo modprobe binder_linux 2>&1")
+    lsm = sh("lsmod | grep -i binder").strip()
+    print("lsmod(2):", lsm or "(仍空)", flush=True)
+    if not lsm:
+        print("FATAL_NO_BINDER", flush=True)
+        sys.exit(3)
+
+# ---------- 1. binderfs ----------
+sec("1. binderfs")
+print("初始:", (sh("ls /dev/binderfs 2>&1").strip() or "(空/无)")[:200], flush=True)
 
 def ensure_binderfs():
-    """确保 binderfs 真挂上（有 binder-control 节点）"""
     if "binder-control" in sh("ls /dev/binderfs 2>&1"):
+        print("  已挂载 OK", flush=True)
         return True
     sh("sudo mkdir -p /dev/binderfs")
     sh("sudo umount /dev/binderfs 2>/dev/null")
     r = sh("sudo mount -t binder binder /dev/binderfs 2>&1")
-    ok = "binder-control" in sh("ls /dev/binderfs 2>&1")
-    print(f"  mount -> {r.strip()[:80]} | nodes_ok={ok}")
+    ls = sh("ls /dev/binderfs 2>&1")
+    ok = "binder-control" in ls
+    print(f"  mount -> {(r.strip() or '(静默)')[:120]}", flush=True)
+    print(f"  ls    -> {ls.strip()[:160]}", flush=True)
     return ok
 
-def try_launch(gpu, extra, keep_data):
+print("mount 表:", (sh("mount | grep binderfs").strip() or "(未挂)")[:160], flush=True)
+
+# ---------- 2. 五策略 ----------
+def try_launch(gpu, extra, keep, wait=10):
     sh("sudo docker rm -f rd 2>/dev/null")
-    if not keep_data:
-        sh("rm -rf /tmp/rd/data; mkdir -p /tmp/rd/data")
-    else:
-        sh("mkdir -p /tmp/rd/data")
+    if not keep:
+        sh("rm -rf /tmp/rd/data")
+    sh("mkdir -p /tmp/rd/data")
     cmd = ("sudo docker run -d --privileged --name rd "
            f"-v /dev/binderfs:/dev/binderfs {extra} "
            "-v /tmp/rd/data:/data -p 5555:5555 "
            f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu}")
     out = sh(cmd).strip()
-    print(f"  docker run -> {out[:70]}")
-    if not out or "Error" in out or "error" in out:
-        show("run err", out, 400)
-    for i in range(11):
+    print(f"  run -> {out[:70]}", flush=True)
+    for i in range(wait):
         time.sleep(8)
         up = sh("sudo docker ps --format '{{.Status}}' --filter name=rd").strip()
         allst = sh("sudo docker ps -a --format '{{.Status}}' --filter name=rd").strip()
-        print(f"  [{(i+1)*8}s] up='{up}' all='{allst}'")
+        print(f"  [{(i+1)*8}s] up='{up}' all='{allst}'", flush=True)
         if up:
             return True
         if "Exited" in allst:
-            show("容器退出日志", sh("sudo docker logs rd 2>&1 | tail -25"), 1500)
-            show("inspect", sh("sudo docker inspect rd --format '{{.State.ExitCode}} {{.State.Error}}' 2>&1"), 400)
+            lg = sh("sudo docker logs rd 2>&1 | tail -25").strip()
+            ic = sh("sudo docker inspect rd --format '{{.State.ExitCode}}|{{.State.Error}}' 2>&1").strip()
+            print(f"  EXIT code={ic}", flush=True)
+            print(f"  logs: {lg[:600] if lg else '(空 — init 未输出就退)'}", flush=True)
             return False
     return False
 
 PLANS = [
     ("guest", "", False),
-    ("guest", "", True),
     ("guest", "-v /dev/binder:/dev/binder", False),
+    ("guest", "", True),
     ("swiftshader", "", False),
-    ("guest", "--device /dev/dri", False),
+    ("guest", "-v /dev/dri:/dev/dri", False),
 ]
 
 for idx, (gpu, extra, keep) in enumerate(PLANS, 1):
-    print(f"===== attempt {idx}/{len(PLANS)} gpu={gpu} extra='{extra}' =====")
+    sec(f"2.{idx} attempt gpu={gpu} extra='{extra}'")
     if not ensure_binderfs():
-        print("  !! binderfs 没挂上，跳过")
+        print("  !! binderfs 未就绪，跳过", flush=True)
         continue
     if try_launch(gpu, extra, keep):
-        print(f"STARTED_OK attempt={idx} gpu={gpu}")
+        print(f"STARTED_OK attempt={idx} gpu={gpu}", flush=True)
         sys.exit(0)
 
-print("ALL_FAIL")
+print("ALL_FAIL", flush=True)
 sys.exit(1)
