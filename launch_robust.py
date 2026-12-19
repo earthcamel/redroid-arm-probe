@@ -95,5 +95,21 @@ for idx, (gpu, extra, keep) in enumerate(PLANS, 1):
         print(f"STARTED_OK attempt={idx} gpu={gpu}", flush=True)
         sys.exit(0)
 
+# ---------- 3. 重启 docker daemon 再试（exit129 且 logs 空时的兜底） ----------
+sec("3. 重启 docker daemon")
+print("docker 版本(before):", sh("sudo docker version --format '{{.Server.Version}}' 2>&1").strip()[:80], flush=True)
+print("restart:", (sh("sudo systemctl restart docker 2>&1 | tail -3").strip() or "(静默)")[:200], flush=True)
+time.sleep(10)
+print("docker 版本(after):", sh("sudo docker version --format '{{.Server.Version}}' 2>&1").strip()[:80], flush=True)
+print("iommu/dmesg 尾部:", (sh("sudo dmesg 2>/dev/null | tail -8").strip() or "(无)")[:400], flush=True)
+
+for idx, (gpu, extra, keep) in enumerate(PLANS[:3], 1):
+    sec(f"3.{idx} attempt(after restart) gpu={gpu} extra='{extra}'")
+    if not ensure_binderfs():
+        continue
+    if try_launch(gpu, extra, keep):
+        print(f"STARTED_OK_AFTER_RESTART attempt={idx} gpu={gpu}", flush=True)
+        sys.exit(0)
+
 print("ALL_FAIL", flush=True)
 sys.exit(1)
