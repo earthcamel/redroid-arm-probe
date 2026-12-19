@@ -119,7 +119,7 @@ if need_root:
     say("  A2: " + " | ".join(texts[:12])[:260])
 
 # ---------- 4. 处理 Notice / 弹窗，找 Nearby ----------
-for rnd in range(1, 13):
+for rnd in range(1, 17):
     ns, texts = snap(f"r{rnd}")
     blob = " ".join(texts).lower()
     say(f"--- r{rnd} :: " + " | ".join(texts[:10])[:200])
@@ -129,6 +129,11 @@ for rnd in range(1, 13):
     if len(nums) >= 3:
         say(f">>> 号码列表出现！{len(nums)} 个: {nums[:10]}")
         break
+
+    # Please wait… → 耐心等（服务端拉号码列表）
+    if "please wait" in blob:
+        say("  [Please wait] 等 15s 看服务端给不给")
+        time.sleep(15); continue
 
     # 弹窗类按钮
     if click_text(ns, "ok", "got it", "don't show", "dont show", "agree", "continue", prefer_cls="Button"):
@@ -184,6 +189,16 @@ if nums_nodes:
 say("=== FINAL ===")
 ns, texts = snap("final")
 say("final: " + " | ".join(texts[:20])[:420])
+
+# 网络取证：号码列表为什么不来
+say("=== logcat 网络层 ===")
+net = sh(["logcat", "-d", "-v", "brief"], 30)
+keep = []
+for ln in net.splitlines():
+    low = ln.lower()
+    if any(k in low for k in ["dingtone", "okhttp", "http", "ssl", "socket", "unknownhost", "timeout", "refused", "403", "401", "429", "iron", "tapjoy", "vungle"]):
+        keep.append(ln.strip()[:180])
+say("\n".join(keep[-45:]) or "(无网络相关日志)")
 for n in ns:
     if n["clickable"] or n["cls"] in ("Button", "EditText"):
         say(f"    {n['cls']:<14} ({n['cx']},{n['cy']}) t='{n['text'][:35]}'")
