@@ -98,6 +98,39 @@ ns, texts = snap("a0")
 say("=== A0 当前页 ===")
 say("  " + " | ".join(texts[:12])[:300])
 
+# ---------- 1.5 先过隐私页，让 App 自己完成设备注册 ----------
+blob0 = " ".join(texts).lower()
+if "privacy" in blob0 and "agree" in blob0:
+    say("=== 1.5 隐私页：勾选 + Agree ===")
+    cb = next((n for n in ns if n["cls"] == "CheckBox"), None)
+    if cb is not None:
+        say(f"  CHECK ({cb['cx']},{cb['cy']})")
+        tap(cb["cx"], cb["cy"]); time.sleep(3)
+        ns, texts = snap("a0b")
+    ag = next((n for n in ns if n["cls"] == "Button" and n["text"].lower().strip() == "agree"), None)
+    if ag is None:
+        ag = next((n for n in ns if n["cls"] == "Button" and n["enabled"]), None)
+    if ag is not None:
+        say(f"  AGREE ({ag['cx']},{ag['cy']}) '{ag['text'][:20]}'")
+        tap(ag["cx"], ag["cy"]); time.sleep(8)
+    ns, texts = snap("a0c")
+    say("  after agree: " + " | ".join(texts[:10])[:220])
+
+    # 给 App 时间做设备注册 / 拉配置（关键！否则 userId=0）
+    say("=== 1.6 等 45s 让 App 完成设备注册 ===")
+    for w in range(3):
+        time.sleep(15)
+        ns_w, t_w = snap(f"wait{w}", do_shot=False)
+        say(f"  +{(w+1)*15}s: " + " | ".join(t_w[:8])[:160])
+    grab_probe = sh(["shell", "pidof me.dingtone.app.im"], 20).strip()
+    say(f"  pid={grab_probe}")
+    if grab_probe:
+        raw = sh(["logcat", "-d", "--pid", grab_probe.split()[0]], 45)
+        ok = [l.strip()[:210] for l in raw.splitlines()
+              if "OkHttp" in l or "60005" in l or "userId" in l]
+        say("  === 注册/请求日志 ===\n" + ("\n".join(ok[-30:]) or "  (无 OkHttp 请求)"))
+        open(os.path.join(SHOTS, "logcat_after_wait.txt"), "w").write(raw)
+
 # ---------- 2. 直拉 AdBuy（不 root 先试）----------
 say("=== 2. am start AdBuy（不 root） ===")
 out = sh(["shell", f"am start -n {ADBUY}"], 30)
