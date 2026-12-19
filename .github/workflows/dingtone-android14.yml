@@ -1,0 +1,85 @@
+name: dingtone-android14
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'redroid tag'
+        default: '14.0.0-latest'
+        required: true
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - name: redroid(${{ inputs.tag }}) + 重试
+        run: |
+          set +e
+          sudo modprobe binder_linux
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs
+          STARTED=0
+          for a in 1 2 3; do
+            sudo docker rm -f rd 2>/dev/null
+            rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+            sudo docker run -d --privileged --name rd \
+              -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+              redroid/redroid:${{ inputs.tag }} androidboot.redroid_gpu_mode=guest
+            for i in $(seq 1 9); do
+              sleep 10
+              st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+              echo "[a$a/$((i*10))s] '$st'"
+              echo "$st" | grep -qi "Up" && { STARTED=1; break; }
+            done
+            [ "$STARTED" = "1" ] && break
+            sudo docker logs rd 2>&1 | tail -8
+          done
+          [ "$STARTED" = "1" ] || { echo FINAL_FAIL; exit 1; }
+
+      - name: 装 Dingtone
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== 系统 ==="
+          timeout 15 adb -s 127.0.0.1:5555 shell "getprop ro.build.version.release; getprop ro.product.cpu.abi; getprop ro.hardware.egl; getprop ro.opengles.version"
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 240 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -3
+
+      - name: 拉起 + 画帧/栈
+        run: |
+          set +e
+          timeout 20 adb -s 127.0.0.1:5555 root >/dev/null 2>&1
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 20 adb -s 127.0.0.1:5555 logcat -c
+          timeout 30 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.WelcomeActivity 2>&1 | head -4
+          for t in 10 20 35 50; do
+            sleep 5
+            p=$(timeout 12 adb -s 127.0.0.1:5555 shell "pidof me.dingtone.app.im" 2>/dev/null | tr -d '\r')
+            echo "[${t}s] pid='$p'"
+          done
+          echo "=== 画帧 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys gfxinfo me.dingtone.app.im" 2>&1 | grep -iE "Total frames" | head -2
+          echo "=== 栈 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys activity activities | grep -iE 'topResumed|dingtone'" 2>&1 | head -8
+          echo "=== GraphicBuffer / gralloc 错误 ==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "GraphicBuffer|AHardwareBuffer|gralloc|swap behavior" | tail -15
+          echo "=== ActivityTaskManager 全流程 ==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -E "ActivityTaskManager|ActivityManager" | grep -iE "dingtone|Displayed|START" | tail -15
+          mkdir -p /tmp/shots
+          timeout 60 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/a14.png
+          ls -l /tmp/shots/a14.png
+
+      - name: 上传
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-a14
+          path: /tmp/shots/*.png
+          if-no-files-found: warn
