@@ -102,16 +102,46 @@ say("  " + " | ".join(texts[:12])[:300])
 blob0 = " ".join(texts).lower()
 if "privacy" in blob0 and "agree" in blob0:
     say("=== 1.5 隐私页：勾选 + Agree ===")
-    cb = next((n for n in ns if n["cls"] == "CheckBox"), None)
-    if cb is not None:
-        say(f"  CHECK ({cb['cx']},{cb['cy']})")
-        tap(cb["cx"], cb["cy"]); time.sleep(3)
-        ns, texts = snap("a0b")
+    def is_checked():
+        n2 = parse(dump_xml("cbchk"))
+        c = next((x for x in n2 if x["checkable"]), None)
+        return (c is None) or c["checked"]
+
+    ok = False
+    for t in range(5):
+        if t > 0 and is_checked():
+            ok = True
+            say(f"  ✓ 已勾选（第 {t} 次尝试后）")
+            break
+        if t == 0:
+            say("  方式1: tap 父容器中心 (100,926)")
+            tap(100, 926)
+        elif t == 1:
+            say("  方式2: 双击")
+            tap(100, 926); time.sleep(0.4); tap(100, 926)
+        elif t == 2:
+            say("  方式3: TAB + SPACE（focusable=true）")
+            sh(["shell", "input keyevent 61"], 20); time.sleep(1)
+            sh(["shell", "input keyevent 62"], 20)
+        elif t == 3:
+            say("  方式4: 点文字行左侧 (140,940)")
+            tap(140, 940)
+        else:
+            say("  方式5: 整行中心 (380,940)")
+            tap(380, 940)
+        time.sleep(3)
+    if not ok and not is_checked():
+        say("  ✗ 五种方式都没勾上")
+    ns, texts = snap("a0b")
+
     ag = next((n for n in ns if n["cls"] == "Button" and n["text"].lower().strip() == "agree"), None)
-    if ag is None:
-        ag = next((n for n in ns if n["cls"] == "Button" and n["enabled"]), None)
+    if ag is not None and not ag["enabled"]:
+        say("  Agree 仍 disabled，再补一次勾选")
+        tap(100, 926); time.sleep(3)
+        ns, texts = snap("a0b2")
+        ag = next((n for n in ns if n["cls"] == "Button" and n["text"].lower().strip() == "agree"), None)
     if ag is not None:
-        say(f"  AGREE ({ag['cx']},{ag['cy']}) '{ag['text'][:20]}'")
+        say(f"  AGREE ({ag['cx']},{ag['cy']}) enabled={ag['enabled']}")
         tap(ag["cx"], ag["cy"]); time.sleep(8)
     ns, texts = snap("a0c")
     say("  after agree: " + " | ".join(texts[:10])[:220])
