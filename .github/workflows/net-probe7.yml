@@ -1,0 +1,43 @@
+name: net-probe7
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 起 redroid (bridge net，用 DNS 修好的配置)
+        run: |
+          sudo apt-get install -y -qq android-tools-adb >/dev/null 2>&1
+          set -o pipefail
+          python3 -u launch_robust.py 2>&1 | tail -20
+
+      - name: TCP 实测（不用 ping）
+        run: |
+          set +e
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 25 adb -s 127.0.0.1:5555 root 2>&1 | head -1
+          sleep 6
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== toybox 里有 nc 吗 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "toybox 2>&1 | tr ' ' '\n' | grep -E '^(nc|netcat|wget|curl)$'" | head -5
+          echo "=== DNS 解析（getprop + 直接问 8.8.8.8）==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "getprop net.dns1" | head -2
+          echo "=== TCP 连 dingtone.me:443 ==="
+          timeout 30 adb -s 127.0.0.1:5555 shell "echo | toybox nc -w 5 dingtone.me 443; echo exit=\$?" 2>&1 | tail -3
+          echo "=== TCP 连 8.8.8.8:53 ==="
+          timeout 30 adb -s 127.0.0.1:5555 shell "echo | toybox nc -w 5 -u 8.8.8.8 53; echo exit=\$?" 2>&1 | tail -3
+          echo "=== TCP 连 dingtone.me:80 ==="
+          timeout 30 adb -s 127.0.0.1:5555 shell "echo | toybox nc -w 5 dingtone.me 80; echo exit=\$?" 2>&1 | tail -3
+          echo "=== 容器内对照（宿主 netns）==="
+          sudo timeout 20 docker exec rd sh -c 'echo | toybox nc -w 5 dingtone.me 443; echo exit=$?' 2>&1 | tail -3
+          echo "=== ip neigh（网关 MAC 学到没）==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "ip neigh show 2>&1" | head -6
+          echo "=== Android 网络统计（有没有发包）==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "cat /proc/net/dev | head -5"
