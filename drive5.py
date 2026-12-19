@@ -118,7 +118,7 @@ if need_root:
     say("  A2: " + " | ".join(texts[:12])[:260])
 
 # ---------- 4. 处理 Notice / 弹窗，找 Nearby ----------
-for rnd in range(1, 9):
+for rnd in range(1, 13):
     ns, texts = snap(f"r{rnd}")
     blob = " ".join(texts).lower()
     say(f"--- r{rnd} :: " + " | ".join(texts[:10])[:200])
@@ -132,6 +132,10 @@ for rnd in range(1, 9):
     # 弹窗类按钮
     if click_text(ns, "ok", "got it", "don't show", "dont show", "agree", "continue", prefer_cls="Button"):
         time.sleep(4); continue
+
+    # 新用户引导 GO!
+    if click_text(ns, "go!"):
+        time.sleep(7); continue
 
     # 选号页入口
     if click_text(ns, "nearby area code", "nearby", "search phone number", "search"):
