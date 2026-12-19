@@ -45,6 +45,7 @@ def parse(xml):
             text=(n.get("text") or "").strip(),
             desc=(n.get("content-desc") or "").strip(),
             cls=(n.get("class") or "").split(".")[-1],
+            rid=(n.get("resource-id") or ""),
             clickable=n.get("clickable") == "true",
             enabled=n.get("enabled") != "false",
             cx=(x1 + x2) // 2, cy=(y1 + y2) // 2,
@@ -137,9 +138,19 @@ for rnd in range(1, 13):
     if click_text(ns, "go!"):
         time.sleep(7); continue
 
-    # 选号页入口
-    if click_text(ns, "nearby area code", "nearby", "search phone number", "search"):
-        time.sleep(8); continue
+    # 选号页：优先点 include_locate 的父容器（Nearby Area Code 真可点层）
+    loc = next((n for n in ns if "include_locate" in (n.get("rid") or "")), None)
+    if loc is not None:
+        say(f"  TAP locate container ({loc['cx']},{loc['cy']}) rid={loc['rid']}")
+        tap(loc["cx"], loc["cy"]); time.sleep(9); continue
+
+    # 退一步：EditText 输入 201 回车
+    et = next((n for n in ns if n["cls"] == "EditText"), None)
+    if et is not None:
+        say(f"  TYPE 201 -> edit ({et['cx']},{et['cy']})")
+        tap(et["cx"], et["cy"]); time.sleep(1)
+        sh(["shell", "input text 201"], 20); time.sleep(2)
+        sh(["shell", "input keyevent 66"], 20); time.sleep(9); continue
 
     # 付费/锁号页 → 记录后停
     if any(k in blob for k in ["view plans", "credits", "per year", "reserved", "purchase", "/year"]):
