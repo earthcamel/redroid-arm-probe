@@ -1,0 +1,88 @@
+name: dingtone-noroot
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - name: redroid(guest) + 重试（**不 root**）
+        run: |
+          set +e
+          sudo modprobe binder_linux
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs
+          STARTED=0
+          for a in 1 2 3; do
+            sudo docker rm -f rd 2>/dev/null
+            rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+            sudo docker run -d --privileged --name rd \
+              -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+              redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+            for i in $(seq 1 9); do
+              sleep 10
+              st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+              echo "[a$a/$((i*10))s] '$st'"
+              echo "$st" | grep -qi "Up" && { STARTED=1; break; }
+            done
+            [ "$STARTED" = "1" ] && break
+            sudo docker logs rd 2>&1 | tail -8
+          done
+          [ "$STARTED" = "1" ] || exit 1
+
+      - name: 装 + 列出真实 Activity
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== ro.debuggable / root 状态（不 root）==="
+          timeout 15 adb -s 127.0.0.1:5555 shell "getprop ro.debuggable; getprop ro.build.type; id" 2>&1
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 240 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+          echo "=== 所有 Activity ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys package me.dingtone.app.im | grep -E 'Activity|activity' | head -40" 2>&1
+
+      - name: 逐 Activity 试启动（不 root）
+        run: |
+          set +e
+          for ACT in .activity.WelcomeActivity .activity.LoginActivity .activity.MainActivity .activity.HomeActivity .activity.SplashActivity; do
+            echo "########## $ACT ##########"
+            timeout 20 adb -s 127.0.0.1:5555 logcat -c 2>/dev/null
+            timeout 20 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/$ACT 2>&1 | head -3
+            sleep 12
+            echo "-- 栈 --"
+            timeout 15 adb -s 127.0.0.1:5555 shell "dumpsys activity activities | grep -i dingtone" 2>&1 | head -4
+            echo "-- focus --"
+            timeout 15 adb -s 127.0.0.1:5555 shell "dumpsys window | grep mCurrentFocus" 2>&1 | head -1 | sed 's/.*u0 //'
+            echo "-- ATM 事件 --"
+            timeout 20 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -E "ActivityTaskManager|ActivityManager" | grep -iE "dingtone|Displayed|FINISH|PAUSE|START" | head -8
+            echo "-- 异常 --"
+            timeout 20 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "FATAL|AndroidRuntime|SecurityException|RootBeer|root|superuser|su\b" | head -6
+          done
+
+      - name: root 检测痕迹 + 全量异常
+        run: |
+          set +e
+          echo "=== 所有 crash / exception ==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "FATAL EXCEPTION|AndroidRuntime|Process: me.dingtone|Caused by" | head -25
+          echo "=== root/emulator 检测关键词 ==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "rootbeer|isRooted|superuser|/system/xbin/su|emulator|goldfish|isEmulator" | head -12
+          echo "=== telephony / SIM ==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "TelephonyManager|subId|SIM|getLine1Number" | head -12
+          mkdir -p /tmp/shots
+          timeout 60 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/nr.png
+          ls -l /tmp/shots/nr.png
+
+      - name: 上传
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-noroot
+          path: /tmp/shots/*.png
+          if-no-files-found: warn
