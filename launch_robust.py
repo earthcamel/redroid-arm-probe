@@ -58,9 +58,11 @@ def try_launch(gpu, extra, keep, wait=10):
         sh("rm -rf /tmp/rd/data")
     sh("mkdir -p /tmp/rd/data")
     cmd = ("sudo docker run -d --privileged --name rd "
+           "--dns 8.8.8.8 --dns 1.1.1.1 "
            f"-v /dev/binderfs:/dev/binderfs {extra} "
            "-v /tmp/rd/data:/data -p 5555:5555 "
-           f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu}")
+           f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu} "
+           "androidboot.redroid_dns1=8.8.8.8 androidboot.redroid_dns2=1.1.1.1")
     out = sh(cmd).strip()
     print(f"  run -> {out[:70]}", flush=True)
     for i in range(wait):
@@ -92,7 +94,16 @@ for idx, (gpu, extra, keep) in enumerate(PLANS, 1):
         print("  !! binderfs 未就绪，跳过", flush=True)
         continue
     if try_launch(gpu, extra, keep):
-        print(f"STARTED_OK attempt={idx} gpu={gpu}", flush=True)
+        print(f"STARTED_OK attempt={idx} gpu={gpu}")
+
+        # ---- DNS 兜底：redroid 镜像里没有 /etc/resolv.conf ----
+        time.sleep(10)
+        sh("sudo docker exec rd sh -c 'printf \"nameserver 8.8.8.8\\nnameserver 1.1.1.1\\n\" > /etc/resolv.conf' 2>&1")
+        print("resolv:", (sh("sudo docker exec rd cat /etc/resolv.conf 2>&1").strip() or "(读不到)")[:120], flush=True)
+        # Android 侧 DNS（netd 属性）
+        for prop in ("net.dns1", "net.dns2"):
+            val = "8.8.8.8" if prop == "net.dns1" else "1.1.1.1"
+            print(f"  setprop {prop}:", sh(f"sudo docker exec rd setprop {prop} {val} 2>&1").strip()[:80], flush=True)
         sys.exit(0)
 
 # ---------- 3. 重启 docker daemon 再试（exit129 且 logs 空时的兜底） ----------
