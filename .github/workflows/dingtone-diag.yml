@@ -1,0 +1,77 @@
+name: dingtone-diag
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    steps:
+      - name: 环境探针 + redroid
+        run: |
+          set +e
+          sudo modprobe binder_linux && echo MODPROBE_OK
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs && echo BINDERFS_OK
+          echo "=== DRI 设备 ==="
+          ls -l /dev/dri 2>/dev/null || echo NO_DRI_DIR
+          echo "=== GPU 相关 ==="
+          ls /dev | grep -iE "mali|kgsl|dri|gpu" || echo NO_GPU_NODE
+          echo "=== 内核模块（GPU）==="
+          lsmod | grep -iE "mali|panfrost|virtio_gpu|drm" | head -5 || echo NO_GPU_MOD
+          echo "=== 试加载 ==="
+          for m in virtio_gpu drm; do sudo modprobe $m 2>/dev/null && echo "${m}_OK" || echo "${m}_NO"; done
+          rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+          sudo docker rm -f rd 2>/dev/null
+          sudo docker run -d --privileged --name rd \
+            -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+            redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+          for i in $(seq 1 12); do
+            sleep 10
+            st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+            echo "[$((i*10))s] $st"
+            echo "$st" | grep -qi "Up" && break
+          done
+
+      - name: 装（timeout 保护）
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 6
+          timeout 30 adb -s 127.0.0.1:5555 wait-for-device
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 240 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+          timeout 20 adb -s 127.0.0.1:5555 root >/dev/null 2>&1
+          sleep 6
+          timeout 30 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 15 adb -s 127.0.0.1:5555 shell id
+
+      - name: 拉起 + 三重取证
+        run: |
+          set +e
+          timeout 20 adb -s 127.0.0.1:5555 logcat -c
+          echo "=== am start ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.WelcomeActivity 2>&1 | head -8
+          sleep 25
+          echo "=== ① 进程 ==="
+          timeout 15 adb -s 127.0.0.1:5555 shell "ps -A | grep -i dingtone" 2>&1
+          echo "=== ② ActivityManager 里有没有它 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "dumpsys activity activities | grep -i dingtone" 2>&1 | head -8
+          echo "=== ③ focus ==="
+          timeout 15 adb -s 127.0.0.1:5555 shell dumpsys window 2>/dev/null | grep mCurrentFocus | head -1
+          echo "=== ④ app 自己的 logcat ==="
+          timeout 20 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "dingtone|ActivityTaskManager|ActivityManager" | tail -20
+
+      - name: 容器内日志（zygote / surfaceflinger）
+        run: |
+          set +e
+          echo "=== docker logs 全量尾 ==="
+          sudo docker logs rd 2>&1 | tail -60
+          echo "=== 容器里看 surfaceflinger / zygote ==="
+          sudo docker exec rd ps -A 2>/dev/null | grep -iE "surfaceflinger|zygote|dingtone" | head -10
+          echo "=== 容器内 logcat 直读（绕过 adb）==="
+          sudo docker exec rd logcat -d -v brief 2>/dev/null | grep -iE "dingtone|FATAL|zygote|SurfaceFlinger.*error|EGL|gralloc" | tail -25
