@@ -1,0 +1,93 @@
+name: render-baseline
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - name: redroid(guest) + 重试
+        run: |
+          set +e
+          sudo modprobe binder_linux && echo MODPROBE_OK
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs && echo BINDERFS_OK
+          STARTED=0
+          for a in 1 2 3; do
+            sudo docker rm -f rd 2>/dev/null
+            rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+            sudo docker run -d --privileged --name rd \
+              -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+              redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+            for i in $(seq 1 9); do
+              sleep 10
+              st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+              echo "[a$a/$((i*10))s] '$st'"
+              echo "$st" | grep -qi "Up" && { STARTED=1; break; }
+            done
+            [ "$STARTED" = "1" ] && break
+            echo "attempt $a fail:"; sudo docker logs rd 2>&1 | tail -10
+          done
+          [ "$STARTED" = "1" ] || { echo FINAL_FAIL; exit 1; }
+
+      - name: 基础渲染基线（launcher + AOSP 浏览器壳 + 截图）
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          mkdir -p /tmp/shots
+          echo "=== 显示栈状态 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "dumpsys window | grep mCurrentFocus" 2>&1 | head -2
+          timeout 20 adb -s 127.0.0.1:5555 shell "getprop | grep -iE 'hwui|egl|gles|vulkan'" 2>&1 | head -8
+          echo "=== 截图 launcher ==="
+          timeout 60 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/01_launcher.png
+          ls -l /tmp/shots/01_launcher.png
+          echo "=== 起 AOSP WebView 壳 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "pm list packages | grep -iE 'webview|chrome'" 2>&1 | head -4
+          timeout 25 adb -s 127.0.0.1:5555 shell am start -n org.chromium.webview_shell/.WebViewBrowserActivity 2>&1 | head -4
+          sleep 15
+          timeout 20 adb -s 127.0.0.1:5555 shell "dumpsys window | grep mCurrentFocus" 2>&1 | head -1
+          timeout 60 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/02_webview.png
+          ls -l /tmp/shots/02_webview.png
+
+      - name: Dingtone 分秒取证
+        run: |
+          set +e
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 240 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+          timeout 20 adb -s 127.0.0.1:5555 root >/dev/null 2>&1
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 20 adb -s 127.0.0.1:5555 logcat -c
+          timeout 30 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.WelcomeActivity 2>&1
+          for t in 3 8 15 25 40; do
+            sleep 5
+            p=$(timeout 12 adb -s 127.0.0.1:5555 shell "pidof me.dingtone.app.im" 2>/dev/null | tr -d '\r')
+            echo "[${t}s] pid='$p'"
+          done
+          timeout 60 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/03_dingtone.png
+          ls -l /tmp/shots/03_dingtone.png
+          echo "=== Dingtone 全量日志 ==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -i "dingtone" | tail -45
+          echo "=== 崩溃/内核 ==="
+          timeout 20 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "FATAL|AndroidRuntime|ANR|tombstone|DEBUG.*signal" | tail -15
+
+      - name: 容器内视角
+        run: |
+          set +e
+          sudo docker logs rd 2>&1 | tail -50
+          sudo docker exec rd sh -c 'ps -A | grep -iE "surfaceflinger|zygote|dingtone"' 2>&1 | head -8
+
+      - name: 上传截图
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots2
+          path: /tmp/shots/*.png
+          if-no-files-found: warn
