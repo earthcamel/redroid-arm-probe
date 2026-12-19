@@ -1,0 +1,73 @@
+name: dingtone-drive
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: redroid(guest)
+        run: |
+          set +e
+          sudo modprobe binder_linux
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs
+          STARTED=0
+          for a in 1 2 3; do
+            sudo docker rm -f rd 2>/dev/null
+            rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+            sudo docker run -d --privileged --name rd \
+              -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+              redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+            for i in $(seq 1 9); do
+              sleep 10
+              st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+              echo "[a$a/$((i*10))s] '$st'"
+              echo "$st" | grep -qi "Up" && { STARTED=1; break; }
+            done
+            [ "$STARTED" = "1" ] && break
+          done
+          [ "$STARTED" = "1" ] || exit 1
+
+      - name: 装 Dingtone
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 240 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+
+      - name: 拉起 SplashActivity（不 root）
+        run: |
+          set +e
+          timeout 20 adb -s 127.0.0.1:5555 logcat -c
+          timeout 30 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.SplashActivity 2>&1 | head -4
+          sleep 18
+          echo "=== focus ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "dumpsys window | grep mCurrentFocus" 2>&1 | head -1 | sed 's/.*u0 //'
+          echo "=== 画帧 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys gfxinfo me.dingtone.app.im" 2>&1 | grep -i "Total frames" | head -1
+
+      - name: 自动引导（drive.py）
+        run: |
+          set +e
+          mkdir -p /tmp/shots
+          python3 drive.py 2>&1 | tail -60
+          echo "=== drive log ==="
+          cat /tmp/drive_log.txt 2>/dev/null | tail -40
+          ls -l /tmp/shots/ | head -20
+
+      - name: 上传截图
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-shots
+          path: /tmp/shots/*.png
+          if-no-files-found: warn
