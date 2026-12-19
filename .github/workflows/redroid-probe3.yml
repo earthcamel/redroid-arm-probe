@@ -1,0 +1,59 @@
+name: redroid-arm-probe3
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: binderfs 挂载 + redroid
+        run: |
+          set +e
+          uname -r
+          sudo modprobe binder_linux && echo "MODPROBE_OK"
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs && echo "BINDERFS_OK" || echo "BINDERFS_FAIL"
+          ls -l /dev/binderfs | head -8
+
+      - name: 起 redroid + 盯日志
+        run: |
+          set +e
+          mkdir -p /tmp/rd/data
+          sudo docker run -d --privileged --name rd \
+            -v /dev/binderfs:/dev/binderfs \
+            -v /tmp/rd/data:/data \
+            -p 5555:5555 \
+            redroid/redroid:13.0.0-latest \
+            androidboot.redroid_gpu_mode=guest
+          echo "run_exit=$?"
+          for i in 1 2 3 4 5 6; do
+            sleep 15
+            st=$(sudo docker ps -a --format '{{.Status}}' --filter name=rd)
+            echo "[$((i*15))s] status=$st"
+            sudo docker logs rd 2>&1 | tail -8
+            if echo "$st" | grep -qi "Up"; then echo "STILL_UP"; fi
+            if echo "$st" | grep -qi "Exited"; then echo "EXITED_EARLY"; break; fi
+          done
+          echo "=== 最终 ps ==="; sudo docker ps -a
+
+      - name: adb
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb >/dev/null 2>&1
+          adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          adb devices
+          adb -s 127.0.0.1:5555 shell "getprop ro.build.version.release; getprop ro.product.cpu.abi; getprop ro.serialno; getprop ro.product.model" 2>&1 | head -8
+
+      - name: 失败时看容器内幕
+        if: always()
+        run: |
+          set +e
+          echo "=== inspect state ==="
+          sudo docker inspect rd --format '{{.State.Status}} exit={{.State.ExitCode}} err={{.State.Error}}'
+          echo "=== 全量日志 ==="
+          sudo docker logs rd 2>&1 | head -60
+          echo "=== dmesg 尾巴 ==="
+          sudo dmesg 2>/dev/null | tail -20
