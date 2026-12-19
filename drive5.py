@@ -118,6 +118,31 @@ if need_root:
     ns, texts = snap("a2")
     say("  A2: " + " | ".join(texts[:12])[:260])
 
+# ---------- 3.5 启动阶段 logcat（GMS/Firebase 初始化错误在这里）----------
+def grab_logcat(tag):
+    pid_s = sh(["shell", "pidof me.dingtone.app.im"], 25).strip()
+    try:
+        p = int(pid_s.split()[0]) if pid_s else 0
+    except Exception:
+        p = 0
+    say(f"=== logcat[{tag}] pid={pid_s} ===")
+    if not p:
+        say("  (拿不到 pid)")
+        return
+    raw = sh(["logcat", "-d", "--pid", str(p)], 50)
+    keep = []
+    for ln in raw.splitlines():
+        low = ln.lower()
+        if any(k in low for k in ["advert", "gms", "firebase", "playcore", "google", "exception",
+                                  "error", "fail", "http", "okhttp", "ssl", "timeout", "refused",
+                                  "retry", " 500", " 403", " 401", "crash"]):
+            keep.append(ln.strip()[:190])
+    say("\n".join(keep[-45:]) if keep else "  (无相关日志)")
+    with open(os.path.join(SHOTS, f"logcat_{tag}.txt"), "w") as f:
+        f.write(raw)
+
+grab_logcat("boot")
+
 # ---------- 4. 处理 Notice / 弹窗，找 Nearby ----------
 for rnd in range(1, 17):
     ns, texts = snap(f"r{rnd}")
