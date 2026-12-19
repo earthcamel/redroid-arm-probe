@@ -1,0 +1,49 @@
+name: net-probe3
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 起 redroid (host net)
+        run: |
+          sudo apt-get install -y -qq android-tools-adb >/dev/null 2>&1
+          set -o pipefail
+          python3 -u launch_robust.py 2>&1 | tail -25
+
+      - name: 宿主出网对照
+        run: |
+          echo "=== 宿主 curl api.dingtone.me ==="
+          curl -s -m 10 -o /dev/null -w "http=%{http_code} dns=%{time_namelookup}s conn=%{time_connect}s total=%{time_total}s\n" https://api.dingtone.me 2>&1
+          echo "=== 宿主 curl google ==="
+          curl -s -m 10 -o /dev/null -w "http=%{http_code} total=%{time_total}s\n" https://www.google.com 2>&1
+          echo "=== 宿主 ip route ==="
+          ip route 2>&1 | head -6
+
+      - name: Android 网络状态
+        run: |
+          set +e
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== 飞行模式 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "settings get global airplane_mode_on"
+          echo "=== Active default network ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys connectivity | grep -iE 'active default|no networks|NetworkAgentInfo|Current Networks' | head -8"
+          echo "=== connectivity 头部 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys connectivity | head -18"
+          echo "=== Android eth0 / route ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "ip -4 addr show eth0 2>&1 | head -6; ip route 2>&1 | head -6"
+          echo "=== DNS prop ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "getprop | grep -iE 'dns|redroid_net' | head -10"
+          echo "=== netd 日志 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "logcat -d -s netd:* 2>&1 | tail -12"
+          echo "=== 尝试 setprop + 重连数据 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "svc data enable; svc wifi enable" 2>&1 | head -4
+          sleep 5
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys connectivity | grep -iE 'active default|no networks' | head -4"
