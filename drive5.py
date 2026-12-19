@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+# drive5.py — 绕过 ViewFlipper：直拉 AdBuy 选号页；处理 Notice；点 Nearby 抓号
+import subprocess, re, time, os
+import xml.etree.ElementTree as ET
+
+SERIAL = os.environ.get("SERIAL", "127.0.0.1:5555")
+ADB = ["adb", "-s", SERIAL]
+SHOTS = "/tmp/shots"
+os.makedirs(SHOTS, exist_ok=True)
+
+ADBUY = "me.dingtone.app.im/.phonenumberadbuy.choose.AdBuyPhoneNumberChooseWithUSActivity"
+SEARCH = "me.dingtone.app.im/.phonenumberadbuy.choose.AdBuyPhoneNumberChooseWithUSSearchActivity"
+
+def sh(args, t=30):
+    try:
+        r = subprocess.run(ADB + args, capture_output=True, text=True, timeout=t)
+        return (r.stdout or "") + (r.stderr or "")
+    except Exception:
+        return ""
+
+def dump_xml(tag):
+    sh(["shell", "uiautomator dump /sdcard/u.xml"], 45)
+    x = sh(["shell", "cat /sdcard/u.xml"], 25)
+    if "<" in x:
+        open(os.path.join(SHOTS, f"u_{tag}.xml"), "w").write(x)
+    return x
+
+def parse(xml):
+    out = []
+    if "<" not in xml:
+        return out
+    try:
+        root = ET.fromstring(xml[xml.index("<"):])
+    except Exception:
+        return out
+    for n in root.iter("node"):
+        b = n.get("bounds") or ""
+        m = re.match(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", b)
+        if not m:
+            continue
+        x1, y1, x2, y2 = map(int, m.groups())
+        if x2 <= x1 or y2 <= y1:
+            continue
+        out.append(dict(
+            text=(n.get("text") or "").strip(),
+            desc=(n.get("content-desc") or "").strip(),
+            cls=(n.get("class") or "").split(".")[-1],
+            clickable=n.get("clickable") == "true",
+            enabled=n.get("enabled") != "false",
+            cx=(x1 + x2) // 2, cy=(y1 + y2) // 2,
+        ))
+    return out
+
+def tap(x, y):
+    sh(["shell", f"input tap {x} {y}"], 25)
+
+def shot(name):
+    try:
+        d = subprocess.run(ADB + ["exec-out", "screencap", "-p"], capture_output=True, timeout=70).stdout
+        open(os.path.join(SHOTS, name), "wb").write(d or b"")
+        return len(d or b"")
+    except Exception:
+        return 0
+
+LOG = open("/tmp/drive_log.txt", "w")
+def say(s):
+    print(s); LOG.write(s + "\n"); LOG.flush()
+
+def snap(tag, do_shot=True):
+    ns = parse(dump_xml(tag))
+    if do_shot:
+        shot(f"h_{tag}.png")
+    return ns, [n["text"] for n in ns if n["text"]]
+
+def click_text(ns, *kw, prefer_cls=None):
+    """按文本找可点节点并点它"""
+    cands = []
+    for n in ns:
+        t = (n["text"] + " " + n["desc"]).lower().strip()
+        if not t:
+            continue
+        if any(k.lower() in t for k in kw):
+            if len(t) < 40 and n["enabled"]:
+                cands.append(n)
+    if prefer_cls:
+        cands.sort(key=lambda n: 0 if n["cls"] == prefer_cls else 1)
+    cands.sort(key=lambda n: 0 if n["clickable"] else 1)
+    if cands:
+        n = cands[0]
+        say(f"  TAP '{n['text'][:28]}' ({n['cx']},{n['cy']}) cls={n['cls']} clk={int(n['clickable'])}")
+        tap(n["cx"], n["cy"])
+        return True
+    return False
+
+# ---------- 1. 当前在哪 ----------
+ns, texts = snap("a0")
+say("=== A0 当前页 ===")
+say("  " + " | ".join(texts[:12])[:300])
+
+# ---------- 2. 直拉 AdBuy（不 root 先试）----------
+say("=== 2. am start AdBuy（不 root） ===")
+out = sh(["shell", f"am start -n {ADBUY}"], 30)
+say("  " + out.strip().replace("\n", " ")[:220])
+time.sleep(10)
+ns, texts = snap("a1")
+say("  A1: " + " | ".join(texts[:12])[:260])
+
+need_root = ("Permission Denial" in out) or ("does not exist" in out) or (not texts)
+if need_root:
+    say("=== 3. 需要 root，执行 adb root 后重试 ===")
+    say("  " + sh(["root"], 30).strip()[:120])
+    time.sleep(8)
+    sh(["wait-for-device"], 60)
+    out2 = sh(["shell", f"am start -n {ADBUY}"], 30)
+    say("  " + out2.strip().replace("\n", " ")[:220])
+    time.sleep(10)
+    ns, texts = snap("a2")
+    say("  A2: " + " | ".join(texts[:12])[:260])
+
+# ---------- 4. 处理 Notice / 弹窗，找 Nearby ----------
+for rnd in range(1, 9):
+    ns, texts = snap(f"r{rnd}")
+    blob = " ".join(texts).lower()
+    say(f"--- r{rnd} :: " + " | ".join(texts[:10])[:200])
+
+    # 有号码列表 → 记录并停
+    nums = [t for t in texts if re.search(r"\(\d{3}\)", t) or re.search(r"\b\d{3}[- ]\d{3}[- ]\d{4}\b", t)]
+    if len(nums) >= 3:
+        say(f">>> 号码列表出现！{len(nums)} 个: {nums[:10]}")
+        break
+
+    # 弹窗类按钮
+    if click_text(ns, "ok", "got it", "don't show", "dont show", "agree", "continue", prefer_cls="Button"):
+        time.sleep(4); continue
+
+    # 选号页入口
+    if click_text(ns, "nearby area code", "nearby", "search phone number", "search"):
+        time.sleep(8); continue
+
+    # 付费/锁号页 → 记录后停
+    if any(k in blob for k in ["view plans", "credits", "per year", "reserved", "purchase", "/year"]):
+        say(">>> 到付费/锁号页，停")
+        break
+
+    # 其他：找任意 enabled Button（排除 Exit/Back）
+    btn = next((n for n in ns if n["cls"] == "Button" and n["enabled"]
+                and n["text"].lower().strip() not in ("exit", "back", "cancel", "close")), None)
+    if btn:
+        say(f"  ANY BTN '{btn['text'][:25]}' ({btn['cx']},{btn['cy']})")
+        tap(btn["cx"], btn["cy"]); time.sleep(5); continue
+
+    say("  没有可点目标，停")
+    break
+
+# ---------- 5. 若在号码列表，选第一个号 ----------
+ns, texts = snap("list")
+nums_nodes = [n for n in ns if re.search(r"\(\d{3}\)", n["text"])]
+if nums_nodes:
+    n = nums_nodes[0]
+    say(f"=== 选号：{n['text']} ({n['cx']},{n['cy']}) ===")
+    tap(n["cx"], n["cy"]); time.sleep(8)
+    ns2, t2 = snap("after_pick")
+    say("  pick 后: " + " | ".join(t2[:14])[:300])
+    if click_text(ns2, "lock", "reserve", "select", "get", "confirm"):
+        time.sleep(8)
+        ns3, t3 = snap("after_lock")
+        say("  lock 后: " + " | ".join(t3[:16])[:340])
+
+say("=== FINAL ===")
+ns, texts = snap("final")
+say("final: " + " | ".join(texts[:20])[:420])
+for n in ns:
+    if n["clickable"] or n["cls"] in ("Button", "EditText"):
+        say(f"    {n['cls']:<14} ({n['cx']},{n['cy']}) t='{n['text'][:35]}'")
+LOG.close()
