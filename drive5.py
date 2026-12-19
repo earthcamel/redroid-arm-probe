@@ -190,15 +190,25 @@ say("=== FINAL ===")
 ns, texts = snap("final")
 say("final: " + " | ".join(texts[:20])[:420])
 
-# 网络取证：号码列表为什么不来
-say("=== logcat 网络层 ===")
-net = sh(["logcat", "-d", "-v", "brief"], 30)
-keep = []
-for ln in net.splitlines():
-    low = ln.lower()
-    if any(k in low for k in ["dingtone", "okhttp", "http", "ssl", "socket", "unknownhost", "timeout", "refused", "403", "401", "429", "iron", "tapjoy", "vungle"]):
-        keep.append(ln.strip()[:180])
-say("\n".join(keep[-45:]) or "(无网络相关日志)")
+# 网络取证：号码列表为什么不来（按 App 自己的 pid 抓，别被系统噪声淹没）
+say("=== logcat (Dingtone pid) ===")
+pid = sh(["shell", "pidof me.dingtone.app.im"], 25).strip()
+say(f"pid={pid}")
+try:
+    p = int(pid.split()[0]) if pid else 0
+except Exception:
+    p = 0
+if p:
+    net = sh(["logcat", "-d", "--pid", str(p)], 45)
+    keep = []
+    for ln in net.splitlines():
+        low = ln.lower()
+        if any(k in low for k in ["advert", "gms", "firebase", "playcore", "exception", "error", "fail",
+                                  "http", "okhttp", "ssl", "timeout", "refused", "retry", "500", "403", "401"]):
+            keep.append(ln.strip()[:190])
+    say("\n".join(keep[-50:]) or "(App 无相关日志)")
+else:
+    say("(拿不到 pid)")
 for n in ns:
     if n["clickable"] or n["cls"] in ("Button", "EditText"):
         say(f"    {n['cls']:<14} ({n['cx']},{n['cy']}) t='{n['text'][:35]}'")
