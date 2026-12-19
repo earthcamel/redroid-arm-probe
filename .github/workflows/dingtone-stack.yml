@@ -1,0 +1,90 @@
+name: dingtone-stack
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - name: redroid(guest) + 重试
+        run: |
+          set +e
+          sudo modprobe binder_linux
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs
+          STARTED=0
+          for a in 1 2 3; do
+            sudo docker rm -f rd 2>/dev/null
+            rm -rf /tmp/rd/data && mkdir -p /tmp/rd/data
+            sudo docker run -d --privileged --name rd \
+              -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+              redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+            for i in $(seq 1 9); do
+              sleep 10
+              st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+              echo "[a$a/$((i*10))s] '$st'"
+              echo "$st" | grep -qi "Up" && { STARTED=1; break; }
+            done
+            [ "$STARTED" = "1" ] && break
+            sudo docker logs rd 2>&1 | tail -8
+          done
+          [ "$STARTED" = "1" ] || { echo FINAL_FAIL; exit 1; }
+
+      - name: 装 Dingtone
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 240 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+          timeout 20 adb -s 127.0.0.1:5555 root >/dev/null 2>&1
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+
+      - name: 拉起 + 栈/帧/CPU 三查
+        run: |
+          set +e
+          timeout 20 adb -s 127.0.0.1:5555 logcat -c
+          timeout 30 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.WelcomeActivity 2>&1 | head -10
+          sleep 30
+          echo "=== ① activity 栈（dingtone 部分）==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys activity activities | grep -iE 'dingtone|topResumed|ResumedAct'" 2>&1 | head -12
+          echo "=== ② 有没有画帧 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys gfxinfo me.dingtone.app.im" 2>&1 | grep -iE "Total frames|Janky|visibility|Window|render" | head -12
+          echo "=== ③ CPU / 状态 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "top -b -n 1 -o PID,%%CPU,RES,STAT,ARGS 2>/dev/null | head -12" 2>&1
+          echo "=== ④ 它的窗口在不在 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "dumpsys window windows | grep -iE 'Window #|dingtone'" 2>&1 | head -12
+
+      - name: 原始 logcat（不过滤，只挑 ERROR/WARN 与它自己）
+        run: |
+          set +e
+          echo "=== dingtone tag 全量（前 60）==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -i "dingtone" | head -60
+          echo "=== 全系统 E/F 级（前 40）==="
+          timeout 25 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -E "^[EF]/" | head -40
+          echo "=== flutter / dart / rn 痕迹 ==="
+          timeout 20 adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "flutter|dart|libapp|reactnative|hermes|jsi" | head -20
+
+      - name: uiautomator + 截图
+        run: |
+          set +e
+          mkdir -p /tmp/shots
+          timeout 60 adb -s 127.0.0.1:5555 shell uiautomator dump /sdcard/u.xml 2>&1 | tail -2
+          timeout 20 adb -s 127.0.0.1:5555 shell "cat /sdcard/u.xml" 2>/dev/null | grep -oE '(text|package)="[^"]*"' | sort -u | head -25
+          timeout 60 adb -s 127.0.0.1:5555 exec-out screencap -p > /tmp/shots/d1.png
+          ls -l /tmp/shots/d1.png
+
+      - name: 上传
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots3
+          path: /tmp/shots/*.png
+          if-no-files-found: warn
