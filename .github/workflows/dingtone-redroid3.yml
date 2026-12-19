@@ -1,0 +1,64 @@
+name: dingtone-redroid3
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - name: binderfs + redroid
+        run: |
+          set +e
+          sudo modprobe binder_linux && echo MODPROBE_OK
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs && echo BINDERFS_OK
+          mkdir -p /tmp/rd/data
+          sudo docker run -d --privileged --name rd \
+            -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+            redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+          for i in $(seq 1 15); do
+            sleep 10
+            st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+            echo "[$((i*10))s] $st"
+            echo "$st" | grep -qi "Up" && break
+          done
+
+      - name: 装 Dingtone
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          adb connect 127.0.0.1:5555 | head -2
+          sleep 6
+          adb -s 127.0.0.1:5555 wait-for-device
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          ls -lh /tmp/dt.xapk
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          ls -1 /tmp/dtx/*.apk
+          adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -4
+          echo "=== 装好了吗 ==="
+          adb -s 127.0.0.1:5555 shell pm list packages 2>/dev/null | grep -i dingtone
+
+      - name: monkey 拉起 + 观察
+        run: |
+          set +e
+          adb -s 127.0.0.1:5555 logcat -c
+          adb -s 127.0.0.1:5555 shell monkey -p me.dingtone.app.im -c android.intent.category.LAUNCHER 1 2>&1 | tail -3
+          sleep 35
+          echo "=== focus ==="
+          adb -s 127.0.0.1:5555 shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp"
+          echo "=== 进程 ==="
+          adb -s 127.0.0.1:5555 shell ps -A 2>/dev/null | grep -iE "dingtone"
+          echo "=== Dingtone 自己的日志 ==="
+          adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "dingtone|pairip|license|FATAL EXCEPTION|AndroidRuntime" | tail -30
+
+      - name: UI 状态
+        run: |
+          set +e
+          adb -s 127.0.0.1:5555 shell uiautomator dump /sdcard/u.xml 2>&1 | tail -1
+          echo "=== 页面文字 ==="
+          adb -s 127.0.0.1:5555 shell cat /sdcard/u.xml 2>/dev/null | grep -o 'text="[^"]*"' | sort -u | head -40
+          echo "=== activity ==="
+          adb -s 127.0.0.1:5555 shell dumpsys activity activities 2>/dev/null | grep -m3 "topResumedActivity\|mResumedActivity" | cut -c1-200
