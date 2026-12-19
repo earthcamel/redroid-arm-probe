@@ -1,0 +1,29 @@
+name: net-probe6
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 干净容器对照（docker 网络本身通不通）
+        run: |
+          set +e
+          echo "=== docker0 / NAT ==="
+          sudo iptables -t nat -L POSTROUTING -n 2>&1 | head -8
+          sudo sysctl net.ipv4.ip_forward 2>&1
+          ip -4 addr show docker0 2>&1 | head -4
+          echo "=== alpine ping（bridge 默认网络）==="
+          sudo timeout 90 docker run --rm alpine ping -c 2 -W 3 8.8.8.8 2>&1 | tail -4
+          echo "=== alpine HTTPS（bridge）==="
+          sudo timeout 90 docker run --rm alpine sh -c "wget -qO- --timeout=8 https://dingtone.me 2>&1 | head -c 120" 2>&1 | tail -3
+          echo "=== alpine DNS ==="
+          sudo timeout 60 docker run --rm alpine nslookup dingtone.me 2>&1 | tail -5
+          echo "=== alpine ping（host 网络）==="
+          sudo timeout 90 docker run --rm --network host alpine ping -c 2 -W 3 8.8.8.8 2>&1 | tail -4
+          echo "=== alpine HTTPS（host 网络）==="
+          sudo timeout 90 docker run --rm --network host alpine sh -c "wget -qO- --timeout=8 https://dingtone.me 2>&1 | head -c 120" 2>&1 | tail -3
