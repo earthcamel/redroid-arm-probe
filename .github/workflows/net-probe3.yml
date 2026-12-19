@@ -18,12 +18,13 @@ jobs:
 
       - name: 宿主出网对照
         run: |
-          echo "=== 宿主 curl api.dingtone.me ==="
-          curl -s -m 10 -o /dev/null -w "http=%{http_code} dns=%{time_namelookup}s conn=%{time_connect}s total=%{time_total}s\n" https://api.dingtone.me 2>&1
-          echo "=== 宿主 curl google ==="
-          curl -s -m 10 -o /dev/null -w "http=%{http_code} total=%{time_total}s\n" https://www.google.com 2>&1
-          echo "=== 宿主 ip route ==="
-          ip route 2>&1 | head -6
+          set +e
+          for u in https://dingtone.me https://www.dingtone.me https://res-im.dingtone.me https://www.google.com; do
+            echo "--- $u ---"
+            curl -s -m 10 -o /dev/null -w "http=%{http_code} dns=%{time_namelookup}s conn=%{time_connect}s total=%{time_total}s\n" "$u" 2>&1
+          done
+          echo "=== 宿主 ip route ==="; ip route 2>&1 | head -6
+          echo "=== 宿主 resolv.conf ==="; cat /etc/resolv.conf 2>&1 | head -5
 
       - name: Android 网络状态
         run: |
@@ -39,6 +40,11 @@ jobs:
           timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys connectivity | head -18"
           echo "=== Android eth0 / route ==="
           timeout 20 adb -s 127.0.0.1:5555 shell "ip -4 addr show eth0 2>&1 | head -6; ip route 2>&1 | head -6"
+          echo "=== adb ping 真实域名（dingtone.me / google）==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "ping -c 2 -W 2 dingtone.me" 2>&1 | tail -3
+          timeout 25 adb -s 127.0.0.1:5555 shell "ping -c 2 -W 2 www.google.com" 2>&1 | tail -3
+          echo "=== adb ping 纯 IP（判 ICMP）==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "ping -c 2 -W 2 1.1.1.1" 2>&1 | tail -3
           echo "=== DNS prop ==="
           timeout 20 adb -s 127.0.0.1:5555 shell "getprop | grep -iE 'dns|redroid_net' | head -10"
           echo "=== netd 日志 ==="
