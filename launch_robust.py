@@ -103,7 +103,19 @@ for idx, (gpu, extra, keep) in enumerate(PLANS, 1):
         # Android 侧 DNS（netd 属性）
         for prop in ("net.dns1", "net.dns2"):
             val = "8.8.8.8" if prop == "net.dns1" else "1.1.1.1"
-            print(f"  setprop {prop}:", sh(f"sudo docker exec rd setprop {prop} {val} 2>&1").strip()[:80], flush=True)
+            sh(f"sudo docker exec rd setprop {prop} {val} 2>&1")
+
+        # ---- 默认路由兜底：redroid 的 netd 会清掉 docker 的默认路由 ----
+        gw = sh("sudo docker inspect rd --format '{{range .NetworkSettings.Networks}}{{.Gateway}}{{end}}' 2>&1").strip()
+        if not gw or "/" in gw:
+            gw = "172.17.0.1"
+        print("docker gateway:", gw, flush=True)
+        print("route(before):", sh("sudo docker exec rd ip route 2>&1").strip().replace("\n", " | ")[:200], flush=True)
+        sh(f"sudo docker exec rd ip route add default via {gw} dev eth0 2>&1")
+        sh(f"sudo docker exec rd ip route replace default via {gw} dev eth0 2>&1")
+        print("route(after):", sh("sudo docker exec rd ip route 2>&1").strip().replace("\n", " | ")[:240], flush=True)
+        print("ping 8.8.8.8:", sh("sudo docker exec rd ping -c 2 -W 3 8.8.8.8 2>&1 | tail -2").strip()[:200], flush=True)
+        print("ping dingtone:", sh("sudo docker exec rd ping -c 2 -W 3 api.dingtone.me 2>&1 | tail -2").strip()[:200], flush=True)
         sys.exit(0)
 
 # ---------- 3. 重启 docker daemon 再试（exit129 且 logs 空时的兜底） ----------
