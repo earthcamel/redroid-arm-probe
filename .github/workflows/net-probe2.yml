@@ -1,0 +1,56 @@
+name: net-probe2
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 起 redroid
+        run: |
+          sudo apt-get install -y -qq android-tools-adb >/dev/null 2>&1
+          set -o pipefail
+          python3 -u launch_robust.py 2>&1 | tail -40
+
+      - name: 容器内网络（最准视角）
+        run: |
+          set +e
+          echo "=== 容器 ip addr ==="
+          sudo docker exec rd ip -4 addr 2>&1 | head -12
+          echo "=== 容器 route ==="
+          sudo docker exec rd ip route 2>&1 | head -10
+          echo "=== 容器内 ping 8.8.8.8 ==="
+          sudo docker exec rd ping -c 2 -W 3 8.8.8.8 2>&1 | tail -5
+          echo "=== 容器内 DNS 解析 ==="
+          sudo docker exec rd sh -c 'getprop | grep -i dns' 2>&1 | head -8
+          echo "=== /system/etc/resolv.conf ==="
+          sudo docker exec rd sh -c 'cat /system/etc/resolv.conf 2>&1 | head -3; ls -l /etc/resolv.conf 2>&1' 2>&1 | head -6
+          echo "=== netd DNS 状态（dumpsys）==="
+          sudo docker exec rd dumpsys connectivity 2>&1 | grep -iE "dns|NetworkAgentInfo|LinkAddress|valued" | head -14
+          echo "=== getprop net.* ==="
+          sudo docker exec rd sh -c 'getprop | grep -E "^\[net\.|dns" ' 2>&1 | head -14
+
+      - name: 从 adb 侧看
+        run: |
+          set +e
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== adb ping IP ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "ping -c 2 -W 2 8.8.8.8" 2>&1 | tail -4
+          echo "=== adb ping 域名 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "ping -c 2 -W 2 api.dingtone.me" 2>&1 | tail -4
+          echo "=== adb root + netd 设 DNS ==="
+          timeout 20 adb -s 127.0.0.1:5555 root 2>&1 | head -2
+          sleep 6
+          timeout 40 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 20 adb -s 127.0.0.1:5555 shell "cmd netd resolver setnetdns 100 eth0 8.8.8.8 1.1.1.1" 2>&1 | head -4
+          timeout 20 adb -s 127.0.0.1:5555 shell "ndc resolver setnetdns 100 eth0 8.8.8.8" 2>&1 | head -3
+          echo "=== 再解析 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "ping -c 2 -W 2 api.dingtone.me" 2>&1 | tail -4
+          echo "=== dumpsys connectivity 摘要 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "dumpsys connectivity | head -40" 2>&1 | head -40
