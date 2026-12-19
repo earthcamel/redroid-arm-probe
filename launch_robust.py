@@ -52,17 +52,25 @@ def ensure_binderfs():
 print("mount 表:", (sh("mount | grep binderfs").strip() or "(未挂)")[:160], flush=True)
 
 # ---------- 2. 五策略 ----------
-def try_launch(gpu, extra, keep, wait=10):
+def try_launch(gpu, extra, keep, net_host=False, wait=10):
     sh("sudo docker rm -f rd 2>/dev/null")
     if not keep:
         sh("rm -rf /tmp/rd/data")
     sh("mkdir -p /tmp/rd/data")
-    cmd = ("sudo docker run -d --privileged --name rd "
-           "--dns 8.8.8.8 --dns 1.1.1.1 "
-           f"-v /dev/binderfs:/dev/binderfs {extra} "
-           "-v /tmp/rd/data:/data -p 5555:5555 "
-           f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu} "
-           "androidboot.redroid_dns1=8.8.8.8 androidboot.redroid_dns2=1.1.1.1")
+    if net_host:
+        cmd = ("sudo docker run -d --privileged --network host --name rd "
+               "--dns 8.8.8.8 --dns 1.1.1.1 "
+               f"-v /dev/binderfs:/dev/binderfs {extra} "
+               "-v /tmp/rd/data:/data "
+               f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu} "
+               "androidboot.redroid_dns1=8.8.8.8 androidboot.redroid_dns2=1.1.1.1")
+    else:
+        cmd = ("sudo docker run -d --privileged --name rd "
+               "--dns 8.8.8.8 --dns 1.1.1.1 "
+               f"-v /dev/binderfs:/dev/binderfs {extra} "
+               "-v /tmp/rd/data:/data -p 5555:5555 "
+               f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu} "
+               "androidboot.redroid_dns1=8.8.8.8 androidboot.redroid_dns2=1.1.1.1")
     out = sh(cmd).strip()
     print(f"  run -> {out[:70]}", flush=True)
     for i in range(wait):
@@ -81,20 +89,20 @@ def try_launch(gpu, extra, keep, wait=10):
     return False
 
 PLANS = [
-    ("guest", "", False),
-    ("guest", "-v /dev/binder:/dev/binder", False),
-    ("guest", "", True),
-    ("swiftshader", "", False),
-    ("guest", "-v /dev/dri:/dev/dri", False),
+    ("guest", "", False, True),                      # host 网络优先（bridge 出网不通）
+    ("guest", "", False, False),
+    ("guest", "-v /dev/binder:/dev/binder", False, False),
+    ("swiftshader", "", False, False),
+    ("guest", "-v /dev/dri:/dev/dri", False, False),
 ]
 
-for idx, (gpu, extra, keep) in enumerate(PLANS, 1):
-    sec(f"2.{idx} attempt gpu={gpu} extra='{extra}'")
+for idx, (gpu, extra, keep, nh) in enumerate(PLANS, 1):
+    sec(f"2.{idx} attempt gpu={gpu} net={'host' if nh else 'bridge'} extra='{extra}'")
     if not ensure_binderfs():
         print("  !! binderfs 未就绪，跳过", flush=True)
         continue
-    if try_launch(gpu, extra, keep):
-        print(f"STARTED_OK attempt={idx} gpu={gpu}")
+    if try_launch(gpu, extra, keep, nh):
+        print(f"STARTED_OK attempt={idx} gpu={gpu} net={'host' if nh else 'bridge'}")
 
         # ---- DNS 兜底：redroid 镜像里没有 /etc/resolv.conf ----
         time.sleep(10)
@@ -126,11 +134,11 @@ time.sleep(10)
 print("docker 版本(after):", sh("sudo docker version --format '{{.Server.Version}}' 2>&1").strip()[:80], flush=True)
 print("iommu/dmesg 尾部:", (sh("sudo dmesg 2>/dev/null | tail -8").strip() or "(无)")[:400], flush=True)
 
-for idx, (gpu, extra, keep) in enumerate(PLANS[:3], 1):
-    sec(f"3.{idx} attempt(after restart) gpu={gpu} extra='{extra}'")
+for idx, (gpu, extra, keep, nh) in enumerate(PLANS[:3], 1):
+    sec(f"3.{idx} attempt(after restart) gpu={gpu} net={'host' if nh else 'bridge'} extra='{extra}'")
     if not ensure_binderfs():
         continue
-    if try_launch(gpu, extra, keep):
+    if try_launch(gpu, extra, keep, nh):
         print(f"STARTED_OK_AFTER_RESTART attempt={idx} gpu={gpu}", flush=True)
         sys.exit(0)
 
