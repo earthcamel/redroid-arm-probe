@@ -1,0 +1,49 @@
+name: net-probe5
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 起 redroid (host net)
+        run: |
+          sudo apt-get install -y -qq android-tools-adb >/dev/null 2>&1
+          set -o pipefail
+          python3 -u launch_robust.py 2>&1 | tail -20
+
+      - name: ip rule / iptables / arp
+        run: |
+          set +e
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 25 adb -s 127.0.0.1:5555 root 2>&1 | head -2
+          sleep 6
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== ip rule ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "ip rule list 2>&1" | head -12
+          echo "=== Android 路由表（含 fwmark 表）==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "ip route show table all 2>&1 | head -12"
+          echo "=== /proc/net/route ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "cat /proc/net/route 2>&1 | head -6"
+          echo "=== arp（邻居表）==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "ip neigh 2>&1 | head -8"
+          echo "=== iptables filter OUTPUT ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "iptables -L OUTPUT -n 2>&1 | head -12"
+          echo "=== iptables 策略默认 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "iptables -S 2>&1 | head -20"
+          echo "=== 手工 ping 网关 ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "ping -c 1 -W 2 10.1.0.1" 2>&1 | tail -2
+          echo "=== arping 网关 ==="
+          timeout 25 adb -s 127.0.0.1:5555 shell "ping -c 1 -W 2 -I eth0 10.1.0.1" 2>&1 | tail -2
+          echo "=== 试清空 OUTPUT 链后 ping ==="
+          timeout 20 adb -s 127.0.0.1:5555 shell "iptables -P OUTPUT ACCEPT; iptables -F OUTPUT" 2>&1 | head -3
+          timeout 20 adb -s 127.0.0.1:5555 shell "ping -c 2 -W 2 1.1.1.1" 2>&1 | tail -2
+          echo "=== 宿主侧看一下有没有 NAT ==="
+          sudo iptables -t nat -L POSTROUTING -n 2>&1 | head -8
+          sudo sysctl net.ipv4.ip_forward 2>&1
