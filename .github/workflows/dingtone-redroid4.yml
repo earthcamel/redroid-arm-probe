@@ -1,0 +1,64 @@
+name: dingtone-redroid4
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - name: binderfs + redroid
+        run: |
+          set +e
+          sudo modprobe binder_linux
+          sudo mkdir -p /dev/binderfs
+          sudo mount -t binder binder /dev/binderfs
+          mkdir -p /tmp/rd/data
+          sudo docker run -d --privileged --name rd \
+            -v /dev/binderfs:/dev/binderfs -v /tmp/rd/data:/data -p 5555:5555 \
+            redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode=guest
+          for i in $(seq 1 15); do
+            sleep 10
+            st=$(sudo docker ps --format '{{.Status}}' --filter name=rd)
+            echo "[$((i*10))s] $st"
+            echo "$st" | grep -qi "Up" && break
+          done
+
+      - name: 装 + 查 launcher
+        run: |
+          set +e
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          adb connect 127.0.0.1:5555 | head -2
+          sleep 6
+          adb -s 127.0.0.1:5555 wait-for-device
+          curl -sL --max-time 420 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -3
+          echo "=== resolve-activity ==="
+          adb -s 127.0.0.1:5555 shell cmd package resolve-activity --brief me.dingtone.app.im 2>&1 | tail -4
+          echo "=== 所有含 LAUNCHER 的 activity ==="
+          adb -s 127.0.0.1:5555 shell cmd package query-activities -a android.intent.action.MAIN -c android.intent.category.LAUNCHER 2>&1 | grep -i dingtone | head -6
+          echo "=== manifest 里的 activity（dump package）==="
+          adb -s 127.0.0.1:5555 shell dumpsys package me.dingtone.app.im 2>/dev/null | grep -iE "Activity|android.intent" | head -20
+
+      - name: 用正确 component 启动
+        run: |
+          set +e
+          adb -s 127.0.0.1:5555 logcat -c
+          adb -s 127.0.0.1:5555 shell am start -a android.intent.action.MAIN \
+            -c android.intent.category.LAUNCHER -p me.dingtone.app.im 2>&1 | head -6
+          sleep 30
+          echo "=== focus ==="
+          adb -s 127.0.0.1:5555 shell dumpsys window 2>/dev/null | grep mCurrentFocus
+          echo "=== 进程 ==="
+          adb -s 127.0.0.1:5555 shell ps -A 2>/dev/null | grep -i dingtone
+          echo "=== 崩溃日志 ==="
+          adb -s 127.0.0.1:5555 logcat -d -v brief 2>/dev/null | grep -iE "dingtone|FATAL|AndroidRuntime|pairip|Unsatisfied|dlopen" | tail -25
+
+      - name: UI
+        run: |
+          set +e
+          adb -s 127.0.0.1:5555 shell uiautomator dump /sdcard/u.xml 2>&1 | tail -1
+          adb -s 127.0.0.1:5555 shell cat /sdcard/u.xml 2>/dev/null | grep -o 'text="[^"]*"' | sort -u | head -35
