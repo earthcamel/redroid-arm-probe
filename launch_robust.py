@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # launch_robust.py v2 — 先验 binder 模块（无模块立刻判本 runner 不可用），再五策略起 redroid
-import subprocess, time, sys
+import subprocess, time, sys, os
+
+RDROID_IMAGE = os.environ.get("RDROID_IMAGE", "redroid/redroid:13.0.0-latest")
 
 def sh(cmd, t=180):
     try:
@@ -62,14 +64,14 @@ def try_launch(gpu, extra, keep, net_host=False, wait=10):
                "--dns 8.8.8.8 --dns 1.1.1.1 "
                f"-v /dev/binderfs:/dev/binderfs {extra} "
                "-v /tmp/rd/data:/data "
-               f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu} "
+               f"{RDROID_IMAGE} androidboot.redroid_gpu_mode={gpu} "
                "androidboot.redroid_dns1=8.8.8.8 androidboot.redroid_dns2=1.1.1.1")
     else:
         cmd = ("sudo docker run -d --privileged --name rd "
                "--dns 8.8.8.8 --dns 1.1.1.1 "
                f"-v /dev/binderfs:/dev/binderfs {extra} "
                "-v /tmp/rd/data:/data -p 5555:5555 "
-               f"redroid/redroid:13.0.0-latest androidboot.redroid_gpu_mode={gpu} "
+               f"{RDROID_IMAGE} androidboot.redroid_gpu_mode={gpu} "
                "androidboot.redroid_dns1=8.8.8.8 androidboot.redroid_dns2=1.1.1.1")
     out = sh(cmd).strip()
     print(f"  run -> {out[:70]}", flush=True)

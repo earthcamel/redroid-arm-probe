@@ -1,0 +1,77 @@
+name: dingtone-gms
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 构建带 GMS(MindTheGapps arm64) 的 redroid 镜像
+        run: |
+          set +e
+          sudo apt-get install -y -qq lzip python3-pip git >/dev/null 2>&1
+          cd /tmp
+          rm -rf rs && git clone --depth 1 https://github.com/ayasa520/redroid-script.git rs
+          cd rs
+          pip3 install -q -r requirements.txt 2>&1 | tail -2
+          echo "=== host arch ==="
+          python3 -c "import platform;print(platform.machine())"
+          echo "=== 生成 Dockerfile + 下载 GApps ==="
+          python3 redroid.py -a 13.0.0 -mtg 2>&1 | tail -15
+          echo "=== Dockerfile ==="
+          cat Dockerfile
+          echo "=== gapps 目录规模 ==="
+          du -sh mindthegapps 2>/dev/null; ls mindthegapps/system 2>/dev/null | head
+          echo "=== docker build ==="
+          sudo docker build -t dtgms:13 . 2>&1 | tail -10
+          sudo docker images | grep -E 'dtgms|redroid'
+
+      - name: 起容器（带 GMS 镜像）
+        env:
+          RDROID_IMAGE: dtgms:13
+        run: |
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          set -o pipefail
+          python3 -u launch_robust.py 2>&1 | tail -60
+
+      - name: 验 GMS + 装 Dingtone
+        run: |
+          set +e
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== GMS 包检查 ==="
+          timeout 30 adb -s 127.0.0.1:5555 shell pm list packages 2>/dev/null | grep -iE 'gms|vending|gsf|gsm' || echo "NO_GMS_PKG"
+          timeout 30 adb -s 127.0.0.1:5555 shell "ls /system/priv-app | grep -i -E 'gms|prebuilt'" || echo NO_PRIVAPP_GMS
+          curl -sL --max-time 480 -o /tmp/dt.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/dingtone.xapk"
+          mkdir -p /tmp/dtx && unzip -o -q /tmp/dt.xapk -d /tmp/dtx
+          timeout 300 adb -s 127.0.0.1:5555 install-multiple -r -d /tmp/dtx/*.apk 2>&1 | tail -2
+          timeout 20 adb -s 127.0.0.1:5555 root
+          sleep 6
+          timeout 30 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 15 adb -s 127.0.0.1:5555 shell id
+
+      - name: 拉起 + drive6（建号 → 取号）
+        run: |
+          set +e
+          mkdir -p /tmp/shots
+          timeout 25 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.SplashActivity 2>&1 | head -4
+          sleep 20
+          timeout 1500 python3 -u drive6.py 2>&1 | tail -160
+
+      - name: 上传
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gms-out
+          path: |
+            /tmp/shots/*.png
+            /tmp/shots/*.xml
+            /tmp/shots/*.txt
+            /tmp/drive_log.txt
+          if-no-files-found: warn

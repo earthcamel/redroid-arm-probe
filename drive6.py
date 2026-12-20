@@ -175,6 +175,12 @@ for rnd in range(1, 13):
         say(f"  点 Nearby ({loc['cx']},{loc['cy']})")
         tap(loc["cx"], loc["cy"]); time.sleep(12); continue
 
+    # 新用户引导 Welcome 页的 GO!（上一发就断在这里）
+    go = find(ns, rid_sub="continue_click") or find(ns, text_sub="go!")
+    if go:
+        say(f"  点 GO! ({go['cx']},{go['cy']})")
+        tap(go["cx"], go["cy"]); time.sleep(8); continue
+
     et = find(ns, cls="EditText")
     if et:
         say(f"  输入区号 212 → ({et['cx']},{et['cy']})")
