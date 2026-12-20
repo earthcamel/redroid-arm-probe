@@ -76,8 +76,13 @@ def show(tag):
 # 1. 装 Aurora
 say("=== 1. 下+装 Aurora ===")
 hx("rm -f /tmp/aurora.apk")
-o = hx(f"curl -sL --max-time 180 -o /tmp/aurora.apk '{AURORA_URL}'; stat -c %s /tmp/aurora.apk", 220)
-say("  size=" + (o.strip().splitlines() or ["?"])[-1])
+RAW = "https://raw.githubusercontent.com/earthcamel/redroid-arm-probe/main/aurora_store_77.apk"
+EXPECT = 9950822
+o = hx(f"for i in 1 2 3; do curl -sL --max-time 300 -C - -o /tmp/aurora.apk '{RAW}'; s=$(stat -c %s /tmp/aurora.apk 2>/dev/null || echo 0); echo $s; [ \"$s\" -ge {EXPECT} ] && break; sleep 5; done; stat -c %s /tmp/aurora.apk", 900)
+size = int((o.strip().splitlines() or ["0"])[-1] or 0)
+say(f"  size={size} (expect {EXPECT})")
+if size < EXPECT:
+    say("  ✗ Aurora 仍不完整，终止"); LOG.close(); raise SystemExit
 r = adb(["install","-r","-g","/tmp/aurora.apk"], 300)
 say("  " + r.strip()[-120:])
 
