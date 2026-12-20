@@ -197,6 +197,7 @@ for phone in CANDS:
 
     say("  === 盯 freereceivesms 号页 ===")
     code, hit = None, None
+    items, u = None, None
     for w in range(10):
         items, u = read_sms(phone)
         if items is None:
