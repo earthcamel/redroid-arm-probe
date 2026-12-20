@@ -62,7 +62,7 @@ jobs:
           mkdir -p /tmp/shots
           timeout 25 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.SplashActivity 2>&1 | head -4
           sleep 20
-          timeout 1500 python3 -u drive6.py 2>&1 | tail -160
+          timeout 1500 python3 -u drive7.py 2>&1 | tail -170
 
       - name: 上传
         if: always()
