@@ -72,13 +72,13 @@ jobs:
           timeout 30 adb -s 127.0.0.1:5555 wait-for-device
           timeout 15 adb -s 127.0.0.1:5555 shell id
 
-      - name: 拉起 + drive28（建号→清权限→选号入口→搜索出号）
+      - name: 拉起 + drive29（点国际号ViewGroup → 国家/区号 → 搜号）
         run: |
           set +e
           mkdir -p /tmp/shots
           timeout 25 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.SplashActivity 2>&1 | head -4
           sleep 20
-          timeout 1500 python3 -u drive28.py 2>&1 | tail -230
+          timeout 1500 python3 -u drive29.py 2>&1 | tail -240
 
       - name: 上传
         if: always()
