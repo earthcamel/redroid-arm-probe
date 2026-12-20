@@ -171,7 +171,7 @@ say("    " + sh(["shell", f"find /data/data/{PKG} -name '*.xml' 2>/dev/null"], 3
 say("  4) 应用数据是不是在 /data/user/0/ :")
 say("    " + sh(["shell", f"ls /data/user/0/{PKG}/shared_prefs/ 2>&1"], 25).replace("\n", " | ")[:600])
 say("  5) 是否被锁（App 在跑时 uid 目录权限）:")
-say("    " + sh(["shell", f"stat -c '%U:%G %a' /data/data/{PKG}/shared_prefs 2>&1"], 20)
+say("    " + sh(["shell", f"stat -c '%U:%G %a' /data/data/{PKG}/shared_prefs 2>&1"], 20))
 say("  6) run-as 能否进（debuggable 才行）:")
 say("    " + sh(["shell", f"run-as {PKG} ls shared_prefs 2>&1"], 20).replace("\n", " | ")[:400])
 
