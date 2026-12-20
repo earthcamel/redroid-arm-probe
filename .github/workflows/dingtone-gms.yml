@@ -72,7 +72,7 @@ jobs:
           timeout 30 adb -s 127.0.0.1:5555 wait-for-device
           timeout 15 adb -s 127.0.0.1:5555 shell id
 
-      - name: 拉起 + drive53（dump private_phone表 + ExtendPeriod触发号激活）
+      - name: 拉起 + drive54（伪装美国真机SM-G998U+走完免费号引导+试价）
         env:
           MG_ADDR: ${{ secrets.MAIL3_ADDR }}
           MG_PW: ${{ secrets.MAIL3_PW }}
@@ -82,7 +82,7 @@ jobs:
           mkdir -p /tmp/shots
           timeout 25 adb -s 127.0.0.1:5555 shell am start -n me.dingtone.app.im/.activity.SplashActivity 2>&1 | head -4
           sleep 20
-          timeout 1500 python3 -u drive53.py 2>&1 | tail -420
+          timeout 1500 python3 -u drive54.py 2>&1 | tail -440
 
       - name: 上传
         if: always()
