@@ -1,2 +1,20 @@
 === 86.1 zygisk INSERT ===
   echo: hi
+  
+  settings: key=bootloop|value=0
+key=zygisk|value=1
+=== 86.2 PIF 安装 ===
+  - Device is system-as-root
+*****************************
+ Play Integrity Fix [INJECT] 
+ by chiteroman, KOWX712 
+*****************************
+*******************
+ Powered by Magisk 
+*******************
+- Extracting module files
+- Done
+  modules: playintegrityfix
+=== 86.3 kill + rm + 重起（保留 data）===
+  kill: rd
+  rm: rd
