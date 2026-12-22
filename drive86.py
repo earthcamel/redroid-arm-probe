@@ -12,8 +12,7 @@ LOG = open("/tmp/drive_log.txt", "a")
 def say(s):
     print(s); LOG.write(str(s) + "\n"); LOG.flush()
 
-def sh_cmd(args, t=60, tag="c"):
-    """Popen + timeout -k + 输出落文件 + stdin DEVNULL（不走 shell，不建管道）"""
+def _run_cmd(args, t, tag):
     out = f"/tmp/_o_{tag}.txt"
     try:
         with open(out, "wb") as f:
@@ -33,6 +32,21 @@ def sh_cmd(args, t=60, tag="c"):
         return open(out, encoding="utf-8", errors="ignore").read().strip()
     except Exception:
         return ""
+
+def sh_cmd(args, t=60, tag="c"):
+    """看门狗：调用放子线程 + join 限时；卡住就报 __HUNG__ 并往下走"""
+    box = {}
+    def go():
+        try:
+            box["v"] = _run_cmd(args, t, tag)
+        except Exception as e:
+            box["v"] = f"__EXC__ {e}"
+    th = threading.Thread(target=go, daemon=True)
+    th.start()
+    th.join(t + 25)
+    if th.is_alive():
+        return f"__HUNG__ {t+25}s tag={tag}"
+    return box.get("v", "__NONE__")
 
 def _sync():
     """实时把 /tmp/drive_log.txt 推到仓库 progress.txt（HTTP API，不走 git）"""
@@ -63,6 +77,7 @@ def _sync():
 threading.Thread(target=_sync, daemon=True).start()
 
 say("=== 86.1 zygisk INSERT ===")
+say("  echo: " + sh_cmd(ADB + ["shell", "echo", "hi"], 15, "e0")[:100])
 say("  " + sh_cmd(ADB + ["shell", "magisk --sqlite \"INSERT OR REPLACE INTO settings (key,value) VALUES('zygisk',1)\""], 60, "z1")[:200])
 say("  settings: " + sh_cmd(ADB + ["shell", "magisk --sqlite \"SELECT key,value FROM settings\""], 60, "z2")[:200])
 
