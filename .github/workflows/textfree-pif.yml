@@ -74,13 +74,32 @@ jobs:
           done
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
-      - name: drive83（Zygisk INSERT + docker restart → TextFree，落文件防挂）
+      - name: A. drive84a（Zygisk INSERT + PIF 模块）
         run: |
           set +e
           mkdir -p /tmp/shots
-          timeout 900 python3 -u drive83.py > /tmp/drive.out 2>&1
-          tail -500 /tmp/drive.out
-          pkill -f 'adb ' 2>/dev/null || true
+          timeout 300 python3 -u drive84a.py > /tmp/a.out 2>&1
+          tail -100 /tmp/a.out
+
+      - name: B. docker restart + 等设备回来
+        run: |
+          set +e
+          sudo docker restart rd
+          sleep 20
+          for i in $(seq 1 20); do
+            timeout 10 adb connect 127.0.0.1:5555
+            st=$(timeout 10 adb -s 127.0.0.1:5555 get-state 2>&1)
+            echo "[$i] state=$st"
+            if [ "$st" = "device" ]; then break; fi
+            sleep 6
+          done
+          sudo docker ps -a --format '{{.Status}}' --filter name=rd
+
+      - name: C. drive84b（验证 + TextFree）
+        run: |
+          set +e
+          timeout 600 python3 -u drive84b.py > /tmp/c.out 2>&1
+          tail -400 /tmp/c.out
 
       - name: 上传
         if: always()
