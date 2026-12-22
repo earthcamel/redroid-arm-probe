@@ -94,19 +94,22 @@ jobs:
           timeout -k 5 60 sudo docker start rd || echo "START_FAIL"
           sudo docker ps -a --format '{{.Status}}' --filter name=rd
 
-      - name: B3. 等设备回来（全落文件，不走管道）
+      - name: B3. 等设备回来（整段硬超时 300s）
         run: |
           set +e
-          adb start-server >/dev/null 2>&1
-          sleep 20
-          for i in $(seq 1 20); do
-            timeout -k 3 10 adb connect 127.0.0.1:5555 > /tmp/conn.txt 2>&1
-            timeout -k 3 10 adb -s 127.0.0.1:5555 get-state > /tmp/st.txt 2>&1
-            st=$(tr -d '\r\n' < /tmp/st.txt)
-            echo "[$i] state=$st"
-            if [ "$st" = "device" ]; then break; fi
-            sleep 6
-          done
+          timeout -k 5 300 bash -c '
+            adb start-server >/dev/null 2>&1
+            sleep 20
+            for i in $(seq 1 25); do
+              timeout -k 3 8 adb connect 127.0.0.1:5555 > /tmp/conn.txt 2>&1
+              timeout -k 3 8 adb -s 127.0.0.1:5555 get-state > /tmp/st.txt 2>&1
+              st=$(tr -d "\r\n" < /tmp/st.txt)
+              echo "[$i] state=$st"
+              if [ "$st" = "device" ]; then break; fi
+              sleep 5
+            done
+          '
+          echo "b3 rc=$?"
           sudo docker ps -a --format '{{.Status}}' --filter name=rd
 
       - name: C. drive84b（验证 + TextFree）
