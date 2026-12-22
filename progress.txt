@@ -1,1 +1,2 @@
-same-content-test
+=== 86.1 zygisk INSERT ===
+  echo: hi
