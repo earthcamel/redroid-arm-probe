@@ -60,11 +60,11 @@ jobs:
           mkdir -p /tmp/tfx && unzip -o -q /tmp/tf.xapk -d /tmp/tfx
           ls -la /tmp/tfx
 
-      - name: 拉起 + drive79（TextFree 死因：显式activity + crash buffer）
+      - name: 拉起 + drive80（GMS 死因 + Play 状态）
         run: |
           set +e
           mkdir -p /tmp/shots
-          timeout 900 python3 -u drive79.py 2>&1 | tail -600
+          timeout 900 python3 -u drive80.py 2>&1 | tail -600
 
       - name: 上传
         if: always()
