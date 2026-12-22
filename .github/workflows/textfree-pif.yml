@@ -81,15 +81,22 @@ jobs:
           timeout 300 python3 -u drive84a.py > /tmp/a.out 2>&1
           tail -100 /tmp/a.out
 
-      - name: B. 重启容器（stop -t 5 / kill → start）+ 等设备回来
+      - name: B1. 停容器（timeout -k 强杀）
         run: |
           set +e
-          echo "stop:"
-          timeout 30 sudo docker stop -t 5 rd || echo "stop timeout"
-          timeout 10 sudo docker kill rd 2>/dev/null || true
-          sleep 3
-          echo "start:"
-          timeout 90 sudo docker start rd || echo "start failed"
+          timeout -k 5 25 sudo docker stop -t 5 rd || echo "STOP_TIMEOUT_OR_FAIL"
+          timeout -k 5 10 sudo docker kill rd 2>/dev/null || echo "KILL_SKIP"
+          sudo docker ps -a --format '{{.Status}}' --filter name=rd
+
+      - name: B2. 起容器
+        run: |
+          set +e
+          timeout -k 5 60 sudo docker start rd || echo "START_FAIL"
+          sudo docker ps -a --format '{{.Status}}' --filter name=rd
+
+      - name: B3. 等设备回来
+        run: |
+          set +e
           sleep 20
           for i in $(seq 1 20); do
             timeout 10 adb connect 127.0.0.1:5555
