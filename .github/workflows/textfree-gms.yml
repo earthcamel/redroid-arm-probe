@@ -1,0 +1,78 @@
+name: textfree-gms
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 缓存 GMS 镜像
+        id: imgcache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/dtgms13.tar
+          key: dtgms13-mtg-v1
+
+      - name: 构建带 GMS(MindTheGapps arm64) 的 redroid 镜像（缓存未命中）
+        if: steps.imgcache.outputs.cache-hit != 'true'
+        run: |
+          set +e
+          sudo apt-get install -y -qq lzip python3-pip git >/dev/null 2>&1
+          cd /tmp
+          rm -rf rs && git clone --depth 1 https://github.com/ayasa520/redroid-script.git rs
+          cd rs
+          pip3 install -q -r requirements.txt 2>&1 | tail -2
+          python3 redroid.py -a 13.0.0 -mtg 2>&1 | tail -10
+          du -sh mindthegapps 2>/dev/null
+          sudo docker build -t dtgms:13 . 2>&1 | tail -8
+          sudo docker save -o /tmp/dtgms13.tar dtgms:13
+          ls -la /tmp/dtgms13.tar
+
+      - name: 载入镜像（缓存命中）
+        if: steps.imgcache.outputs.cache-hit == 'true'
+        run: |
+          set +e
+          sudo docker load -i /tmp/dtgms13.tar 2>&1 | tail -3
+          sudo docker images | grep -E 'dtgms' || echo "LOAD_FAILED"
+
+      - name: 起容器（带 GMS 镜像）
+        env:
+          RDROID_IMAGE: dtgms:13
+        run: |
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          set -o pipefail
+          python3 -u launch_robust.py 2>&1 | tail -60
+
+      - name: 拉 TextFree 包 + 验 GMS
+        run: |
+          set +e
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 10
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          echo "=== GMS 包检查 ==="
+          timeout 30 adb -s 127.0.0.1:5555 shell pm list packages 2>/dev/null | grep -iE 'gms|vending|gsf|gsm' || echo "NO_GMS_PKG"
+          curl -sL --max-time 480 -o /tmp/tf.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/tf.xapk"
+          mkdir -p /tmp/tfx && unzip -o -q /tmp/tf.xapk -d /tmp/tfx
+          ls -la /tmp/tfx
+
+      - name: 拉起 + drive78（TextFree × PairIP 翻案验证）
+        run: |
+          set +e
+          mkdir -p /tmp/shots
+          timeout 900 python3 -u drive78.py 2>&1 | tail -600
+
+      - name: 上传
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tf-out
+          path: |
+            /tmp/shots/*.png
+            /tmp/shots/*.xml
+            /tmp/drive_log.txt
+          if-no-files-found: warn
