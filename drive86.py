@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # drive86.py — 一把梭: zygisk INSERT → PIF → kill/rm → 同 data 重起容器 → 等设备 → TextFree 测
-import subprocess, os, time, re, threading
+import subprocess, os, time, re
 
 SERIAL = os.environ.get("SERIAL", "127.0.0.1:5555")
 ADB = ["adb", "-s", SERIAL]
@@ -34,47 +34,7 @@ def _run_cmd(args, t, tag):
         return ""
 
 def sh_cmd(args, t=60, tag="c"):
-    """看门狗：调用放子线程 + join 限时；卡住就报 __HUNG__ 并往下走"""
-    box = {}
-    def go():
-        try:
-            box["v"] = _run_cmd(args, t, tag)
-        except Exception as e:
-            box["v"] = f"__EXC__ {e}"
-    th = threading.Thread(target=go, daemon=True)
-    th.start()
-    th.join(t + 25)
-    if th.is_alive():
-        return f"__HUNG__ {t+25}s tag={tag}"
-    return box.get("v", "__NONE__")
-
-def _sync():
-    """实时把 /tmp/drive_log.txt 推到仓库 progress.txt（HTTP API，不走 git）"""
-    import urllib.request, base64, json
-    tok = os.environ.get("GH_TOKEN", "")
-    url = "https://api.github.com/repos/earthcamel/redroid-arm-probe/contents/progress.txt"
-    hdr = {"Authorization": "token " + tok, "Accept": "application/vnd.github+json"}
-    while True:
-        try:
-            data = open("/tmp/drive_log.txt", "rb").read()
-            sha = ""
-            try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=15) as r:
-                    sha = json.load(r).get("sha", "")
-            except Exception:
-                pass
-            body = {"message": "progress", "content": base64.b64encode(data).decode()}
-            if sha:
-                body["sha"] = sha
-            req = urllib.request.Request(url, data=json.dumps(body).encode(), method="PUT",
-                                         headers={**hdr, "Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                r.read()
-        except Exception:
-            pass
-        time.sleep(10)
-
-threading.Thread(target=_sync, daemon=True).start()
+    return _run_cmd(args, t, tag)
 
 say("=== 86.1 zygisk INSERT ===")
 say("  echo: " + sh_cmd(ADB + ["shell", "echo", "hi"], 15, "e0")[:100])
