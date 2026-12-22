@@ -77,28 +77,36 @@ jobs:
           done
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
-      - name: D. drive86（zygisk INSERT + PIF + kill/rm 重起 + TextFree）
+      - name: D1. drive86a（zygisk INSERT + PIF）
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
           mkdir -p /tmp/shots
-          API="https://api.github.com/repos/earthcamel/redroid-arm-probe/contents/progress.txt"
-          (
-            while true; do
-              if [ -f /tmp/drive_log.txt ]; then
-                B64=$(base64 -w0 /tmp/drive_log.txt)
-                SHA=$(curl -s -H "Authorization: token $GH_TOKEN" "$API" 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('sha',''))" 2>/dev/null)
-                if [ -n "$SHA" ]; then
-                  printf '{"message":"progress","content":"%s","sha":"%s"}' "$B64" "$SHA" > /tmp/pb.json
-                  curl -s -X PUT -H "Authorization: token $GH_TOKEN" -H "Content-Type: application/json" --data @/tmp/pb.json "$API" >/dev/null
-                fi
-              fi
-              sleep 8
-            done
-          ) >/dev/null 2>&1 &
-          timeout -k 5 900 python3 -u drive86.py > /tmp/d86.out 2>&1
-          tail -200 /tmp/d86.out
+          bash push_progress.sh >/dev/null 2>&1 &
+          timeout -k 5 240 python3 -u drive86a.py > /tmp/d1.out 2>&1
+          tail -60 /tmp/d1.out
+
+      - name: D2. kill/rm + 同 data 重起容器
+        env:
+          RDROID_IMAGE: redroid/redroid:13.0.0_mindthegapps_magisk
+          RDROID_EXTRA_PROPS: "ro.product.brand=google ro.build.fingerprint=google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys"
+          RDROID_KEEP_DATA: "1"
+        run: |
+          set +e
+          timeout -k 5 30 sudo docker kill rd || true
+          timeout -k 5 30 sudo docker rm -f rd || true
+          timeout -k 5 500 python3 -u launch_robust.py 2>&1 | tail -40
+
+      - name: D3. drive86b（等设备 + 验证 + TextFree）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          bash push_progress.sh >/dev/null 2>&1 &
+          timeout -k 5 700 python3 -u drive86b.py > /tmp/d3.out 2>&1
+          tail -300 /tmp/d3.out
+
 
       - name: 上传
         if: always()
