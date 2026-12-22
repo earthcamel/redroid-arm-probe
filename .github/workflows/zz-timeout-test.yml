@@ -1,0 +1,57 @@
+name: zz-timeout-test
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+
+jobs:
+  t:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - name: a. timeout 包裹 python（应 ~15 秒结束）
+        run: |
+          set +e
+          date -u +%T
+          timeout -k 5 15 python3 -u -c "import time; print('a-start', flush=True); time.sleep(120)"
+          echo "a-rc=$?"
+          date -u +%T
+
+      - name: b. python 里 Popen timeout（应 ~25 秒结束）
+        run: |
+          set +e
+          date -u +%T
+          cat > /tmp/tb.py <<'PYEOF'
+          import subprocess
+          p = subprocess.Popen(['timeout', '-k', '3', '20', 'sleep', '100'],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+          try:
+              p.wait(timeout=25)
+              print('b-waited rc', p.returncode, flush=True)
+          except subprocess.TimeoutExpired:
+              print('b-outer-timeout', flush=True)
+              p.kill()
+          print('b-done', flush=True)
+          PYEOF
+          timeout -k 5 60 python3 -u /tmp/tb.py
+          date -u +%T
+
+      - name: c. GH_TOKEN + urllib 测试
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          cat > /tmp/tc.py <<'PYEOF'
+          import urllib.request, os
+          url = "https://api.github.com/repos/earthcamel/redroid-arm-probe/contents/progress.txt"
+          hdr = {"Authorization": "token " + os.environ.get("GH_TOKEN", ""), "Accept": "application/vnd.github+json"}
+          print("c-toklen", len(os.environ.get("GH_TOKEN", "")), flush=True)
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=15) as r:
+                  print("c-urllib status", r.status, flush=True)
+          except Exception as e:
+              print("c-urllib err", repr(e), flush=True)
+          PYEOF
+          python3 -u /tmp/tc.py
