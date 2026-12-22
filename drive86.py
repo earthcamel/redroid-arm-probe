@@ -8,6 +8,17 @@ PKG = "com.pinger.textfree"
 os.makedirs("/tmp/shots", exist_ok=True)
 LOG = open("/tmp/drive_log.txt", "a")
 
+import threading, shutil
+def _sync():
+    while True:
+        try:
+            shutil.copyfile("/tmp/drive_log.txt", "progress.txt")
+            subprocess.run("git add progress.txt && git -c user.name=hermes -c user.email=hermes@local commit -q -m progress && git push -q", shell=True, timeout=40)
+        except Exception:
+            pass
+        time.sleep(15)
+threading.Thread(target=_sync, daemon=True).start()
+
 def say(s):
     print(s); LOG.write(str(s) + "\n"); LOG.flush()
 
