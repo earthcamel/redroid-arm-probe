@@ -4,6 +4,7 @@ import subprocess, time, sys, os
 
 RDROID_IMAGE = os.environ.get("RDROID_IMAGE", "redroid/redroid:13.0.0-latest")
 EXTRA_PROPS = os.environ.get("RDROID_EXTRA_PROPS", "").strip()
+KEEP_DATA = os.environ.get("RDROID_KEEP_DATA") == "1"
 
 def sh(cmd, t=180):
     try:
@@ -57,7 +58,7 @@ print("mount 表:", (sh("mount | grep binderfs").strip() or "(未挂)")[:160], f
 # ---------- 2. 五策略 ----------
 def try_launch(gpu, extra, keep, net_host=False, wait=10):
     sh("sudo docker rm -f rd 2>/dev/null")
-    if not keep:
+    if (not keep) and (not KEEP_DATA):
         sh("rm -rf /tmp/rd/data")
     sh("mkdir -p /tmp/rd/data")
     if net_host:

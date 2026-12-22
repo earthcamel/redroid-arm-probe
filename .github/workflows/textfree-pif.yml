@@ -74,37 +74,12 @@ jobs:
           done
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
-      - name: A. drive84a（Zygisk INSERT + PIF 模块）
+      - name: D. drive86（zygisk INSERT + PIF + kill/rm 重起 + TextFree）
         run: |
           set +e
           mkdir -p /tmp/shots
-          timeout 300 python3 -u drive84a.py > /tmp/a.out 2>&1
-          tail -100 /tmp/a.out
-
-      - name: B1. 停容器（timeout -k 强杀）
-        run: |
-          set +e
-          timeout -k 5 25 sudo docker stop -t 5 rd || echo "STOP_TIMEOUT_OR_FAIL"
-          timeout -k 5 10 sudo docker kill rd 2>/dev/null || echo "KILL_SKIP"
-          sudo docker ps -a --format '{{.Status}}' --filter name=rd
-
-      - name: B2. 起容器
-        run: |
-          set +e
-          timeout -k 5 60 sudo docker start rd || echo "START_FAIL"
-          sudo docker ps -a --format '{{.Status}}' --filter name=rd
-
-      - name: B3. 等设备回来（drive85.py）
-        run: |
-          set +e
-          timeout -k 5 400 python3 -u drive85.py > /tmp/b3.out 2>&1
-          tail -60 /tmp/b3.out
-
-      - name: C. drive84b（验证 + TextFree）
-        run: |
-          set +e
-          timeout 600 python3 -u drive84b.py > /tmp/c.out 2>&1
-          tail -400 /tmp/c.out
+          timeout -k 5 900 python3 -u drive86.py > /tmp/d86.out 2>&1
+          tail -200 /tmp/d86.out
 
       - name: 上传
         if: always()
