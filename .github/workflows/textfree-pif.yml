@@ -74,11 +74,11 @@ jobs:
           done
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
-      - name: drive81（Magisk+Zygisk+PIF → TextFree 测 Play Integrity）
+      - name: drive82（Zygisk INSERT + docker restart → TextFree）
         run: |
           set +e
           mkdir -p /tmp/shots
-          timeout 1200 python3 -u drive81.py 2>&1 | tail -400
+          timeout 1200 python3 -u drive82.py 2>&1 | tail -400
 
       - name: 上传
         if: always()
