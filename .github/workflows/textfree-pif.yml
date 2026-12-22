@@ -50,18 +50,28 @@ jobs:
       - name: 拉 TextFree + PIF 模块
         run: |
           set +e
-          curl -sL --max-time 300 -o /tmp/tf.xapk \
-            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/tf.xapk"
+          for i in 1 2 3; do
+            curl -sSL --max-time 300 -w "  tf http=%{http_code}\n" -o /tmp/tf.xapk \
+              "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/tf.xapk" && [ -s /tmp/tf.xapk ] && break
+            echo "  tf retry $i"; sleep 5
+          done
+          ls -la /tmp/tf.xapk
           mkdir -p /tmp/tfx && unzip -o -q /tmp/tf.xapk -d /tmp/tfx
-          curl -sL --max-time 120 -o /tmp/pif.zip \
-            "https://github.com/KOWX712/PlayIntegrityFix/releases/download/v4.10-inject-s/PlayIntegrityFix_v4.10-inject-s.zip"
+          for i in 1 2 3; do
+            curl -sSL --max-time 120 -w "  pif http=%{http_code}\n" -o /tmp/pif.zip \
+              "https://github.com/KOWX712/PlayIntegrityFix/releases/download/v4.10-inject-s/PlayIntegrityFix_v4.10-inject-s.zip" && [ -s /tmp/pif.zip ] && break
+            echo "  pif retry $i"; sleep 5
+          done
           ls -la /tmp/pif.zip /tmp/tfx
           timeout 30 adb connect 127.0.0.1:5555 | head -2
           sleep 8
           timeout 60 adb -s 127.0.0.1:5555 wait-for-device
-          timeout 20 adb -s 127.0.0.1:5555 root
-          sleep 5
-          timeout 60 adb -s 127.0.0.1:5555 push /tmp/pif.zip /data/local/tmp/pif.zip 2>&1 | tail -2
+          for i in 1 2 3; do timeout 30 adb -s 127.0.0.1:5555 root; sleep 6; [ "$(timeout 15 adb -s 127.0.0.1:5555 shell id 2>/dev/null | grep -c uid=0)" = "1" ] && break; done
+          for i in 1 2 3; do
+            timeout 60 adb -s 127.0.0.1:5555 push /tmp/pif.zip /data/local/tmp/pif.zip 2>&1 | tail -1
+            [ "$(timeout 15 adb -s 127.0.0.1:5555 shell 'ls /data/local/tmp/pif.zip' 2>/dev/null | grep -c pif)" = "1" ] && break
+            sleep 5
+          done
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
       - name: drive81（Magisk+Zygisk+PIF → TextFree 测 Play Integrity）
