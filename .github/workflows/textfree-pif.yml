@@ -96,7 +96,8 @@ jobs:
           set +e
           timeout -k 5 30 sudo docker kill rd || true
           timeout -k 5 30 sudo docker rm -f rd || true
-          timeout -k 5 500 python3 -u launch_robust.py 2>&1 | tail -40
+          timeout -k 5 500 python3 -u launch_robust.py > /tmp/d2.out 2>&1
+          tail -40 /tmp/d2.out
 
       - name: D3. drive86b（等设备 + 验证 + TextFree）
         env:
