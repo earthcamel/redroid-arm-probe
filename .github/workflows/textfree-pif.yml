@@ -1,0 +1,82 @@
+name: textfree-pif
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 缓存 GMS+Magisk 镜像
+        id: imgcache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/dtgm13.tar
+          key: dtgm13-mtg-magisk-v1
+
+      - name: 构建 GMS+Magisk 镜像（缓存未命中）
+        if: steps.imgcache.outputs.cache-hit != 'true'
+        run: |
+          set +e
+          sudo apt-get install -y -qq lzip python3-pip git >/dev/null 2>&1
+          cd /tmp
+          rm -rf rs && git clone --depth 1 https://github.com/ayasa520/redroid-script.git rs
+          cd rs
+          pip3 install -q -r requirements.txt 2>&1 | tail -2
+          python3 redroid.py -a 13.0.0 -mtg -m 2>&1 | tail -12
+          sudo docker images | grep redroid
+          sudo docker save -o /tmp/dtgm13.tar redroid/redroid:13.0.0_mindthegapps_magisk
+          ls -la /tmp/dtgm13.tar
+
+      - name: 载入镜像（缓存命中）
+        if: steps.imgcache.outputs.cache-hit == 'true'
+        run: |
+          set +e
+          sudo docker load -i /tmp/dtgm13.tar 2>&1 | tail -2
+          sudo docker images | grep redroid || echo LOAD_FAILED
+
+      - name: 起容器（GMS+Magisk + Pixel指纹 props）
+        env:
+          RDROID_IMAGE: redroid/redroid:13.0.0_mindthegapps_magisk
+          RDROID_EXTRA_PROPS: "ro.product.brand=google ro.build.fingerprint=google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys"
+        run: |
+          sudo apt-get install -y -qq android-tools-adb unzip >/dev/null 2>&1
+          set +e
+          python3 -u launch_robust.py 2>&1 | tail -60
+
+      - name: 拉 TextFree + PIF 模块
+        run: |
+          set +e
+          curl -sL --max-time 300 -o /tmp/tf.xapk \
+            "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/tf.xapk"
+          mkdir -p /tmp/tfx && unzip -o -q /tmp/tf.xapk -d /tmp/tfx
+          curl -sL --max-time 120 -o /tmp/pif.zip \
+            "https://github.com/KOWX712/PlayIntegrityFix/releases/download/v4.10-inject-s/PlayIntegrityFix_v4.10-inject-s.zip"
+          ls -la /tmp/pif.zip /tmp/tfx
+          timeout 30 adb connect 127.0.0.1:5555 | head -2
+          sleep 8
+          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          timeout 20 adb -s 127.0.0.1:5555 root
+          sleep 5
+          timeout 60 adb -s 127.0.0.1:5555 push /tmp/pif.zip /data/local/tmp/pif.zip 2>&1 | tail -2
+          timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
+
+      - name: drive81（Magisk+Zygisk+PIF → TextFree 测 Play Integrity）
+        run: |
+          set +e
+          mkdir -p /tmp/shots
+          timeout 1200 python3 -u drive81.py 2>&1 | tail -400
+
+      - name: 上传
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pif-out
+          path: |
+            /tmp/shots/*.png
+            /tmp/shots/*.xml
+            /tmp/drive_log.txt
+          if-no-files-found: warn
