@@ -78,6 +78,8 @@ jobs:
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
       - name: D. drive86（zygisk INSERT + PIF + kill/rm 重起 + TextFree）
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set +e
           mkdir -p /tmp/shots

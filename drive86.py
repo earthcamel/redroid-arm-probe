@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # drive86.py — 一把梭: zygisk INSERT → PIF → kill/rm → 同 data 重起容器 → 等设备 → TextFree 测
-import subprocess, os, time, re
+import subprocess, os, time, re, threading
 
 SERIAL = os.environ.get("SERIAL", "127.0.0.1:5555")
 ADB = ["adb", "-s", SERIAL]
@@ -8,32 +8,59 @@ PKG = "com.pinger.textfree"
 os.makedirs("/tmp/shots", exist_ok=True)
 LOG = open("/tmp/drive_log.txt", "a")
 
-import threading, shutil
-def _sync():
-    while True:
-        try:
-            shutil.copyfile("/tmp/drive_log.txt", "progress.txt")
-            subprocess.run("git add progress.txt && git -c user.name=hermes -c user.email=hermes@local commit -q -m progress && git push -q", shell=True, timeout=40)
-        except Exception:
-            pass
-        time.sleep(15)
-threading.Thread(target=_sync, daemon=True).start()
 
 def say(s):
     print(s); LOG.write(str(s) + "\n"); LOG.flush()
 
 def sh_cmd(args, t=60, tag="c"):
+    """Popen + timeout -k + 输出落文件 + stdin DEVNULL（不走 shell，不建管道）"""
     out = f"/tmp/_o_{tag}.txt"
-    q = " ".join("'" + str(a).replace("'", "'\\''") + "'" for a in args)
-    cmd = f"timeout -k 3 {t} {q} > {out} 2>&1"
     try:
-        subprocess.run(cmd, shell=True, timeout=t + 20)
+        with open(out, "wb") as f:
+            p = subprocess.Popen(["timeout", "-k", "3", str(t)] + [str(a) for a in args],
+                                 stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            try:
+                p.wait(timeout=t + 15)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                try:
+                    p.wait(timeout=5)
+                except Exception:
+                    pass
     except Exception as e:
         return f"__EXC__ {e}"
     try:
         return open(out, encoding="utf-8", errors="ignore").read().strip()
     except Exception:
         return ""
+
+def _sync():
+    """实时把 /tmp/drive_log.txt 推到仓库 progress.txt（HTTP API，不走 git）"""
+    import urllib.request, base64, json
+    tok = os.environ.get("GH_TOKEN", "")
+    url = "https://api.github.com/repos/earthcamel/redroid-arm-probe/contents/progress.txt"
+    hdr = {"Authorization": "token " + tok, "Accept": "application/vnd.github+json"}
+    while True:
+        try:
+            data = open("/tmp/drive_log.txt", "rb").read()
+            sha = ""
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=15) as r:
+                    sha = json.load(r).get("sha", "")
+            except Exception:
+                pass
+            body = {"message": "progress", "content": base64.b64encode(data).decode()}
+            if sha:
+                body["sha"] = sha
+            req = urllib.request.Request(url, data=json.dumps(body).encode(), method="PUT",
+                                         headers={**hdr, "Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                r.read()
+        except Exception:
+            pass
+        time.sleep(10)
+
+threading.Thread(target=_sync, daemon=True).start()
 
 say("=== 86.1 zygisk INSERT ===")
 say("  " + sh_cmd(ADB + ["shell", "magisk --sqlite \"INSERT OR REPLACE INTO settings (key,value) VALUES('zygisk',1)\""], 60, "z1")[:200])
