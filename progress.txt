@@ -284,3 +284,16 @@ Do not build apps or unattended integrations against it.
   sad: developer commands are only allowed from an ADB root shell
   slist: developer commands are only allowed from an ADB root shell
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{7ddccd8 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog: 12-23 12:07:24.157   271   320 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix token=2 restoreSet=0
+12-23 12:07:24.177   271  1553 W BackupTransportManager: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix enabled setting: 0
+12-23 12:07:41.585  5775  5775 V StorageManagerService: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix does not have legacy storage
+12-23 12:07:54.903  5775  5845 I AppsFilter: interaction: PackageSetting{3a04d7e io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{5192df com.google.android.googlequicksearchbox/10053} BLOCKED
+12-23 12:08:57.626  5775  5845 I AppsFilter: interaction: PackageSetting{3a04d7e io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{b00955d com.google.android.googlequicksearchbo
+=== 86b.8 lspd files ===
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T12:07:30.456368.log props.txt verbose_2026-12-23T12:07:30.455588.log  /data/adb/lspd/log.old:
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
