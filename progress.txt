@@ -45,3 +45,19 @@ service.sh
 uninstall.sh
 webroot
 zygisk
+  diag zygote maps: e6194d390000-e6194d3ee000 r-xp 00000000 00:4b 2                          /system/lib64/libzygisk.so
+e6194d3f1000-e6194d3f4000 r--p 0005d000 00:4b 2                          /system/lib64/libzygisk.so
+e6194d3f7000-e6194d3f8000 rw-p 0005f000 00:4b 2                          /system/lib64/libzygisk.so
+  diag logcat: 12-23 03:03:50.077  6877  6877 D PIF     : Set 'MANUFACTURER' to 'Google'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'BRAND' to 'google'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'PRODUCT' to 'panther_beta'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'RELEASE' to 'CANARY'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'TYPE' to 'user'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'ID' to 'ZP11.261120.006'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'TAGS' to 'release-keys'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'DEVICE' to 'panther'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'MODEL' to 'Pixel 7'
+12-23 03:03:50.077  6877  6877 D PIF     : Set 'INCREMENTAL' to '17159518'
+12-23 03:03:50
+=== 86b.3 TextFree ===
