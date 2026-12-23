@@ -90,8 +90,9 @@ jobs:
       - name: D2. magiskd 重起 + 框架软重启
         run: |
           set +e
-          echo "magiskd-before: $(timeout 15 adb -s 127.0.0.1:5555 shell pidof magiskd 2>/dev/null)"
-          timeout 20 adb -s 127.0.0.1:5555 shell su -c 'killall magiskd'
+          mp=$(timeout 15 adb -s 127.0.0.1:5555 shell pidof magiskd 2>/dev/null | tr -d '\r\n')
+          echo "magiskd-before: $mp"
+          timeout 20 adb -s 127.0.0.1:5555 shell "kill -9 $mp" 2>&1 | tail -2
           sleep 3
           echo "magiskd-after: $(timeout 15 adb -s 127.0.0.1:5555 shell pidof magiskd 2>/dev/null)"
           timeout 20 adb -s 127.0.0.1:5555 shell su -c 'magisk -v'

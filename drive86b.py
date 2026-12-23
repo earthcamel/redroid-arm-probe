@@ -56,20 +56,18 @@ if dev:
     say("  install: " + sh_cmd(ADB + ["install-multiple", "-i", "com.android.vending", "-r", "-d",
         "/tmp/tfx/com.pinger.textfree.apk", "/tmp/tfx/config.arm64_v8a.apk",
         "/tmp/tfx/config.en.apk", "/tmp/tfx/config.xxhdpi.apk"], 300, "i1")[-200:])
-    say("  am: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 60, "i2")[:200])
-    time.sleep(20)
-    say("  top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 60, "i3")[:200])
-    u = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, "i4")
-    say("  文字1: " + " | ".join(re.findall(r'text="([^"]+)"', u))[:400])
-
-    # Play Store 的「Updating Google apps」把 TFSplash 顶走 → 踢掉它再拉一次
-    say("  force-stop: " + sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, "i4b")[:80])
-    time.sleep(3)
-    say("  am2: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 60, "i4c")[:200])
-    time.sleep(15)
-    say("  top2: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 60, "i4d")[:200])
-    u2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, "i5")
-    say("  文字2: " + " | ".join(re.findall(r'text="([^"]+)"', u2))[:400])
+    for attempt in range(1, 4):
+        say(f"  --- try {attempt}: force-stop vending ---")
+        sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, f"fs{attempt}")
+        time.sleep(2)
+        say("  am: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 60, f"a{attempt}")[:200])
+        time.sleep(12)
+        top = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 60, f"t{attempt}")
+        say("  top: " + top[:200])
+        u = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, f"u{attempt}")
+        say("  文字: " + " | ".join(re.findall(r'text="([^"]+)"', u))[:400])
+        if "pinger" in top:
+            break
 
     say("  magisk logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'zygisk|magisk' | tail -12"], 60, "m1")[:600])
 
