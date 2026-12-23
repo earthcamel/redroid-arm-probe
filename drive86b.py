@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# drive86b.py — 重起后：等设备回来 → 验证 zygisk/PIF/指纹 → TextFree 测
+# drive86b.py — 重起后：等设备回来 → 验证 zygisk/PIF/指纹 → Talkatone 测
 import subprocess, os, time, re, sys, atexit
 
 SERIAL = os.environ.get("SERIAL", "127.0.0.1:5555")
@@ -22,7 +22,7 @@ def ui_tap(x, needle):
                 sh_cmd(ADB + ["shell", f"input tap {cx} {cy}"], 30, "tap")
                 return (cx, cy)
     return None
-PKG = "com.pinger.textfree"
+PKG = "com.talkatone.android"
 LOG = open("/tmp/drive_log.txt", "a")
 atexit.register(lambda: LOG.close())
 
@@ -91,23 +91,21 @@ if dev:
         say(f"  gms[{k}]: " + v[:120])
         if k < 3: time.sleep(45)
 
-    say("=== 86b.3 TextFree ===")
-    say("  install: " + sh_cmd(ADB + ["install-multiple", "-i", "com.android.vending", "-r", "-d",
-        "/tmp/tfx/com.pinger.textfree.apk", "/tmp/tfx/config.arm64_v8a.apk",
-        "/tmp/tfx/config.en.apk", "/tmp/tfx/config.xxhdpi.apk"], 300, "i1")[-200:])
+    say("=== 86b.3 Talkatone ===")
+    say("  install: " + sh_cmd(ADB + ["install", "-i", "com.android.vending", "-r", "-d", "/tmp/ta.apk"], 300, "i1")[-200:])
     say("  vending enable: " + sh_cmd(ADB + ["shell", "pm enable --user 0 com.android.vending"], 30, "dv")[:200])
     time.sleep(2)
     for attempt in range(1, 7):
         say(f"  --- try {attempt}: force-stop vending ---")
         sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, f"fs{attempt}")
         time.sleep(2)
-        say("  am: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 60, f"a{attempt}")[:200])
+        say("  am: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/com.talkatone.vedroid.Loading"], 60, f"a{attempt}")[:200])
         time.sleep(8)
         top = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 60, f"t{attempt}")
         say("  top: " + top[:200])
         u = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, f"u{attempt}")
         say("  文字: " + " | ".join(re.findall(r'text="([^"]+)"', u))[:400])
-        if "pinger" in top:
+        if "talkatone" in top:
             break
 
     say("  magisk logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'zygisk|magisk' | tail -12"], 60, "m1")[:600])
@@ -273,11 +271,11 @@ if dev:
     if ppkg:
         say("  mlist: " + sh_cmd(ADB + ["shell", "su -c '/data/adb/modules/zygisk_lsposed/lspctl module list'"], 60, "pp1")[:800])
         say("  men: " + sh_cmd(ADB + ["shell", f"su -c '/data/adb/modules/zygisk_lsposed/lspctl module enable --user=0 {ppkg}'"], 60, "pp2")[:400])
-        say("  sad: " + sh_cmd(ADB + ["shell", f"su -c '/data/adb/modules/zygisk_lsposed/lspctl scope add --user=0 {ppkg} com.pinger.textfree'"], 60, "pp3")[:400])
+        say("  sad: " + sh_cmd(ADB + ["shell", f"su -c '/data/adb/modules/zygisk_lsposed/lspctl scope add --user=0 {ppkg} com.talkatone.android'"], 60, "pp3")[:400])
         say("  slist: " + sh_cmd(ADB + ["shell", f"su -c '/data/adb/modules/zygisk_lsposed/lspctl scope list {ppkg}'"], 60, "pp4")[:400])
-    sh_cmd(ADB + ["shell", "am force-stop com.pinger.textfree"], 30, "pp5")
+    sh_cmd(ADB + ["shell", "am force-stop com.talkatone.android"], 30, "pp5")
     time.sleep(2)
-    say("  am: " + sh_cmd(ADB + ["shell", "am start -n com.pinger.textfree/.call.activities.TFSplash"], 60, "pp6")[:200])
+    say("  am: " + sh_cmd(ADB + ["shell", "am start -n com.talkatone.android/com.talkatone.vedroid.Loading"], 60, "pp6")[:200])
     time.sleep(10)
     say("  top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "pp7")[:200])
     uu = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u9.xml && cat /sdcard/u9.xml"], 60, "pp8")
@@ -325,14 +323,14 @@ if dev:
     say("  help: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl --help"], 60, "lc2")[:1500])
 
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
-    lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|textfree|Finsky:|PIF     :", l, re.I)]
+    lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|talkatone|Finsky:|PIF     :", l, re.I)]
     say("\n".join(lines[-60:])[:3000])
 else:
     say("  设备没回来 (dev False)")
 
 say("=== 86b done ===")
 
-say("=== 86b.12 scope fix + restart lspd + TextFree ===")
+say("=== 86b.12 scope fix + restart lspd + Talkatone ===")
 try:
     pl3 = sh_cmd(ADB + ["shell", "pm list packages | grep -i pairip"], 30, "z0")
     mm3 = re.search(r'package:(\S+)', pl3)
@@ -369,7 +367,7 @@ try:
     sh_cmd(ADB + ["shell", "logcat -c"], 30, "z9b")
     say("  resolve tf: " + sh_cmd(ADB + ["shell", f"cmd package resolve-activity --brief {PKG}"], 30, "z9c").replace("\n", " ")[:200])
     time.sleep(1)
-    say("  am tf: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 30, "z10")[:200])
+    say("  am tf: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/com.talkatone.vedroid.Loading"], 30, "z10")[:200])
     time.sleep(2)
     say("  top2a: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep -E 'topResumedActivity|ResumedActivity' | head -3"], 30, "z11a")[:300])
     u2 = ui_dump("z12")
@@ -378,8 +376,8 @@ try:
     say("  tfps: " + sh_cmd(ADB + ["shell", "ps -A | grep -i pinger"], 30, "z12g")[:200])
     say("  tfstack: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep -iE 'pinger|Task\\{' | head -25"], 30, "z12h")[:900])
     say("  atl: " + sh_cmd(ADB + ["shell", "logcat -d | grep -E 'ActivityTaskManager|market://' | tail -30"], 30, "z12i")[:2500])
-    say("  exinfo: " + sh_cmd(ADB + ["shell", "dumpsys activity exit-info com.pinger.textfree | head -60"], 30, "z12j")[:1400])
-    say("  tflog: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'textfree|AndroidRuntime|FATAL' | tail -60"], 30, "z12k")[:1800])
+    say("  exinfo: " + sh_cmd(ADB + ["shell", "dumpsys activity exit-info com.talkatone.android | head -60"], 30, "z12j")[:1400])
+    say("  tflog: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'talkatone|AndroidRuntime|FATAL' | tail -60"], 30, "z12k")[:1800])
     say("  tflic: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'license|pairip|isForeground' | tail -40"], 30, "z12l")[:2500])
     time.sleep(6)
     say("  top2b: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11b")[:200])

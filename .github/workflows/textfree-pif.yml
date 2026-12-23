@@ -61,6 +61,12 @@ jobs:
           ls -la /tmp/tf.xapk
           mkdir -p /tmp/tfx && unzip -o -q /tmp/tf.xapk -d /tmp/tfx
           for i in 1 2 3; do
+            curl -sSL --max-time 300 -w "  ta http=%{http_code}\n" -o /tmp/ta.apk \
+              "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/ta.apk" && [ -s /tmp/ta.apk ] && break
+            echo "  ta retry $i"; sleep 5
+          done
+          ls -la /tmp/ta.apk
+          for i in 1 2 3; do
             curl -sSL --max-time 120 -w "  pif http=%{http_code}\n" -o /tmp/pif.zip \
               "https://github.com/KOWX712/PlayIntegrityFix/releases/download/v4.10-inject-s/PlayIntegrityFix_v4.10-inject-s.zip" && [ -s /tmp/pif.zip ] && break
             echo "  pif retry $i"; sleep 5
