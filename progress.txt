@@ -383,3 +383,7 @@ Do not build apps or unattended integrations against it.
   stop: LSPosed daemon stopped
   framework stop/start ...
   sysui up at 3: 15051
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash
+  am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top2a: topResumedActivity=ActivityRecord{b32ccd0 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
+  ResumedActivity: ActivityRecord{b32ccd0 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
