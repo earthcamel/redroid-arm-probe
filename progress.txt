@@ -65,3 +65,4 @@ e6194d3f7000-e6194d3f8000 rw-p 0005f000 00:4b 2                          /system
   disable vending: Package com.android.vending new state: disabled-user
   --- try 1: force-stop vending ---
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{f220157 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
