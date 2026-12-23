@@ -207,6 +207,11 @@ if dev:
     time.sleep(3)
     x4 = ui_dump("m4")
     say("  ui4: " + " | ".join(ui_texts(x4))[:900])
+    for k in range(1, 4):
+        sh_cmd(ADB + ["shell", "input swipe 540 1700 540 500 300"], 30, "sw")
+        time.sleep(2)
+        xk = ui_dump("m4_%d" % k)
+        say("  ui4_%d: " % k + " | ".join(ui_texts(xk))[:900])
 
     say("=== 86b.6 lspctl ===")
     say("  ls lsp: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/zygisk_lsposed"], 30, "lc0")[:300])
