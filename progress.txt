@@ -28,3 +28,4 @@ key=bootloop|value=0
 === 86b.3 TextFree ===
   install: Success
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{ab686d8 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
