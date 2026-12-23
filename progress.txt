@@ -25,3 +25,6 @@ key=zygisk|value=1
   brand: google
   zygisk log: 
 === 86b.3 TextFree ===
+  install: Success
+  --- try 1: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
