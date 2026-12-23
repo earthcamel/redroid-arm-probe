@@ -138,3 +138,4 @@ Failed to write while dumping service package: Broken pipe
   top: topResumedActivity=ActivityRecord{b72067a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
   --- try 3: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
