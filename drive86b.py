@@ -330,7 +330,51 @@ else:
     say("  设备没回来 (dev False)")
 
 say("=== 86b done ===")
-LOG.close()
+
+say("=== 86b.12 scope fix + restart lspd + TextFree ===")
+try:
+    pl3 = sh_cmd(ADB + ["shell", "pm list packages | grep -i pairip"], 30, "z0")
+    mm3 = re.search(r'package:(\S+)', pl3)
+    pk3 = mm3.group(1) if mm3 else ""
+    say("  pkg: " + pk3)
+    sh_cmd(ADB + ["pull", "/data/adb/lspd/config/modules_config.db", "/tmp/mc3.db"], 30, "z1")
+    import sqlite3 as _sq
+    con = _sq.connect("/tmp/mc3.db")
+    con.execute("PRAGMA foreign_keys=OFF")
+    con.execute("INSERT OR REPLACE INTO scope(module_pkg_name, app_pkg_name, user_id) VALUES (?,?,?)", (pk3, PKG, 0))
+    con.commit()
+    say("  scope now: " + str(con.execute("select * from scope").fetchall())[:300])
+    con.close()
+    say("  push: " + sh_cmd(ADB + ["push", "/tmp/mc3.db", "/data/adb/lspd/config/modules_config.db"], 30, "z2")[:120])
+    sh_cmd(ADB + ["shell", "rm -f /data/adb/lspd/config/modules_config.db-wal /data/adb/lspd/config/modules_config.db-shm; chmod 600 /data/adb/lspd/config/modules_config.db"], 30, "z3")
+    say("  stop: " + sh_cmd(ADB + ["shell", "su -c '/data/adb/modules/zygisk_lsposed/lspctl stop'"], 30, "z4")[:120])
+    time.sleep(2)
+    sh_cmd(ADB + ["shell", "sh /data/adb/modules/zygisk_lsposed/service.sh"], 60, "z5")
+    time.sleep(5)
+    say("  framework stop/start ...")
+    sh_cmd(ADB + ["shell", "stop"], 30, "z6")
+    time.sleep(3)
+    sh_cmd(ADB + ["shell", "start"], 30, "z7")
+    for i in range(1, 30):
+        pp = sh_cmd(ADB + ["shell", "pidof com.android.systemui"], 15, f"sy{i}")
+        if pp.strip():
+            say(f"  sysui up at {i}: {pp.strip()[:40]}")
+            break
+        time.sleep(5)
+    time.sleep(10)
+    sh_cmd(ADB + ["root"], 30, "z8")
+    time.sleep(3)
+    sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, "z9")
+    time.sleep(1)
+    say("  am tf: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 30, "z10")[:200])
+    time.sleep(10)
+    say("  top2: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11")[:200])
+    u2 = ui_dump("z12")
+    say("  ui_tf: " + " | ".join(ui_texts(u2))[:700])
+    say("  st2: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl status"], 30, "z13")[:300].replace("\n", " "))
+except Exception as e:
+    say("  86b.12 err: " + str(e)[:200])
+
 
 # ---------- 断言：LSPosed 是否真的可用（失败即非 0 退出，CI 应标红） ----------
 say("=== ASSERT ===")
