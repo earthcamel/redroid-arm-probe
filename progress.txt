@@ -28,3 +28,4 @@ key=zygisk|value=1
   install: Success
   --- try 1: force-stop vending ---
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{e67a2bd u0 com.pinger.textfree/.call.activities.TFSplash} t7}
