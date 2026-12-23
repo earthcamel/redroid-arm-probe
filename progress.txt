@@ -209,3 +209,10 @@ Success
   install mgr: Success
   resolve: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false org.lsposed.manager/.ui.activity.MainActivity
   am: Starting: Intent { cmp=org.lsposed.manager/.ui.activity.MainActivity }
+  resumed: topResumedActivity=ActivityRecord{3e6c39e u0 org.lsposed.manager/.ui.activity.MainActivity} t28}   ResumedActivity: ActivityRecord{3e6c39e u0 org.lsposed.manager/.ui.activity.MainActivity} t28}
+  ui: System ABI | arm64-v8a (4K) | Parasitic Manager Recommended | LSPosed now supports system parasitization to avoid detection. You can open the parasitic manager from the notification. It is recommended to uninstall the current application. | Never show | OK
+  lsp log: 12-23 12:12:09.608 12595 12595 W lsposed.manager: Core platform API violation: Ljava/lang/ClassLoader;->classTable:J from Lcom/android/internal/os/Zygote; using JNI
+12-23 12:12:09.609 12595 12595 W lsposed.manager: Core platform API violation: Ldalvik/system/BaseDexClassLoader;->pathList:Ldalvik/system/DexPathList; from Lcom/android/internal/os/Zygote; using JNI
+12-23 12:12:09.609 12595 12595 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList;->dexElements:[Ldalvik/system/DexPathList$Element; from Lcom/android/internal/os/Zygote; using JNI
+12-23 12:12:09.609 12595 12595 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList$Element;->dexFile:Ldalvik/system/DexFile; from Lcom/android/internal/os/Zygote; using JNI
+12-23 12:12:09.644 12595 12595 I LSPosedFramework: (org.lsposed.manager)[framework,Main,3133-1a2a2d0e82c-2-1,0,1] Loaded manager, skip
