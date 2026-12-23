@@ -399,3 +399,27 @@ Do not build apps or unattended integrations against it.
   am tf: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
 Error type 3
 Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.
+  top2a: topResumedActivity=ActivityRecord{3af3686 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t11}
+  ResumedActivity: ActivityRecord{3af3686 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t11}
+  ui_tf_early: Gallery | Play Store | Contacts | WebView Browser Tester | Camera
+  plog2: 
+  tfps: 
+  tfstack: * Task{3d1396e #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{efacec8 #11 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        rootOfTask=true task=Task{efacec8 #11 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{60ea470 #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{7fe1d2 #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{7f1d7a #4 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+  topDisplayFocusedRootTask=Task{3d1396e #1 type=home}
+      mPreferredTopFocusableRootTask=Task{3d1396e #1 type=home}
+     
+  atl: 12-23 16:55:03.256 12841 13852 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.talkatone.android/com.talkatone.vedroid.Loading} from uid 0
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  tflog: 12-23 16:55:03.256 12841 13852 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.talkatone.android/com.talkatone.vedroid.Loading} from uid 0
+12-23 16:55:05.367 15867 15867 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-23 16:55:05.371 15867 15867 I AndroidRuntime: Using default boot image
+12-23 16:55:05.371 15867 15867 I AndroidRuntime: Leaving lock profiling enabled
+12-23 16:55:05.455 15867 15867 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-23 16:55:06.472 15867 15867 D AndroidRuntime: Shutting down VM
+  tflic: 
