@@ -143,6 +143,17 @@ if dev:
     u5 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u5.xml && cat /sdcard/u5.xml"], 60, "tg5")
     say("  ui5: " + " | ".join(re.findall(r'text="([^"]+)"', u5))[:800])
 
+    say("=== 86b.5 KeyAttestation ===")
+    say("  install: " + sh_cmd(ADB + ["install", "-r", "/tmp/keyatt.apk"], 120, "ka1")[-200:])
+    say("  tg2: " + sh_cmd(ADB + ["shell", "grep -q keyattestation /data/adb/tricky_store/target.txt || echo io.github.vvb2060.keyattestation >> /data/adb/tricky_store/target.txt; cat /data/adb/tricky_store/target.txt"], 30, "ka2")[:300].replace("\n", " "))
+    say("  am: " + sh_cmd(ADB + ["shell", "am start -n io.github.vvb2060.keyattestation/.home.HomeActivity"], 60, "ka3")[:200])
+    time.sleep(10)
+    k1 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/ka.xml && cat /sdcard/ka.xml"], 60, "ka4")
+    say("  ka ui1: " + " | ".join(re.findall(r'text="([^"]+)"', k1))[:900])
+    time.sleep(3)
+    k2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/ka2.xml && cat /sdcard/ka2.xml"], 60, "ka5")
+    say("  ka ui2: " + " | ".join(re.findall(r'text="([^"]+)"', k2))[:900])
+
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
     lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|textfree|Finsky:|PIF     :", l, re.I)]
     say("\n".join(lines[-60:])[:3000])

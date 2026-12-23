@@ -83,6 +83,12 @@ jobs:
             echo "  keybox retry $i"; sleep 5
           done
           ls -la /tmp/tricky.zip /tmp/keybox.xml
+          for i in 1 2 3; do
+            curl -sSL --max-time 120 -w "  ka http=%{http_code}\n" -o /tmp/keyatt.apk \
+              "https://github.com/vvb2060/KeyAttestation/releases/download/v1.8.4/KeyAttestation-v1.8.4.apk" && [ -s /tmp/keyatt.apk ] && break
+            echo "  ka retry $i"; sleep 5
+          done
+          ls -la /tmp/keyatt.apk
           timeout 30 adb connect 127.0.0.1:5555 | head -2
           sleep 8
           timeout 60 adb -s 127.0.0.1:5555 wait-for-device
