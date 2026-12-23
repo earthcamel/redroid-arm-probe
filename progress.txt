@@ -162,3 +162,29 @@ Success
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
   btn: (386, 634)
   ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+  spic logcat: 12-23 08:28:06.344 11326 11326 I Finsky  : [2] Received an install/uninstall event for package com.henrikherzig.playintegritychecker
+12-23 08:28:06.634  5629  5648 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +487ms
+12-23 08:28:07.071  5629  8051 D CoreBackPreview: Window{e62e264 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-23 08:28:07.071  5629  8042 W InputManager-JNI: Input channel object 'e62e264 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-23 08:28:12.233 11584 11626 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-23 08:28:18.305 11584 11622 I PlayCore: UID: [10095]  PID: [11584] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=V3pRRmdpV0lzbUp3V2tFS2lMRE5FY2dWTm92d0x0YndKa2RLSDNVbU9ERmtvUjhaSlo=
+12-23 08:28:18.306 11584 11659 I PlayCore: UID: [10095]  PID: [11584] IntegrityService : Initiate binding to the service.
+12-23 08:28:18.312  9133  9133 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisp
+  tricky log: 
+  ui3: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+12-23 08:28:05.131 11326 11360 I Finsky  : [45] Scanning package com.henrikherzig.playintegritychecker contents with client side protections. File: [2G37-GaBuRAFPyK5_4IoBQWO7CDO4yZug3mj1IjdgH8]
+12-23 08:28:05.132 11326 11357 E Finsky  : [42] VerifyApps: APK Analysis scan failed for com.henrikherzig.playintegritychecker
+12-23 08:28:05.132 11326 11357 I Finsky  : [42] VerifyApps: APK Analysis scan finished for com.henrikherzig.playintegritychecker. Verdict: 0
+12-23 08:28:05.133 11326 11348 I Finsky  : [33] VerifyApps: firstScanResult for package=com.henrikherzig.playintegritychecker: 0
+12-23 08:28:05.229 11326 11502 I Finsky  : [94] VerifyApps: Verification package=com.henrikherzig.playintegritychecker, id=3, response=0, upload_requested=false, enable_ecm=false
+12-23 08:28:05.231 11326 11502 I Finsky  : [94] VerifyApps: PAM result saving to datastore delayed for package: com.henrikherzig.playintegritychecker
+12-23 08:28:05.231 11326 11348 I Finsky  : [33] VerifyApps: overallScanResult for package=com.henrikherzig.playintegritychecker: 0
+12-23 08:28:05.231 11326 11348 I Finsky  : [33] VerifyApps: chooseScanResult returning verdict 0 for package=com.henrikherzig.playintegritychecker
+12-23 08:28:05.235 11326 11326 I Finsky  : [2] VerifyApps: Install-time verification complete: id=3, package_name=com.henrikherzig.playintegritychecker
+12-23 08:28:05.259  5629  5680 W ziparchive: Unable to open '/data/app/~~kF36_25tQAWCXvd6rsFsVA==/com.henrikherzig.playintegritychecker-x1NQ65CbcPyVPeb_I1-PJQ==/base.dm': No such file or directory
+12-23 08:28:05.259  5629  5680 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~kF36_25tQAWCXvd6rsFsVA==/com.henrikherzig.playintegritychecker-x1NQ65CbcPyVPeb_I1-PJQ==/base.apk pkg=com.henrikherzig.playintegritychecker isa=arm64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~kF36_25tQAWCXvd6rsFsVA==/com.henrikherzig.playintegritychecker-x1NQ65CbcPyVPeb_I1-PJQ==/oat classLoaderContext=PCL[]{}
+12-23 08:28:05.259   194   194 V installd: DexInv: --- BEGIN '/data/app/~~kF36_25tQAWCXvd6rsFsVA==/com.henrikherzig.playintegritychecker-x1NQ65CbcPyVPeb_I1-PJQ==/base.apk' ---
+12-23 08:28:05.259   194   194 V installd: Running /apex/com.android.art/bin/dex2oat32 in=base.apk out=/data/app/~~kF36_25tQAWCXvd6rsFsVA==/com.henrikherzig.playintegritychecker-x1NQ65CbcPyVPeb_I1-PJQ==/oat/arm64/base.odex
+12-23 08:28:05.273 11535 11535 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --classpath-dir=/data/app/~~kF36_25tQAWCXvd6rsFsVA==/com.henrikherzig.playintegritychecker-x1NQ65CbcPyVPeb_I1-PJQ== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-23 08:28:06.052   194   194 V installd: DexInv: --- END '/data/app/~~kF36_25tQAWCXvd6rsFsVA==/com.henrikherzig.playin
+=== 86b done ===
