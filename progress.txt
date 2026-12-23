@@ -299,3 +299,4 @@ Do not build apps or unattended integrations against it.
   am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
 Error type 3
 Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.
+  top: topResumedActivity=ActivityRecord{34ff40e u0 org.lsposed.manager/.ui.activity.MainActivity} t10}
