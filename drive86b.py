@@ -257,6 +257,25 @@ if dev:
         say("  modhelp: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl module --help"], 60, "lc4")[:1200])
         say("  scopehelp: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl scope --help"], 60, "lc5")[:1200])
 
+    say("=== 86b.9 pairipfix enable ===")
+    pl = sh_cmd(ADB + ["shell", "pm list packages | grep -i -E 'pairip|ahmedmani'"], 30, "pp0")
+    say("  ppkg: " + pl[:300])
+    mm = re.search(r'package:(\S+)', pl)
+    ppkg = mm.group(1) if mm else ""
+    if ppkg:
+        say("  mlist: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl module list"], 60, "pp1")[:800])
+        say("  men: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl module enable {ppkg}"], 60, "pp2")[:400])
+        say("  sad: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl scope add {ppkg} com.pinger.textfree"], 60, "pp3")[:400])
+        say("  slist: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl scope list {ppkg}"], 60, "pp4")[:400])
+    sh_cmd(ADB + ["shell", "am force-stop com.pinger.textfree"], 30, "pp5")
+    time.sleep(2)
+    say("  am: " + sh_cmd(ADB + ["shell", "am start -n com.pinger.textfree/.call.activities.TFSplash"], 60, "pp6")[:200])
+    time.sleep(10)
+    say("  top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "pp7")[:200])
+    uu = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u9.xml && cat /sdcard/u9.xml"], 60, "pp8")
+    say("  ui: " + " | ".join(re.findall(r'text="([^"]+)"', uu))[:600])
+    say("  plog: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'pairip|PairIPFix' | tail -25"], 60, "pp9")[:1000])
+
     say("=== 86b.8 lspd files ===")
     say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
     say("  grep dev: " + sh_cmd(ADB + ["shell", "grep -rli developer /data/adb/lspd /data/data/org.lsposed.manager /data/user/0/org.lsposed.manager 2>/dev/null | head"], 60, "d1")[:300])
