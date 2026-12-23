@@ -29,3 +29,4 @@ key=zygisk|value=1
   install: Success
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
   top: topResumedActivity=ActivityRecord{b108b34 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
+  文字1: Updating Google apps… | Cancel updates | Sign in
