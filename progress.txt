@@ -62,3 +62,4 @@ f88ca97f0000-f88ca97f1000 rw-p 0005f000 00:4a 2                          /system
   install: Success
   disable vending: Package com.android.vending new state: disabled-user
   --- try 1: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
