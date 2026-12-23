@@ -285,3 +285,20 @@ Do not build apps or unattended integrations against it.
   sad: developer commands are only allowed from an ADB root shell
   slist: developer commands are only allowed from an ADB root shell
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{5e92e6f u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog: 12-23 12:51:01.334   277   325 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix token=3 restoreSet=0
+12-23 12:51:01.391   277  1512 W BackupTransportManager: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix enabled setting: 0
+12-23 12:51:19.194  6230  6230 V StorageManagerService: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix does not have legacy storage
+12-23 12:52:24.212  6230  6302 I AppsFilter: interaction: PackageSetting{8ddd98d io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{eccc742 com.google.android.googlequicksearchbox/10053} BLOCKED
+12-23 12:53:10.050  6230  6302 I AppsFilter: interaction: PackageSetting{8ddd98d io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{893568b com.pinger.textfree/10095} BLOCKED
+12
+=== 86b.10 root shell check ===
+  id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) unconfined
+  ls mod: /data/adb/modules/zygisk_lsposed: total 12192 drwxr-xr-x 6 root root     4096 2026-12-23 12:51 . drwxr-xr-x 5 root root     4096 2026-12-23 12:51 .. -rw-r--r-- 1 root root      265 2026-12-23 12:50 action.sh drwxr-xr-x 2 root shell    4096 2026-12-23 12:50 bin -rwxr--r-- 1 root root     1529 2026-12-23 12:50 daemon -rw-r--r-- 1 root root  4579369 2026-12-23 12:50 daemon.apk -rw-r--r-- 1 root root       61 2026-12-23 12:50 emulated-soft-reboot.sh -rw-r--r-- 1 root root   243660 2026-12-23 12:50 framework.dex -rw-r--r-- 1 root root    15267 2026-12-23 12:50 launcher.png drwxr-xr-x 2 root root     4096 2026-12-23 12:50 lib -rwxr-xr-x 1 root root      353 2026-12-23 12:50 lspctl -rwxr--r-- 1 roo
+  st: LSPosed 2.2.3 (7982) API: 102 Developer mode: yes Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 0 enabled user states
+  str: 
+  ldlog: 12-23 12:56:16.475 12957 12957 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@a024; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(52, 152 - 286, 260); packageName: org.lsposed.manager; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-23 12:56:20.863 12983 12983 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@a031; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(52, 152 - 286, 260); pack
+  cat lspctl: #!/system/bin/sh |  | script=$(realpath "$0") | dir=${script%/*} |  | if [ -z "$BOOTCLASSPATH" ]; then |   echo "lspctl: Android runtime environment is unavailable; use su instead of tsu" >&2 |   exit 1 | fi |  | exec /system/bin/app_process \ |   -Djava.class.path="$dir/daemon.apk" \ |   -Xnoimage-dex2oat \ |   /system/bin --nice-name=lspctl org.lsposed.lspd.cli.CliMain "$@"
+  dstr: 
