@@ -18,8 +18,8 @@ key=zygisk|value=1
   pif.prop: patched /data/adb/modules_update/playintegrityfix
 spoofProvider=false
 === 86a.3 TrickyStore ===
-  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 635.4 MB/s (2840600 bytes in 0.004s)
-  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 55.5 MB/s (5946 bytes in 0.000s)
+  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 893.4 MB/s (2840600 bytes in 0.003s)
+  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 55.8 MB/s (5946 bytes in 0.000s)
   install:  module files
 - Verified module.prop
 - Verified post-fs-data.sh
@@ -41,10 +41,10 @@ spoofProvider=false
 - Unable to find preinit dir
 - Done
   cfg: total 20
-drwxrwxrwx 2 root root 4096 2026-12-23 10:25 .
-drwx------ 8 root root 4096 2026-12-23 10:25 ..
--rw-r--r-- 1 root root 5946 2026-12-23 10:25 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 10:25 target.txt
+drwxrwxrwx 2 root root 4096 2026-12-23 10:34 .
+drwx------ 8 root root 4096 2026-12-23 10:34 ..
+-rw-r--r-- 1 root root 5946 2026-12-23 10:34 keybox.xml
+-rw-r--r-- 1 root root  102 2026-12-23 10:34 target.txt
 com.android.vending
 com.google.android.gms!
 com.pinger.textfree
@@ -57,8 +57,8 @@ tricky_store
 playintegrityfix
 tricky_store
 === 86a.4 LSPosed + pairipfix ===
-  push lsp: /tmp/lsposed.zip: 1 file pushed, 0 skipped. 885.5 MB/s (6155062 bytes in 0.007s)
-  push pfix: /tmp/pairipfix.apk: 1 file pushed, 0 skipped. 562.7 MB/s (5604804 bytes in 0.009s)
+  push lsp: /tmp/lsposed.zip: 1 file pushed, 0 skipped. 871.9 MB/s (6155062 bytes in 0.007s)
+  push pfix: /tmp/pairipfix.apk: 1 file pushed, 0 skipped. 620.1 MB/s (5604804 bytes in 0.009s)
   install lsp: extract bin/arm64-v8a/dex2oat -> /data/adb/modules_update/zygisk_lsposed/bin/dex2oat64
 - extract lib/armeabi-v7a/libframework.so -> /data/adb/modules_update/zygisk_lsposed/zygisk/armeabi-v7a.so
 - extract lib/armeabi-v7a/libpreload.so -> /data/adb/modules_update/zygisk_lsposed/lib/libpreload32.so
@@ -74,159 +74,3 @@ Performing Streamed Install
 tricky_store
 zygisk_lsposed
 === 86a done ===
-=== 86b.1 等设备 ===
-  [1] 0s state=device
-=== 86b.2 验证 ===
-  settings: key=zygisk|value=1
-key=bootloop|value=0
-  modules: playintegrityfix
-tricky_store
-zygisk_lsposed
-  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
-  brand: google
-  zygisk log: 
-  diag props: 0
-1
-user
-  diag ps: root          5154     1 10922104  5312 __skb_wait_for_more_packets 0 S magiskd
-root          5799     1 10844368  5440 poll_schedule_timeout.constprop.0 0 S zygiskd64
-  diag pif dir: action.sh
-autopif.sh
-autopif_ota.sh
-classes.dex
-common_func.sh
-module.prop
-pif.prop
-post-fs-data.sh
-security_patch.sh
-service.sh
-uninstall.sh
-webroot
-zygisk
-  diag zygote maps: f6b415985000-f6b4159e3000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
-f6b4159e6000-f6b4159e9000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
-f6b4159ec000-f6b4159ed000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
-  diag logcat: 12-23 10:25:44.301  7456  7456 D PIF     : Set 'RELEASE' to 'CANARY'
-12-23 10:25:44.301  7456  7456 D PIF     : Set 'TYPE' to 'user'
-12-23 10:25:44.301  7456  7456 D PIF     : Set 'ID' to 'ZP11.261120.006'
-12-23 10:25:44.301  7456  7456 D PIF     : Set 'TAGS' to 'release-keys'
-12-23 10:25:44.301  7456  7456 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
-12-23 10:25:44.301  7456  7456 D PIF     : Set 'DEVICE' to 'panther'
-12-23 10:25:44.301  7456  7456 D PIF     : Set 'MODEL' to 'Pixel 7'
-12-23 10:25:44.301  7456  7456 D PIF     : Set 'INCREMENTAL' to '17159518'
-12-23 10:25:50.121  8321  8321 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
-12-23 10:25:50.121  8321  8321 D PIF     : Set 'MANUFACTURER' to 'Google'
-12-23 10:25:
-  ver gms: versionName=22.21.16 (140400-454906765)
-Failed to write while dumping service package: Broken pipe
-  tricky ps: root          5297  5296 13817020 149276 ep_poll            0 S TrickyStore
-  tricky dir: total 28
-drwxrwxrwx 3 root root 4096 2026-12-23 10:25 .
-drwx------ 8 root root 4096 2026-12-23 10:25 ..
-drwxrwxrwx 2 root root 4096 2026-12-23 10:25 key_db
--rw-r--r-- 1 root root 5946 2026-12-23 10:25 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 10:25 target.txt
--rw-rw-rw- 1 root root   15 2026
-  ver vending: versionName=35.2.19-21 [0] [PR] 522404461
-Failed to write while dumping service package: Broken pipe
-  gms[1]: versionName=22.21.16 (140400-454906765)
-Failed to write while dumping service package: Broken pipe
-  gms[2]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-  gms[3]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-=== 86b.3 TextFree ===
-  install: Success
-  vending enable: Package com.android.vending new state: enabled
-  --- try 1: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{e888a1a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 2: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{f417fb2 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 3: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{3d477c2 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t15}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 4: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{4451db4 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t18}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 5: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{59e0a94 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t21}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 6: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{8de2774 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  magisk logcat: 12-23 10:24:38.224    78    78 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
-12-23 10:24:38.224    78    78 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
-12-23 10:24:38.293    83    83 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 83 (magiskpolicy), pid 83 (magiskpolicy)
-12-23 10:24:38.302    86    86 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
-12-23 10:24:38.302    86    86 F 
-=== 86b.3b boot props ===
-  bp0: 
-  bc: 1
-  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
-rc=0
-  bp1: 
-  rp: /system/xbin/resetprop
-rc=0
-  bp2: green ,1 ,locked ,green ,locked ,enforcing
-=== 86b.4 spic verdict ===
-  install: Performing Streamed Install
-Success
-  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
-  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
-  btn: (386, 634)
-  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
-  spic logcat: 12-23 10:28:40.839  5792  5835 W ziparchive: Unable to open '/data/app/~~3-BM6k8_HIWNMOsPHFDIsQ==/com.henrikherzig.playintegritychecker-21fG_AUEqU2N0W4bRyGUDA==/base.dm': No such file or directory
-12-23 10:28:40.840  5792  5835 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +904ms
-12-23 10:28:41.281  5792  8312 D CoreBackPreview: Window{8602b41 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
-12-23 10:28:41.281  5792  9443 W InputManager-JNI: Input channel object '8602b41 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
-12-23 10:28:46.308 12139 12225 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
-12-23 10:28:52.106 12139 12216 I PlayCore: UID: [10095]  PID: [12139] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=ZzdMN0RMeld2cWhWaThpMVN5bHZqaEdZZ2JkalpZa3VNM3p4UjFoNmZiVXZRdVQ2dWk=
-12-23 10:28:52.107 12139 12257 I PlayCore: UID: [10095]  PID: [12139] IntegrityService : Initiate binding to the service.
-12-23 10:28:52.126 10631 10631 D BoundBrokerSvc: onBind: Intent { act=co
-  tricky log: 
-  ui3: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
---- 86b.4b target 去 ! 再测 ---
-  tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker
-  ui5: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
-=== 86b.5 KeyAttestation ===
-  install: Performing Streamed Install
-Success
-  tg2: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker io.github.vvb2060.keyattestation
-  am: Starting: Intent { cmp=io.github.vvb2060.keyattestation/.home.HomeActivity }
-  ka ui1: Unknown root certificate | Root certificate is not a known trusted certificate authority. | Bootloader is locked | Certificate chain | subject:C=US, O=Google LLC, OU=Android, CN=Key Attestation CA1&#10;not before:Jul 17, 2025 10:32:18 PM&#10;not after:Jul 15, 2035 10:32:18 PM | subject:CN=Droid CA2, O=Google LLC&#10;not before:Feb 9, 2026 7:59:18 PM&#10;not after:Feb 8, 2029 7:59:18 PM | subject:CN=Droid CA3, O=Google LLC&#10;not before:Dec 21, 2026 4:28:53 AM&#10;not after:Mar 1, 2027 4:28:52 AM | subject:CN=fa8a808fbcfe16fcd6145aa8e86c3867, O=TEE&#10;not before:Dec 19, 2026 5:32:18 AM&#10;not after:Jan 1, 2027 10:07:18 PM&#10;number of certs issued in last 30 days:1&#10;manufacturer:Xiaomi | Key Attestation | 1.8.4
-  ka ui2: Unknown root certificate | Root certificate is not a known trusted certificate authority. | Bootloader is locked | Certificate chain | subject:C=US, O=Google LLC, OU=Android, CN=Key Attestation CA1&#10;not before:Jul 17, 2025 10:32:18 PM&#10;not after:Jul 15, 2035 10:32:18 PM | subject:CN=Droid CA2, O=Google LLC&#10;not before:Feb 9, 2026 7:59:18 PM&#10;not after:Feb 8, 2029 7:59:18 PM | subject:CN=Droid CA3, O=Google LLC&#10;not before:Dec 21, 2026 4:28:53 AM&#10;not after:Mar 1, 2027 4:28:52 AM | subject:CN=fa8a808fbcfe16fcd6145aa8e86c3867, O=TEE&#10;not before:Dec 19, 2026 5:32:18 AM&#10;not after:Jan 1, 2027 10:07:18 PM&#10;number of certs issued in last 30 days:1&#10;manufacturer:Xiaomi | Key Attestation | 1.8.4
-=== 86b.7 LSPosed Manager ===
-  pkgs: 
-  install mgr: Success
-  resolve: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false org.lsposed.manager/.ui.activity.MainActivity
-  am: Starting: Intent { cmp=org.lsposed.manager/.ui.activity.MainActivity }
-  resumed: topResumedActivity=ActivityRecord{8f44f1c u0 org.lsposed.manager/.ui.activity.MainActivity} t28}   ResumedActivity: ActivityRecord{8f44f1c u0 org.lsposed.manager/.ui.activity.MainActivity} t28}
-  ui: System ABI | arm64-v8a (4K) | Parasitic Manager Recommended | LSPosed now supports system parasitization to avoid detection. You can open the parasitic manager from the notification. It is recommended to uninstall the current application. | Never show | OK
-  lsp log: 12-23 10:30:01.463 12621 12621 W lsposed.manager: Core platform API violation: Ljava/lang/ClassLoader;->classTable:J from Lcom/android/internal/os/Zygote; using JNI
-12-23 10:30:01.464 12621 12621 W lsposed.manager: Core platform API violation: Ldalvik/system/BaseDexClassLoader;->pathList:Ldalvik/system/DexPathList; from Lcom/android/internal/os/Zygote; using JNI
-12-23 10:30:01.464 12621 12621 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList;->dexElements:[Ldalvik/system/DexPathList$Element; from Lcom/android/internal/os/Zygote; using JNI
-12-23 10:30:01.464 12621 12621 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList$Element;->dexFile:Ldalvik/system/DexFile; from Lcom/android/internal/os/Zygote; using JNI
-12-23 10:30:01.506 12621 12621 I LSPosedFramework: (org.lsposed.manager)[framework,Main,314d-1a2a2736622-2-1,0,1] Loaded manager, skip
-  ui2: Activated | 2.2.3 (7982) | API 102 | Dex Optimizer Wrapper | Unsupported (Crashed) | Xposed API call protection | Enabled | Manager package name | org.lsposed.manager | System version | 13 (API 33) | Device | System ABI | arm64-v8a (4K) | LSPosed | Overview | Modules | Repository | Settings
-  tapped: Settings
-  ui3: Network | DNS over HTTPS | Work around DNS poisoning in some regions | Language | Language | Follow system | Participate in translation | Help us translate LSPosed into your language | Theme | UI style | Choose the interface style | Miuix | Theme mode, accent color, palette style and more | Tapjacking Mitigation | Settings | 2.2.3 (7982) | Overview | Modules | Repository | Settings
-  x3raw: UI hierchary dumped to: /sdcard/ui_m3.xml <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0"><node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="org.lsposed.manager" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][720,1280]"><node index="0" text="" resource-id="" class="android.widget.LinearLayout" package="org.lsposed.manager" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][720,1280]"><node index="0" text="" resource-id="android:id/content" class="android.widget.FrameLayout" package="org.lsposed.manager" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][720,1280]"><node index="0" text="" resource-id="" class="androidx.compose.ui.platform.ComposeView" package="org.lsposed.manager" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][720,1280]"><node index="0" text="" resource-id="" class="android.view.View" package="org.lsposed.manager" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][720,1280]"><node index="0" text="" resource-id="" class
-  x3desc: Overview | Modules | Repository | Settings
-  ui4: Network | DNS over HTTPS | Work around DNS poisoning in some regions | Language | Language | Follow system | Participate in translation | Help us translate LSPosed into your language | Theme | UI style | Choose the interface style | Miuix | Theme mode, accent color, palette style and more | Tapjacking Mitigation | Settings | 2.2.3 (7982) | Overview | Modules | Repository | Settings
-  ui4_1: 卡面替换 · CardFace：给小米智能卡换卡面的 LSPosed 模块，支持交通卡/门禁卡自定义卡面（HyperOS 4 / libxposed API 102） | io.github.wumisc.cardface | 卡面替换（CardFace）：给小米智能卡换卡面的 LSPosed 模块，支持交通卡、门禁卡自定义卡面与场景记忆式自动选卡；仅按真实刷卡学习，手动优先生效，无信号保持原生选卡，适配 HyperOS 4 与新版小米智能卡；3.1.4 接入液态玻璃导航栏、修复学习记录落盘，并修复刷卡通知 / 超级岛仍显示旧卡面的问题。 | 1 | 35 minutes ago | HyperHand | io.github.zpan2327.hyperhand | 2 | 43 minutes ago | 让 AI 真的看懂你在跟谁聊、聊到哪了。常驻微信/企微/QQ/陌陌聊天页，读上下文、听语音、看图片，给你三条能直接发的候选。http://124.222.12.31:8080 | io.github.panjiaben.lingxi | 灵犀：接进 微信 / 企业微信 / QQ（含群聊）/ 陌陌 / 抖音 / Soul / 小红书 聊天页的本地 AI 回复助手。真读上下文，也能读图片和语音；按六种语气生成 3 条能直接用的话术，不满意就换说法或自己改。输入框有字时只给「润色 / 纠正」，朋友圈能「帮我评论」，吵架冷战这类难回的话走军师场景规则。七个平台各自独立开关、独立语气，注册登录就能用，不用自己填 Key。 | 2 | 59 minutes ago | Repository | Overview | Modules | Repository | Settings
-  ui4_2: 卡面替换 · CardFace：给小米智能卡换卡面的 LSPosed 模块，支持交通卡/门禁卡自定义卡面（HyperOS 4 / libxposed API 102） | io.github.wumisc.cardface | 卡面替换（CardFace）：给小米智能卡换卡面的 LSPosed 模块，支持交通卡、门禁卡自定义卡面与场景记忆式自动选卡；仅按真实刷卡学习，手动优先生效，无信号保持原生选卡，适配 HyperOS 4 与新版小米智能卡；3.1.4 接入液态玻璃导航栏、修复学习记录落盘，并修复刷卡通知 / 超级岛仍显示旧卡面的问题。 | 1 | 35 minutes ago | HyperHand | io.github.zpan2327.hyperhand | 2 | 43 minutes ago | 让 AI 真的看懂你在跟谁聊、聊到哪了。常驻微信/企微/QQ/陌陌聊天页，读上下文、听语音、看图片，给你三条能直接发的候选。http://124.222.12.31:8080 | io.github.panjiaben.lingxi | 灵犀：接进 微信 / 企业微信 / QQ（含群聊）/ 陌陌 / 抖音 / Soul / 小红书 聊天页的本地 AI 回复助手。真读上下文，也能读图片和语音；按六种语气生成 3 条能直接用的话术，不满意就换说法或自己改。输入框有字时只给「润色 / 纠正」，朋友圈能「帮我评论」，吵架冷战这类难回的话走军师场景规则。七个平台各自独立开关、独立语气，注册登录就能用，不用自己填 Key。 | 2 | 59 minutes ago | Repository | Overview | Modules | Repository | Settings
-  ui4_3: 卡面替换 · CardFace：给小米智能卡换卡面的 LSPosed 模块，支持交通卡/门禁卡自定义卡面（HyperOS 4 / libxposed API 102） | io.github.wumisc.cardface | 卡面替换（CardFace）：给小米智能卡换卡面的 LSPosed 模块，支持交通卡、门禁卡自定义卡面与场景记忆式自动选卡；仅按真实刷卡学习，手动优先生效，无信号保持原生选卡，适配 HyperOS 4 与新版小米智能卡；3.1.4 接入液态玻璃导航栏、修复学习记录落盘，并修复刷卡通知 / 超级岛仍显示旧卡面的问题。 | 1 | 35 minutes ago | HyperHand | io.github.zpan2327.hyperhand | 2 | 43 minutes ago | 让 AI 真的看懂你在跟谁聊、聊到哪了。常驻微信/企微/QQ/陌陌聊天页，读上下文、听语音、看图片，给你三条能直接发的候选。http://124.222.12.31:8080 | io.github.panjiaben.lingxi | 灵犀：接进 微信 / 企业微信 / QQ（含群聊）/ 陌陌 / 抖音 / Soul / 小红书 聊天页的本地 AI 回复助手。真读上下文，也能读图片和语音；按六种语气生成 3 条能直接用的话术，不满意就换说法或自己改。输入框有字时只给「润色 / 纠正」，朋友圈能「帮我评论」，吵架冷战这类难回的话走军师场景规则。七个平台各自独立开关、独立语气，注册登录就能用，不用自己填 Key。 | 2 | 59 minutes ago | Repository | Overview | Modules | Repository | Settings
-  ui5: 卡面替换 · CardFace：给小米智能卡换卡面的 LSPosed 模块，支持交通卡/门禁卡自定义卡面（HyperOS 4 / libxposed API 102） | io.github.wumisc.cardface | 卡面替换（CardFace）：给小米智能卡换卡面的 LSPosed 模块，支持交通卡、门禁卡自定义卡面与场景记忆式自动选卡；仅按真实刷卡学习，手动优先生效，无信号保持原生选卡，适配 HyperOS 4 与新版小米智能卡；3.1.4 接入液态玻璃导航栏、修复学习记录落盘，并修复刷卡通知 / 超级岛仍显示旧卡面的问题。 | 1 | 35 minutes ago | HyperHand | io.github.zpan2327.hyperhand | 2 | 43 minutes ago | 让 AI 真的看懂你在跟谁聊、聊到哪了。常驻微信/企微/QQ/陌陌聊天页，读上下文、听语音、看图片，给你三条能直接发的候选。http://124.222.12.31:8080 | io.github.panjiaben.lingxi | 灵犀：接进 微信 / 企业微信 / QQ（含群聊）/ 陌陌 / 抖音 / Soul / 小红书 聊天页的本地 AI 回复助手。真读上下文，也能读图片和语音；按六种语气生成 3 条能直接用的话术，不满意就换说法或自己改。输入框有字时只给「润色 / 纠正」，朋友圈能「帮我评论」，吵架冷战这类难回的话走军师场景规则。七个平台各自独立开关、独立语气，注册登录就能用，不用自己填 Key。 | 2 | 59 minutes ago | Repository | Overview | Modules | Repository | Settings
-=== 86b.8 lspd files ===
-  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T10:25:29.884568.log props.txt verbose_2026-12-23T10:25:29.884277.log  /data/adb/lspd/log.old:
-  grep dev: /data/data/org.lsposed.manager/files/repo.json
-/data/user/0/org.lsposed.manager/files/repo.json
-  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
