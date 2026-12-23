@@ -65,3 +65,11 @@ e6ed09881000-e6ed09882000 rw-p 0005f000 00:4a 2                          /system
   disable vending: Package com.android.vending new state: disabled-user
   --- try 1: force-stop vending ---
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{8bf7245 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
+  文字: TextFree
+  magisk logcat: 12-23 05:06:57.767    77    77 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-23 05:06:57.767    77    77 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-23 05:06:57.844    82    82 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 82 (magiskpolicy), pid 82 (magiskpolicy)
+12-23 05:06:57.858    85    85 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
+12-23 05:06:57.858    85    85 F 
+=== 86b.4 spic verdict ===
