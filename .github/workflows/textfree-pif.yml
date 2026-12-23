@@ -96,7 +96,7 @@ jobs:
           done
           for i in 1 2 3; do
             curl -sSL --max-time 120 -w "  pairipfix http=%{http_code}\n" -o /tmp/pairipfix.apk \
-              "https://github.com/ahmedmani/pairipfix/releases/download/v1.2/app-debug.apk" && [ -s /tmp/pairipfix.apk ] && break
+              "https://github.com/mezo123451A/pairipfix/releases/download/v1.0.0/pairipfix-v1.0.0.apk" && [ -s /tmp/pairipfix.apk ] && break
             echo "  pairipfix retry $i"; sleep 5
           done
           ls -la /tmp/lsposed.zip /tmp/pairipfix.apk
