@@ -270,10 +270,10 @@ if dev:
     mm = re.search(r'package:(\S+)', pl)
     ppkg = mm.group(1) if mm else ""
     if ppkg:
-        say("  mlist: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl module list"], 60, "pp1")[:800])
-        say("  men: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl module enable --user=0 {ppkg}"], 60, "pp2")[:400])
-        say("  sad: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl scope add --user=0 {ppkg} com.pinger.textfree"], 60, "pp3")[:400])
-        say("  slist: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl scope list {ppkg}"], 60, "pp4")[:400])
+        say("  mlist: " + sh_cmd(ADB + ["shell", "su -c '/data/adb/modules/zygisk_lsposed/lspctl module list'"], 60, "pp1")[:800])
+        say("  men: " + sh_cmd(ADB + ["shell", f"su -c '/data/adb/modules/zygisk_lsposed/lspctl module enable --user=0 {ppkg}'"], 60, "pp2")[:400])
+        say("  sad: " + sh_cmd(ADB + ["shell", f"su -c '/data/adb/modules/zygisk_lsposed/lspctl scope add --user=0 {ppkg} com.pinger.textfree'"], 60, "pp3")[:400])
+        say("  slist: " + sh_cmd(ADB + ["shell", f"su -c '/data/adb/modules/zygisk_lsposed/lspctl scope list {ppkg}'"], 60, "pp4")[:400])
     sh_cmd(ADB + ["shell", "am force-stop com.pinger.textfree"], 30, "pp5")
     time.sleep(2)
     say("  am: " + sh_cmd(ADB + ["shell", "am start -n com.pinger.textfree/.call.activities.TFSplash"], 60, "pp6")[:200])
