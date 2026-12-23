@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # drive86b.py — 重起后：等设备回来 → 验证 zygisk/PIF/指纹 → TextFree 测
-import subprocess, os, time, re
+import subprocess, os, time, re, sys
 
 SERIAL = os.environ.get("SERIAL", "127.0.0.1:5555")
 ADB = ["adb", "-s", SERIAL]
@@ -331,3 +331,41 @@ else:
 
 say("=== 86b done ===")
 LOG.close()
+
+# ---------- 断言：LSPosed 是否真的可用（失败即非 0 退出，CI 应标红） ----------
+say("=== ASSERT ===")
+ok_srv = False
+ok_en = False
+ok_db = False
+try:
+    stq = sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl status"], 30, "as0")
+    say("  lspctl status: " + stq.replace("\n", " ")[:400])
+    ok_srv = "System server: connected" in stq
+    me = re.search(r'(\d+)\s+enabled', stq)
+    ok_en = bool(me and int(me.group(1)) >= 1)
+    say(f"  check connected={ok_srv} enabled={ok_en}")
+except Exception as e:
+    say("  status err " + str(e)[:200])
+
+try:
+    sh_cmd(ADB + ["pull", "/data/adb/lspd/config/modules_config.db", "/tmp/mc2.db"], 30, "as1")
+    import sqlite3
+    con = sqlite3.connect("/tmp/mc2.db")
+    rows = con.execute("select module_pkg_name, user_id, enabled from modules_state").fetchall()
+    sc = con.execute("select module_pkg_name, app_pkg_name, user_id from scope").fetchall()
+    con.close()
+    say("  db state: " + str(rows)[:300])
+    say("  db scope: " + str(sc)[:300])
+    ok_db = any(r[2] == 1 for r in rows) and any(r[1] == PKG for r in sc)
+except Exception as e:
+    say("  db err " + str(e)[:200])
+
+say(f"  flags: srv={ok_srv} en={ok_en} db={ok_db}")
+if ok_srv and ok_en and ok_db:
+    say("=== ASSERT PASS ===")
+    LOG.close()
+    sys.exit(0)
+else:
+    say("=== ASSERT FAIL ===")
+    LOG.close()
+    sys.exit(1)

@@ -166,7 +166,22 @@ jobs:
           set +e
           bash push_progress.sh >/dev/null 2>&1 &
           timeout -k 5 700 python3 -u drive86b.py > /tmp/d3.out 2>&1
+          rc=$?
           tail -300 /tmp/d3.out
+          echo "drive86b rc=$rc"
+          if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
+            echo "D3 FAIL: timeout/killed rc=$rc"
+            exit 1
+          fi
+          if ! grep -q "^=== ASSERT PASS" /tmp/d3.out; then
+            echo "D3 ASSERT FAIL -> 红灯"
+            exit 1
+          fi
+          if [ "$rc" -ne 0 ]; then
+            echo "D3 rc=$rc nonzero"
+            exit "$rc"
+          fi
+          exit 0
 
 
       - name: 上传
