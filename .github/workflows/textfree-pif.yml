@@ -87,9 +87,14 @@ jobs:
           timeout -k 5 240 python3 -u drive86a.py > /tmp/d1.out 2>&1
           tail -60 /tmp/d1.out
 
-      - name: D2. 框架软重启（stop/start 让 zygote 重起）
+      - name: D2. magiskd 重起 + 框架软重启
         run: |
           set +e
+          echo "magiskd-before: $(timeout 15 adb -s 127.0.0.1:5555 shell pidof magiskd 2>/dev/null)"
+          timeout 20 adb -s 127.0.0.1:5555 shell su -c 'killall magiskd'
+          sleep 3
+          echo "magiskd-after: $(timeout 15 adb -s 127.0.0.1:5555 shell pidof magiskd 2>/dev/null)"
+          timeout 20 adb -s 127.0.0.1:5555 shell su -c 'magisk -v'
           adb -s 127.0.0.1:5555 shell stop
           sleep 3
           adb -s 127.0.0.1:5555 shell start
