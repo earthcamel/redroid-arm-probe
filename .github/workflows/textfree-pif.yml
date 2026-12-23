@@ -87,31 +87,14 @@ jobs:
           timeout -k 5 240 python3 -u drive86a.py > /tmp/d1.out 2>&1
           tail -60 /tmp/d1.out
 
-      - name: D2. kill/rm + 同 data 重起容器（纯 bash + 标记）
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: D2. 框架软重启（stop/start 让 zygote 重起）
         run: |
           set +e
-          bash push_progress.sh >/dev/null 2>&1 &
-          M() { echo "$1" >> /tmp/drive_log.txt; }
-          M "D2: start"
-          timeout -k 3 30 sudo docker kill rd >/dev/null 2>&1; M "D2: kill rc=$?"
-          timeout -k 3 30 sudo docker rm -f rd >/dev/null 2>&1; M "D2: rm rc=$?"
-          (mount | grep -q binderfs) || { sudo mkdir -p /dev/binderfs; sudo mount -t binder binder /dev/binderfs; }
-          M "D2: docker run..."
-          timeout -k 3 60 sudo docker run -d --privileged --network host --name rd \
-            --dns 8.8.8.8 --dns 1.1.1.1 \
-            -v /dev/binderfs:/dev/binderfs \
-            -v /tmp/rd/data:/data \
-            redroid/redroid:13.0.0_mindthegapps_magisk \
-            androidboot.redroid_gpu_mode=guest \
-            androidboot.redroid_dns1=8.8.8.8 androidboot.redroid_dns2=1.1.1.1 \
-            "ro.product.brand=google" \
-            "ro.build.fingerprint=google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys" >/dev/null 2>&1
-          M "D2: run rc=$?"
-          sleep 20
-          M "D2: ps=$(timeout -k 3 20 sudo docker ps -a --format '{{.Status}}' --filter name=rd)"
-          M "D2: end"
+          adb -s 127.0.0.1:5555 shell stop
+          sleep 3
+          adb -s 127.0.0.1:5555 shell start
+          sleep 5
+          adb connect 127.0.0.1:5555
 
       - name: D3. drive86b（等设备 + 验证 + TextFree）
         env:
