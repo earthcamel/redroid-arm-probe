@@ -215,3 +215,5 @@ Success
 12-23 09:56:10.382 12729 12729 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList;->dexElements:[Ldalvik/system/DexPathList$Element; from Lcom/android/internal/os/Zygote; using JNI
 12-23 09:56:10.382 12729 12729 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList$Element;->dexFile:Ldalvik/system/DexFile; from Lcom/android/internal/os/Zygote; using JNI
 12-23 09:56:10.422 12729 12729 I LSPosedFramework: (org.lsposed.manager)[framework,Main,31b9-1a2a2546836-2-1,0,1] Loaded manager, skip
+  ui2: Activated | 2.2.3 (7982) | API 102 | Dex Optimizer Wrapper | Unsupported (Crashed) | Xposed API call protection | Enabled | Manager package name | org.lsposed.manager | System version | 13 (API 33) | Device | System ABI | arm64-v8a (4K) | LSPosed | Overview | Modules | Repository | Settings
+  tapped: Settings
