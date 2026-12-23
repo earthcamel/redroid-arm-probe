@@ -226,3 +226,23 @@ Success
   ui4_4: Xposed API call protection | Block dynamically loaded module code from using the Xposed API; this may break some modules but improves security | Disable inline hooks | Disable inline hooks for the listed apps. This may cause random malfunctions and crashes. Use only when unable to open specific apps. | Status Notification | Show a notification that can open parasitic manager | Repository | Module update channel | Stable | Module repository CDN | Default | Backup and restore | Backup | Restore | Restore module list and scope lists. | Settings | 2.2.3 (7982) | Overview | Modules | Repository | Settings
   ui4_5: Status Notification | Show a notification that can open parasitic manager | Repository | Module update channel | Stable | Module repository CDN | Default | Backup and restore | Backup | Backup module list and scope lists. | Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Settings | 2.2.3 (7982) | Overview | Modules | Repository | Settings
   found Developer; tap: (179, 1273)
+  ui5: Activated | 2.2.3 (7982) | API 102 | Dex Optimizer Wrapper | Unsupported (Crashed) | Xposed API call protection | Enabled | Manager package name | org.lsposed.manager | System version | 13 (API 33) | Device | System ABI | arm64-v8a (4K) | LSPosed | Overview | Modules | Repository | Settings
+  tap2 Enable: (178, 720)
+  ui6: Activated | 2.2.3 (7982) | API 102 | Dex Optimizer Wrapper | Unsupported (Crashed) | Xposed API call protection | Enabled | Manager package name | org.lsposed.manager | System version | 13 (API 33) | Device | System ABI | arm64-v8a (4K) | LSPosed | Overview | Modules | Repository | Settings
+  lspctl2: Usage: lspctl [-hV] [--json] COMMAND
+Interactively debug LSPosed modules from a computer. Enable developer mode for full function.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  status  Show LSPosed daemon status.
+  stop    Stop the LSPosed daemon.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.
+=== 86b.8 lspd files ===
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T10:46:02.776409.log props.txt verbose_2026-12-23T10:46:02.756119.log  /data/adb/lspd/log.old:
+  grep dev: /data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
