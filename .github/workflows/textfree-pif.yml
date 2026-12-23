@@ -87,20 +87,25 @@ jobs:
           timeout -k 5 240 python3 -u drive86a.py > /tmp/d1.out 2>&1
           tail -60 /tmp/d1.out
 
-      - name: D2. magiskd 重起 + 框架软重启
+      - name: D2. 杀 magiskd → 手跑 post-fs-data → stop/start
         run: |
           set +e
-          mp=$(timeout 15 adb -s 127.0.0.1:5555 shell pidof magiskd 2>/dev/null | tr -d '\r\n')
+          ADB="adb -s 127.0.0.1:5555"
+          mp=$(timeout 15 $ADB shell pidof magiskd 2>/dev/null | tr -d '\r\n')
           echo "magiskd-before: $mp"
-          timeout 20 adb -s 127.0.0.1:5555 shell "kill -9 $mp" 2>&1 | tail -2
+          timeout 20 $ADB shell "kill -9 $mp" 2>&1 | tail -2
+          sleep 2
+          echo "magiskd-after-kill: $(timeout 15 $ADB shell pidof magiskd 2>/dev/null)"
+          echo "--- post-fs-data ---"
+          timeout 60 $ADB shell "/sbin/magisk --auto-selinux --post-fs-data" 2>&1 | tail -5
           sleep 3
-          echo "magiskd-after: $(timeout 15 adb -s 127.0.0.1:5555 shell pidof magiskd 2>/dev/null)"
-          timeout 20 adb -s 127.0.0.1:5555 shell su -c 'magisk -v'
-          adb -s 127.0.0.1:5555 shell stop
+          echo "magiskd-after-pfd: $(timeout 15 $ADB shell pidof magiskd 2>/dev/null)"
+          echo "--- stop/start ---"
+          $ADB shell stop
           sleep 3
-          adb -s 127.0.0.1:5555 shell start
+          $ADB shell start
           for i in $(seq 1 30); do
-            p=$(timeout 15 adb -s 127.0.0.1:5555 shell pidof com.android.systemui 2>/dev/null | tr -d '\r\n')
+            p=$(timeout 15 $ADB shell pidof com.android.systemui 2>/dev/null | tr -d '\r\n')
             echo "sysui[$i]: $p"
             [ -n "$p" ] && break
             sleep 5
