@@ -154,3 +154,29 @@ Success
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
   btn: (386, 634)
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+  spic logcat: 12-23 08:20:33.263 11497 11497 I Finsky  : [2] Received an install/uninstall event for package com.henrikherzig.playintegritychecker
+12-23 08:20:33.509  5269  5288 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +558ms
+12-23 08:20:33.972  5269  8072 D CoreBackPreview: Window{8fa773e u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-23 08:20:33.972  5269  8065 W InputManager-JNI: Input channel object '8fa773e Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-23 08:20:38.785 11708 11784 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-23 08:20:45.167 11708 11780 I PlayCore: UID: [10095]  PID: [11708] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=Z2M3a2lkcWptOEc1NkJEQnJ0UWVUSTJGYlZwSnVMajd5TXc5YzQ2bWZmckdCczBFOWU=
+12-23 08:20:45.168 11708 11816 I PlayCore: UID: [10095]  PID: [11708] IntegrityService : Initiate binding to the service.
+12-23 08:20:45.177 11273 11273 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisp
+  tricky log: 12-23 08:17:59.591    38    45 E keystore2: 
+12-23 08:17:59.591    38    45 E keystore2: Caused by:
+12-23 08:17:59.591    38    45 E keystore2:     0: While generating Key without explicit attestation key.
+12-23 08:17:59.591    38    45 E keystore2:     1: Error::Km(ErrorCode(-66))
+12-23 08:18:10.092    38  8780 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-23 08:18:31.318    38    45 E keystore2: keystore2::error: In import_key.
+12-23 08:18:31.318    38    45 E keystore2: 
+12-23 08:18:31.318    38    45 E keystore2: Caused by:
+12-23 08:18:31.318    38    45 E keystore2:     0: In store_new_key.
+12-23 08:18:31.318    38    45 E keystore2:     1: In store_new_key. Failed to handle super encryption.
+12-23 08:18:31.318    38    45 E keystore2:     2: In handle_super_encryption_on_key_init: User ECDH key missing.
+12-23 08:18:31.318    38    45 E keystore2:     3: Error::Rc(ResponseCode(4))
+12-23 08:18:47.483    38  9331 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-23 08:19:31.117    38  9812 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-23 08:19:36.885  5269 10405 E ActivityManager:   0.1% 4823/TrickyStore: 0% user + 0% kernel / faults: 4850 minor
+12-23 08:19:36.885  5269 10405 E ActivityManager:   0% 38/keystore2: 0% user + 0% kernel / faults: 83 minor
+12-23 08:19:43.287    38 10183 I keystore2: keystore2::watchdog: Watchdog thread idle -> te
