@@ -392,7 +392,8 @@ try:
         say("  top2c: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11d")[:200])
         u4 = ui_dump("z12f")
         say("  ui_tf_back: " + " | ".join(ui_texts(u4))[:700])
-    say("  lspdlog: " + sh_cmd(ADB + ["shell", "ls /data/adb/lspd/log | tail -5; tail -30 /data/adb/lspd/log/* 2>/dev/null"], 30, "z13b")[:800])
+    say("  lspdmod: " + sh_cmd(ADB + ["shell", "cat /data/adb/lspd/log/modules_*.log 2>/dev/null | tail -40"], 30, "z13c")[:1500])
+    say("  lspdverb: " + sh_cmd(ADB + ["shell", "cat /data/adb/lspd/log/verbose_*.log 2>/dev/null | tail -80"], 30, "z13d")[:1800])
     say("  st2: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl status"], 30, "z13")[:300].replace("\n", " "))
 except Exception as e:
     say("  86b.12 err: " + str(e)[:200])
