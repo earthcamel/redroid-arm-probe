@@ -169,17 +169,18 @@ jobs:
           rc=$?
           tail -300 /tmp/d3.out
           echo "drive86b rc=$rc"
-          if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
-            echo "D3 FAIL: timeout/killed rc=$rc"
-            exit 1
+          echo "assert lines: $(grep -c '^=== ASSERT' /tmp/d3.out)"
+          if [ "$rc" -ne 0 ]; then
+            if grep -q "^=== ASSERT FAIL" /tmp/d3.out; then
+              echo "D3 FAIL: 业务断言失败 (ASSERT FAIL) rc=$rc"
+            else
+              echo "D3 FAIL: 脚本异常/超时 (无 ASSERT FAIL 行) rc=$rc"
+            fi
+            exit "$rc"
           fi
           if ! grep -q "^=== ASSERT PASS" /tmp/d3.out; then
-            echo "D3 ASSERT FAIL -> 红灯"
+            echo "D3 FAIL: rc=0 但没有 ASSERT PASS 行 (断言没跑完?)"
             exit 1
-          fi
-          if [ "$rc" -ne 0 ]; then
-            echo "D3 rc=$rc nonzero"
-            exit "$rc"
           fi
           exit 0
 

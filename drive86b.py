@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # drive86b.py — 重起后：等设备回来 → 验证 zygisk/PIF/指纹 → TextFree 测
-import subprocess, os, time, re, sys
+import subprocess, os, time, re, sys, atexit
 
 SERIAL = os.environ.get("SERIAL", "127.0.0.1:5555")
 ADB = ["adb", "-s", SERIAL]
@@ -24,6 +24,7 @@ def ui_tap(x, needle):
     return None
 PKG = "com.pinger.textfree"
 LOG = open("/tmp/drive_log.txt", "a")
+atexit.register(lambda: LOG.close())
 
 def say(s):
     print(s); LOG.write(str(s) + "\n"); LOG.flush()
