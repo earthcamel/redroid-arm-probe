@@ -189,6 +189,25 @@ if dev:
     say("  ui: " + " | ".join(ui_texts(x1))[:900])
     say("  lsp log: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'lsposed|lspd' | tail -20"], 60, "m4")[:900])
 
+    ui_tap(x1, "Never show")
+    time.sleep(2)
+    x2 = ui_dump("m2")
+    say("  ui2: " + " | ".join(ui_texts(x2))[:900])
+    for cand in ["Settings", "\u8bbe\u7f6e"]:
+        if ui_tap(x2, cand):
+            say("  tapped: " + cand)
+            break
+    time.sleep(3)
+    x3 = ui_dump("m3")
+    say("  ui3: " + " | ".join(ui_texts(x3))[:900])
+    for cand in ["Developer mode", "Developer", "\u5f00\u53d1\u8005\u6a21\u5f0f", "\u5f00\u53d1\u8005"]:
+        if ui_tap(x3, cand):
+            say("  tapped: " + cand)
+            break
+    time.sleep(3)
+    x4 = ui_dump("m4")
+    say("  ui4: " + " | ".join(ui_texts(x4))[:900])
+
     say("=== 86b.6 lspctl ===")
     say("  ls lsp: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/zygisk_lsposed"], 30, "lc0")[:300])
     say("  ps lsp: " + sh_cmd(ADB + ["shell", "ps -A | grep -i lsp"], 30, "lc1")[:300])
