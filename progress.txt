@@ -76,3 +76,5 @@ e6ed09881000-e6ed09882000 rw-p 0005f000 00:4a 2                          /system
   install: Performing Streamed Install
 Success
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
+  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
+  btn: (386, 634)
