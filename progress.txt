@@ -33,3 +33,4 @@ key=zygisk|value=1
   force-stop: 
   am2: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
 Warning: Activity not started, intent has been delivered to currently running top-most instance.
+  top2: topResumedActivity=ActivityRecord{7818882 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
