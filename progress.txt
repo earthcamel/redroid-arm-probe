@@ -229,3 +229,24 @@ Success
   ui4d: Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Disable Safe Mode | Prevent entering Safe Mode when system components keep stopping | Hook Debug | Allow dumping of hook debugging information of hooked processes, which may have a performance impact | Settings | 2.2.3 (7982) | Overview | Modules | Repository | Settings
   devnode: <node index="0" text="Developer mode" resource-id="" class="android.widget.TextView" package="org.lsposed.manager" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[56,538][302,578]" />
   devtap: (179, 558)
+  ui5: Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Disable Safe Mode | Prevent entering Safe Mode when system components keep stopping | Hook Debug | Allow dumping of hook debugging information of hooked processes, which may have a performance impact | Settings | 2.2.3 (7982) | Overview | Modules | Repository | Settings
+  tap2 Developer mode: (179, 558)
+  ui6: Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Disable Safe Mode | Prevent entering Safe Mode when system components keep stopping | Hook Debug | Allow dumping of hook debugging information of hooked processes, which may have a performance impact | Settings | 2.2.3 (7982) | Overview | Modules | Repository | Settings
+  lspctl2: Usage: lspctl [-hV] [--json] COMMAND
+Interactively debug LSPosed modules from a computer. Enable developer mode for full function.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  status  Show LSPosed daemon status.
+  stop    Stop the LSPosed daemon.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.
+=== 86b.8 lspd files ===
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T10:55:36.794424.log props.txt verbose_2026-12-23T10:55:36.79405.log  /data/adb/lspd/log.old:
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
