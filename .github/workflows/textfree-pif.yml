@@ -79,7 +79,7 @@ jobs:
           done
           for i in 1 2 3; do
             curl -sSL --max-time 60 -w "  keybox http=%{http_code}\n" -o /tmp/keybox.xml \
-              "https://raw.githubusercontent.com/dare-devil-ex/keyboxxBot/main/keybox.xml" && [ -s /tmp/keybox.xml ] && break
+              "https://raw.githubusercontent.com/Covs-23/keybox-feed/main/keybox.xml" && [ -s /tmp/keybox.xml ] && break
             echo "  keybox retry $i"; sleep 5
           done
           ls -la /tmp/tricky.zip /tmp/keybox.xml
