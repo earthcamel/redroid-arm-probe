@@ -285,3 +285,4 @@ Do not build apps or unattended integrations against it.
   slist: developer commands are only allowed from an ADB root shell
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
   top: topResumedActivity=ActivityRecord{eec026a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
