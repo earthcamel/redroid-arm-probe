@@ -18,3 +18,48 @@ key=zygisk|value=1
   pif.prop: patched /data/adb/modules_update/playintegrityfix
 spoofProvider=true
 === 86a done ===
+=== 86b.1 等设备 ===
+  [1] 0s state=device
+=== 86b.2 验证 ===
+  settings: key=zygisk|value=1
+key=bootloop|value=0
+  modules: playintegrityfix
+  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
+  brand: google
+  zygisk log: 
+  diag props: 0
+1
+user
+  diag ps: root          4254     1 10927200  5456 __skb_wait_for_more_packets 0 S magiskd
+root          4668     1 10797800  3532 poll_schedule_timeout.constprop.0 0 S zygiskd64
+  diag pif dir: action.sh
+autopif.sh
+autopif_ota.sh
+classes.dex
+common_func.sh
+module.prop
+pif.prop
+post-fs-data.sh
+security_patch.sh
+service.sh
+uninstall.sh
+webroot
+zygisk
+  diag zygote maps: e6ed0981a000-e6ed09878000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
+e6ed0987b000-e6ed0987e000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
+e6ed09881000-e6ed09882000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
+  diag logcat: 12-23 05:07:58.924  6345  6345 D PIF     : Set 'MANUFACTURER' to 'Google'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'BRAND' to 'google'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'PRODUCT' to 'panther_beta'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'RELEASE' to 'CANARY'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'TYPE' to 'user'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'ID' to 'ZP11.261120.006'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'TAGS' to 'release-keys'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'DEVICE' to 'panther'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'MODEL' to 'Pixel 7'
+12-23 05:07:58.924  6345  6345 D PIF     : Set 'INCREMENTAL' to '17159518'
+12-23 05:07:58
+=== 86b.3 TextFree ===
+  install: Success
+  disable vending: Package com.android.vending new state: disabled-user
