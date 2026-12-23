@@ -63,3 +63,5 @@ Failed to write while dumping service package: Broken pipe
   ver vending: versionName=35.2.19-21 [0] [PR] 522404461
 Failed to write while dumping service package: Broken pipe
 === 86b.3 TextFree ===
+  install: Success
+  vending enable: Package com.android.vending new state: enabled
