@@ -117,3 +117,4 @@ drwxrwxrwx 2 root root 4096 2026-12-23 05:28 key_db
   top: topResumedActivity=ActivityRecord{b043cfd u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
   文字: Updating Google apps… | Cancel updates | Sign in
   --- try 2: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
