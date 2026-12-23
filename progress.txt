@@ -154,3 +154,26 @@ Success
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
   btn: (386, 634)
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+  spic logcat: 12-23 05:38:12.880  5237  5256 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +531ms
+12-23 05:38:13.290  5237  5701 D CoreBackPreview: Window{47808b2 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-23 05:38:13.291  5237  5708 W InputManager-JNI: Input channel object '47808b2 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-23 05:38:17.966 11641 11716 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-23 05:38:24.551 11641 11712 I PlayCore: UID: [10095]  PID: [11641] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=Ukl0RE5RcFlGdDB3b0tpdm44ZE1pa1Zkb0VGa2ZKWUFpQkNWbWxZMmN3TEI5N1lNbWc=
+12-23 05:38:24.552 11641 11749 I PlayCore: UID: [10095]  PID: [11641] IntegrityService : Initiate binding to the service.
+12-23 05:38:24.560 10687 10687 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisplayListenerApiService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-23 05:
+  tricky log: 12-23 05:37:29.429 10627 10655 W KeyAttestationHandler: 	at android.security.KeyStoreSecurityLevel.generateKey(KeyStoreSecurityLevel.java:145)
+12-23 05:37:29.429 10627 10655 W KeyAttestationHandler: 	at android.security.keystore2.AndroidKeyStoreKeyPairGeneratorSpi.generateKeyPairHelper(AndroidKeyStoreKeyPairGeneratorSpi.java:690)
+12-23 05:37:29.429 10627 10655 W KeyAttestationHandler: 	... 22 more
+12-23 05:37:46.876    38 10406 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-23 05:37:59.059    38 11072 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-23 05:38:22.750    38 11333 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-23 05:38:24.589    38  7647 W keystore_att_id: package manager request for key attestation ID failed with:  -129
+12-23 05:38:24.595  4757  7358 I TrickyStore: A EC device key was requested but could not be found, falling back to common algorithms
+12-23 05:38:24.595  4757  7358 E TrickyStore: SecurityLevel PostTransact failed to process generateKeyTransaction
+12-23 05:38:24.595  4757  7358 E TrickyStore: android.os.ServiceSpecificException: A valid keybox.xml was not present (code 4)
+12-23 05:38:24.595  4757  7358 E TrickyStore: 	at Ca.j(Unknown Source:132)
+12-23 05:38:24.595  4757  7358 E TrickyStore: 	at Ca.h(Unknown Source:1608)
+12-23 05:38:24.595  4757  7358 E TrickyStore: 	at Yg.b(Unknown Source:253)
+12-23 05:38:24.595  47
