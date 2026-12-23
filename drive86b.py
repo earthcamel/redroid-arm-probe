@@ -79,7 +79,7 @@ if dev:
     say("  magisk logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'zygisk|magisk' | tail -12"], 60, "m1")[:600])
 
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
-    lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|zygisk|Accessibility", l, re.I)]
+    lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|textfree|Finsky:|PIF     :", l, re.I)]
     say("\n".join(lines[-60:])[:3000])
 else:
     say("  设备没回来 (dev False)")
