@@ -72,6 +72,17 @@ jobs:
             echo "  spic retry $i"; sleep 5
           done
           ls -la /tmp/spic.apk
+          for i in 1 2 3; do
+            curl -sSL --max-time 180 -w "  tricky http=%{http_code}\n" -o /tmp/tricky.zip \
+              "https://github.com/5ec1cff/TrickyStore/releases/download/1.4.1/Tricky-Store-v1.4.1-245-72b2e84-release.zip" && [ -s /tmp/tricky.zip ] && break
+            echo "  tricky retry $i"; sleep 5
+          done
+          for i in 1 2 3; do
+            curl -sSL --max-time 60 -w "  keybox http=%{http_code}\n" -o /tmp/keybox.xml \
+              "https://raw.githubusercontent.com/dare-devil-ex/keyboxxBot/main/keybox.xml" && [ -s /tmp/keybox.xml ] && break
+            echo "  keybox retry $i"; sleep 5
+          done
+          ls -la /tmp/tricky.zip /tmp/keybox.xml
           timeout 30 adb connect 127.0.0.1:5555 | head -2
           sleep 8
           timeout 60 adb -s 127.0.0.1:5555 wait-for-device
@@ -106,6 +117,9 @@ jobs:
           timeout 60 $ADB shell "/sbin/magisk --auto-selinux --post-fs-data" 2>&1 | tail -5
           sleep 3
           echo "magiskd-after-pfd: $(timeout 15 $ADB shell pidof magiskd 2>/dev/null)"
+          echo "--- service ---"
+          timeout 60 $ADB shell "/sbin/magisk --auto-selinux --service" 2>&1 | tail -5
+          sleep 3
           echo "--- stop/start ---"
           $ADB shell stop
           sleep 3

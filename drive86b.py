@@ -57,6 +57,8 @@ if dev:
     say("  diag zygote maps: " + sh_cmd(ADB + ["shell", "cat /proc/$(pidof zygote64)/maps | grep -iE 'zygisk|magisk' | head -5"], 30, "d4")[:300])
     say("  diag logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'pif|playintegrity|integrityfix' | tail -20"], 60, "d5")[:800])
     say("  ver gms: " + sh_cmd(ADB + ["shell", "dumpsys package com.google.android.gms | grep -m1 versionName"], 30, "g1")[:120])
+    say("  tricky ps: " + sh_cmd(ADB + ["shell", "ps -A | grep -i tricky"], 30, "g4")[:200])
+    say("  tricky dir: " + sh_cmd(ADB + ["shell", "ls -la /data/adb/tricky_store"], 30, "g5")[:300])
     say("  ver vending: " + sh_cmd(ADB + ["shell", "dumpsys package com.android.vending | grep -m1 versionName"], 30, "g2")[:120])
 
     say("=== 86b.3 TextFree ===")
