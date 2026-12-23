@@ -92,6 +92,16 @@ if dev:
     say("  bc: " + sh_cmd(ADB + ["shell", "getprop sys.boot_completed"], 30, "bc").strip()[:20])
     say("  pif svc: " + sh_cmd(ADB + ["shell", "sh /data/adb/modules/playintegrityfix/service.sh; echo rc=$?"], 40, "bp1")[-200:])
     say("  bp1: " + " ,".join(sh_cmd(ADB + ["shell", pcmd], 30, "bp2").splitlines())[:400])
+    rps = ("which resetprop; "
+           "resetprop -n ro.boot.verifiedbootstate green; "
+           "resetprop -n ro.boot.flash.locked 1; "
+           "resetprop -n ro.secureboot.lockstate locked; "
+           "resetprop -n ro.boot.vbmeta.device_state locked; "
+           "resetprop -n ro.boot.veritymode enforcing; "
+           "resetprop -n vendor.boot.verifiedbootstate green; "
+           "resetprop -n sys.oem_unlock_allowed 0; echo rc=$?")
+    say("  rp: " + sh_cmd(ADB + ["shell", rps], 40, "rp1")[:400])
+    say("  bp2: " + " ,".join(sh_cmd(ADB + ["shell", pcmd], 30, "rp2").splitlines())[:400])
     say("=== 86b.4 spic verdict ===")
     say("  install: " + sh_cmd(ADB + ["install", "-r", "/tmp/spic.apk"], 120, "s1")[-300:])
     say("  am: " + sh_cmd(ADB + ["shell", "am start -n com.henrikherzig.playintegritychecker/.MainActivity"], 60, "s2")[:200])
