@@ -61,3 +61,33 @@ fa2aca7a9000-fa2aca7aa000 rw-p 0005f000 00:4a 2                          /system
   disable vending: Package com.android.vending new state: disabled-user
   --- try 1: force-stop vending ---
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{d54aac5 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
+  文字: Something went wrong | Check that Google Play is enabled on your device and that you're using an up-to-date version before opening the app. If the problem persists try reinstalling the app. | CLOSE
+  magisk logcat: 12-23 02:42:09.958    77    77 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-23 02:42:10.032    82    82 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 82 (magiskpolicy), pid 82 (magiskpolicy)
+12-23 02:42:10.046    85    85 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
+12-23 02:42:10.046    85    85 F DEBUG   : pid: 82, tid: 82, name: magiskpolicy  >>> /system/etc/init/magisk/magiskpolicy <<<
+12-23 02:42:10.046    85    85 F DEBUG   :       #03 pc 000000000002d5
+12-23 02:43:21.476  4371  4371 D SystemServerTiming: OnBootPhase_520_com.android.server.integrity.AppIntegrityManagerService
+12-23 02:43:21.476  4371  4371 D SystemServerTiming: OnBootPhase_520_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 02:43:21.495  4371  4371 D SystemServerTiming: OnBootPhase_550_com.android.server.security.FileIntegrityService
+12-23 02:43:21.504  4371  4371 D SystemServerTiming: OnBootPhase_550_com.android.server.integrity.AppIntegrityManagerService
+12-23 02:43:21.509  4371  4371 D SystemServerTiming: OnBootPhase_550_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 02:43:21.788  4371  4371 D SystemServerTiming: OnBootPhase_600_com.android.server.security.FileIntegrityService
+12-23 02:43:21.789  4371  4371 D SystemServerTiming: OnBootPhase_600_com.android.server.integrity.AppIntegrityManagerService
+12-23 02:43:21.789  4371  4371 D SystemServerTiming: OnBootPhase_600_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 02:43:21.835  4371  4371 D SystemServerTiming: ssm.onStartUser-0_com.android.server.security.FileIntegrityService
+12-23 02:43:21.844  4371  4371 D SystemServerTiming: ssm.onStartUser-0_com.android.server.integrity.AppIntegrityManagerService
+12-23 02:43:21.844  4371  4371 D SystemServerTiming: ssm.onStartUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 02:43:21.917  4371  4371 D AccessibilityManagerService: Ignoring non-encryption-aware service ComponentInfo{com.google.android.marvin.talkback/com.google.android.accessibility.accessibilitymenu.AccessibilityMenuService}
+12-23 02:43:23.085  4371  4393 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.security.FileIntegrityService
+12-23 02:43:23.098  4371  4393 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.integrity.AppIntegrityManagerService
+12-23 02:43:23.098  4371  4393 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 02:43:23.154  4371  4399 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.security.FileIntegrityService
+12-23 02:43:23.155  4371  4399 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.integrity.AppIntegrityManagerService
+12-23 02:43:23.155  4371  4399 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 02:43:23.314  4371  4399 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.FileIntegrityService
+12-23 02:43:23.314  4371  4399 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.integrity.AppIntegrityManagerService
+12-23 02:43:23.314  4371  4399 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 02:43:23.795  4371  4400 I ActivityManager: Start proc 5353:com.google.android.marvin.talkback/u0a68 for broadcast {com.goog
+=== 86b done ===
