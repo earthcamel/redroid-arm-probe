@@ -56,6 +56,8 @@ if dev:
     say("  install: " + sh_cmd(ADB + ["install-multiple", "-i", "com.android.vending", "-r", "-d",
         "/tmp/tfx/com.pinger.textfree.apk", "/tmp/tfx/config.arm64_v8a.apk",
         "/tmp/tfx/config.en.apk", "/tmp/tfx/config.xxhdpi.apk"], 300, "i1")[-200:])
+    say("  disable vending: " + sh_cmd(ADB + ["shell", "pm disable-user --user 0 com.android.vending"], 30, "dv")[:200])
+    time.sleep(2)
     for attempt in range(1, 4):
         say(f"  --- try {attempt}: force-stop vending ---")
         sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, f"fs{attempt}")
