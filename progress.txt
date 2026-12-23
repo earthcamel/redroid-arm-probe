@@ -282,3 +282,17 @@ Do not build apps or unattended integrations against it.
   sad: Missing required option: '--user=ID'
   slist: developer commands are only allowed from an ADB root shell
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{cfa1909 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog: 12-23 11:57:38.109   275   322 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix token=3 restoreSet=0
+12-23 11:57:38.138   275  1498 W BackupTransportManager: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix enabled setting: 0
+12-23 11:57:55.987  6205  6205 V StorageManagerService: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix does not have legacy storage
+12-23 11:59:12.027  6205  6278 I AppsFilter: interaction: PackageSetting{7f48e3e io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{86ba49f com.google.android.googlequicksearchbox/10051} BLOCKED
+12-23 11:59:42.943  6205  6278 I AppsFilter: interaction: PackageSetting{7f48e3e io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{89587bf com.pinger.textfree/10095} BLOCKED
+12
+=== 86b.8 lspd files ===
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T11:57:44.814935.log props.txt verbose_2026-12-23T11:57:44.810901.log  /data/adb/lspd/log.old:
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
