@@ -95,3 +95,6 @@ Failed to write while dumping service package: Broken pipe
 12-23 05:12:26.845    85    85 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
 12-23 05:12:26.845    85    85 F 
 === 86b.4 spic verdict ===
+  install: Performing Streamed Install
+Success
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
