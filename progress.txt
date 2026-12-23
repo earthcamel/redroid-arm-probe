@@ -384,3 +384,4 @@ Do not build apps or unattended integrations against it.
   stop: LSPosed daemon stopped
   framework stop/start ...
   sysui up at 3: 14949
+  am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
