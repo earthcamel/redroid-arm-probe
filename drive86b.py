@@ -63,6 +63,13 @@ for i in range(1, 25):
     time.sleep(5)
 
 if dev:
+    for i in range(1, 5):
+        sh_cmd(ADB + ["root"], 30, f"rt{i}")
+        time.sleep(4)
+        who = sh_cmd(ADB + ["shell", "id"], 15, f"id{i}")
+        say(f"  root[{i}]: {who[:80]}")
+        if "uid=0" in who:
+            break
     say("=== 86b.2 验证 ===")
     say("  settings: " + sh_cmd(ADB + ["shell", "magisk --sqlite \"SELECT key,value FROM settings\""], 60, "v1")[:200])
     say("  modules: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules"], 60, "v2")[:200])
@@ -264,8 +271,8 @@ if dev:
     ppkg = mm.group(1) if mm else ""
     if ppkg:
         say("  mlist: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl module list"], 60, "pp1")[:800])
-        say("  men: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl module enable {ppkg}"], 60, "pp2")[:400])
-        say("  sad: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl scope add {ppkg} com.pinger.textfree"], 60, "pp3")[:400])
+        say("  men: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl module enable --user=0 {ppkg}"], 60, "pp2")[:400])
+        say("  sad: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl scope add --user=0 {ppkg} com.pinger.textfree"], 60, "pp3")[:400])
         say("  slist: " + sh_cmd(ADB + ["shell", f"/data/adb/modules/zygisk_lsposed/lspctl scope list {ppkg}"], 60, "pp4")[:400])
     sh_cmd(ADB + ["shell", "am force-stop com.pinger.textfree"], 30, "pp5")
     time.sleep(2)
