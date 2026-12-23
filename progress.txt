@@ -374,3 +374,27 @@ Do not build apps or unattended integrations against it.
   sysui up at 3: 15050
   resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash
   am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top2a: topResumedActivity=ActivityRecord{7976ac9 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
+  ResumedActivity: ActivityRecord{7976ac9 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
+  ui_tf_early: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog2: 12-23 14:25:18.100 17264 17264 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4370-1a2a34acd14-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-23 14:25:18.104 17264 17264 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4370-1a2a34acd14-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-23 14:25:18.108 17264 17264 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4370-1a2a34acd14-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-23 14:25:18.114 17264 17264 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4
+  tfps: 
+  tfstack: * Task{57e1a93 #32 type=standard A=10050:com.android.vending U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+      rootOfTask=true task=Task{57e1a93 #32 type=standard A=10050:com.android.vending}
+  * Task{4027399 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    * Task{7312be4 #29 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        rootOfTask=true task=Task{7312be4 #29 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{6d23a6c #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{34ac63b #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{79304ca #4 t
+  atl: 12-23 14:25:17.840 14371 15457 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.pinger.textfree/.call.activities.TFSplash} from uid 0
+12-23 14:25:17.975 14371 14454 W ActivityTaskManager: takeTaskSnapshot: taskId=24 not found or not visible
+12-23 14:25:18.358 14371 15457 I ActivityTaskManager: START u0 {act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE dat=playPassPaywall:/... pkg=com.android.vending cmp=com.android.vending/com.google.android.finsky.activities.MainActivityPrivate (has extras)} from uid 10050
+12-23 14:25:18.361 14371 15457 W ActivityTaskManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE dat=playPassPaywall:/... pkg=com.android.vending cmp=com.android.vending/com.google.android.finsky.activities.MainActivityPrivate (has extras) }
+12-23 14:25:18.365 14371 15457 W ActivityTaskManager: Finishing task with all activities already finished
+12-23 14:25:18.365 14371 15457 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{3dcaeed u0 com.pinger.textfree/.call.activities.TFSplash} t30 f}}
+12-23 14:25:18.606 14371 15329 I ActivityTaskManager: START u0 {act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE cmp=com.androi
+  top2b: topResumedActivity=ActivityRecord{7976ac9 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
