@@ -145,3 +145,5 @@ drwxrwxrwx 2 root root 4096 2026-12-23 05:28 key_db
   install: Performing Streamed Install
 Success
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
+  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
+  btn: (386, 634)
