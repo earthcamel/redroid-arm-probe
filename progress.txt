@@ -275,3 +275,11 @@ Do not build apps or unattended integrations against it.
   sad: developer commands are only allowed from an ADB root shell
   slist: developer commands are only allowed from an ADB root shell
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{5cfe8aa u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog: 12-23 15:23:37.730   270   317 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.ahmedmani.pairipfix token=5 restoreSet=0
+12-23 15:23:37.749   270  1564 W BackupTransportManager: Package io.github.ahmedmani.pairipfix enabled setting: 0
+12-23 15:23:37.963   270   314 E VerityUtils: Failed to measure fs-verity, errno 1: /data/app/~~XBeMzP-Dkpf6jPHmvt-4pQ==/io.github.ahmedmani.pairipfix-wmp1iksSOU49DABsjFcmkQ==/base.apk
+12-23 15:25:03.233  7784  7784 V StorageManagerService: Package io.github.ahmedmani.pairipfix does not have legacy storage
+=== 86b.10 root shell check ===
+  id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) unconfined
