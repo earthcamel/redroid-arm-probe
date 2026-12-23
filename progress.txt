@@ -30,3 +30,4 @@ key=bootloop|value=0
   disable vending: Package com.android.vending new state: disabled-user
   --- try 1: force-stop vending ---
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{e9cb7d7 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
