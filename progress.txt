@@ -386,3 +386,8 @@ Do not build apps or unattended integrations against it.
   am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
   top2a: topResumedActivity=ActivityRecord{a7f07b3 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
   ResumedActivity: ActivityRecord{a7f07b3 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
+  ui_tf_early: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog2: 12-23 14:10:44.776 17260 17260 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,436c-1a2a33d79a8-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-23 14:10:44.780 17260 17260 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,436c-1a2a33d79a8-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-23 14:10:44.784 17260 17260 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,436c-1a2a33d79a8-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-23 14:10:44.789 17260 17260 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4
