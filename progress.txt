@@ -177,3 +177,25 @@ Success
   ui3: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
 --- 86b.4b target 去 ! 再测 ---
   tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker
+  ui5: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+12-23 08:42:34.981  5671  5918 W InputManager-JNI: Input channel object 'e783113 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-23 08:42:39.872 11831 11896 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-23 08:42:42.595 11482 11524 I Finsky:background: [48] DS: queryDownloads()
+12-23 08:42:46.190 11831 11893 I PlayCore: UID: [10095]  PID: [11831] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=OUQyalFYY3lqWWxDQXNnazRFbGZWN3pmOExrMkJPcUpSdEJFY0RkU2FQVWNubkxNbno=
+12-23 08:42:46.190 11831 11893 I PlayCore: , cloudProjectNumber=null})
+12-23 08:42:46.190 11831 11927 I PlayCore: UID: [10095]  PID: [11831] IntegrityService : Initiate binding to the service.
+12-23 08:42:46.196 10500 10500 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisplayListenerApiService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-23 08:42:46.196 10500 10500 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisplayListenerApiService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-23 08:42:46.264 11831 11831 I PlayCore: UID: [10095]  PID: [11831] IntegrityService : ServiceConnectionImpl.onServiceConnected(ComponentInfo{com.android.vending/com.google.android.finsky.integrityservice.IntegrityService})
+12-23 08:42:46.264 11831 11927 I PlayCore: UID: [10095]  PID: [11831] IntegrityService : linkToDeath
+12-23 08:42:46.286 11559 11934 I Finsky  : [130] Integrity key attestation record generated successfully.
+12-23 08:42:46.490 11559 11590 I Finsky  : [42] requestIntegrityToken() finished for com.henrikherzig.playintegritychecker.
+12-23 08:42:46.490 11831 11847 I PlayCore: UID: [10095]  PID: [11831] OnRequestIntegrityTokenCallback : onRequestIntegrityToken
+12-23 08:42:46.490 11831 11927 I PlayCore: UID: [10095]  PID: [11831] IntegrityService : Unbind from service.
+12-23 08:42:46.745 11831 11831 I System.out:     "requestPackageName": "com.henrikherzig.playintegritychecker",
+12-23 08:42:46.745 11831 11831 I System.out:   "appIntegrity": {
+12-23 08:42:46.745 11831 11831 I System.out:   "deviceIntegrity": {
+12-23 08:42:46.803 11831 11841 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.google.android.play.integrity.internal.zzk
+12-23 08:43:01.324 10500 10500 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisplayListenerApiService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
+12-23 08:43:03.771  5671  5761 W InputDispatcher: Not sending touch gesture to 6248193 ActivityRec
+=== 86b done ===
