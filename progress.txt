@@ -17,3 +17,7 @@ key=zygisk|value=1
   modules: playintegrityfix
 === 86a done ===
 D2: start
+D2: kill rc=0
+D2: rm rc=0
+D2: docker run...
+D2: run rc=0
