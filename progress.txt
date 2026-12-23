@@ -18,8 +18,8 @@ key=zygisk|value=1
   pif.prop: patched /data/adb/modules_update/playintegrityfix
 spoofProvider=false
 === 86a.3 TrickyStore ===
-  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 951.6 MB/s (2840600 bytes in 0.003s)
-  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 58.6 MB/s (5946 bytes in 0.000s)
+  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 693.0 MB/s (2840600 bytes in 0.004s)
+  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 54.8 MB/s (5946 bytes in 0.000s)
   install:  module files
 - Verified module.prop
 - Verified post-fs-data.sh
@@ -41,10 +41,10 @@ spoofProvider=false
 - Unable to find preinit dir
 - Done
   cfg: total 20
-drwxrwxrwx 2 root root 4096 2026-12-23 09:17 .
-drwx------ 8 root root 4096 2026-12-23 09:17 ..
--rw-r--r-- 1 root root 5946 2026-12-23 09:17 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 09:17 target.txt
+drwxrwxrwx 2 root root 4096 2026-12-23 09:25 .
+drwx------ 8 root root 4096 2026-12-23 09:25 ..
+-rw-r--r-- 1 root root 5946 2026-12-23 09:25 keybox.xml
+-rw-r--r-- 1 root root  102 2026-12-23 09:25 target.txt
 com.android.vending
 com.google.android.gms!
 com.pinger.textfree
@@ -57,8 +57,8 @@ tricky_store
 playintegrityfix
 tricky_store
 === 86a.4 LSPosed + pairipfix ===
-  push lsp: /tmp/lsposed.zip: 1 file pushed, 0 skipped. 400.7 MB/s (6155062 bytes in 0.015s)
-  push pfix: /tmp/pairipfix.apk: 1 file pushed, 0 skipped. 236.9 MB/s (5604804 bytes in 0.023s)
+  push lsp: /tmp/lsposed.zip: 1 file pushed, 0 skipped. 492.3 MB/s (6155062 bytes in 0.012s)
+  push pfix: /tmp/pairipfix.apk: 1 file pushed, 0 skipped. 397.7 MB/s (5604804 bytes in 0.013s)
   install lsp: extract bin/arm64-v8a/dex2oat -> /data/adb/modules_update/zygisk_lsposed/bin/dex2oat64
 - extract lib/armeabi-v7a/libframework.so -> /data/adb/modules_update/zygisk_lsposed/zygisk/armeabi-v7a.so
 - extract lib/armeabi-v7a/libpreload.so -> /data/adb/modules_update/zygisk_lsposed/lib/libpreload32.so
@@ -74,120 +74,3 @@ Performing Streamed Install
 tricky_store
 zygisk_lsposed
 === 86a done ===
-=== 86b.1 等设备 ===
-  [1] 0s state=device
-=== 86b.2 验证 ===
-  settings: key=zygisk|value=1
-key=bootloop|value=0
-  modules: playintegrityfix
-tricky_store
-zygisk_lsposed
-  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
-  brand: google
-  zygisk log: 
-  diag props: 0
-1
-user
-  diag ps: root          5573     1 10974304  5440 __skb_wait_for_more_packets 0 S magiskd
-root          6203     1 10914000  5416 poll_schedule_timeout.constprop.0 0 S zygiskd64
-  diag pif dir: action.sh
-autopif.sh
-autopif_ota.sh
-classes.dex
-common_func.sh
-module.prop
-pif.prop
-post-fs-data.sh
-security_patch.sh
-service.sh
-uninstall.sh
-webroot
-zygisk
-  diag zygote maps: e6656c6c6000-e6656c724000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
-e6656c727000-e6656c72a000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
-e6656c72d000-e6656c72e000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
-  diag logcat: 
-  ver gms: versionName=22.21.16 (140400-454906765)
-Failed to write while dumping service package: Broken pipe
-  tricky ps: root          5692  5691 13880508 164184 ep_poll            0 S TrickyStore
-  tricky dir: total 28
-drwxrwxrwx 3 root root 4096 2026-12-23 09:17 .
-drwx------ 8 root root 4096 2026-12-23 09:17 ..
-drwxrwxrwx 2 root root 4096 2026-12-23 09:17 key_db
--rw-r--r-- 1 root root 5946 2026-12-23 09:17 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 09:17 target.txt
--rw-rw-rw- 1 root root   15 2026
-  ver vending: versionName=55.1.15-31 [0] [PR] 1047245551
-Failed to write while dumping service package: Broken pipe
-  gms[1]: versionName=22.21.16 (140400-454906765)
-Failed to write while dumping service package: Broken pipe
-  gms[2]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-  gms[3]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-=== 86b.3 TextFree ===
-  install: Success
-  vending enable: Package com.android.vending new state: enabled
-  --- try 1: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{28da038 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 2: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{d95e371 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 3: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{cd8a3f8 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t15}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 4: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{b53524a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t18}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 5: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{a0b662a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t21}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 6: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{a27f062 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  magisk logcat: 12-23 09:16:27.931    78    78 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
-12-23 09:16:27.931    78    78 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
-12-23 09:16:28.004    83    83 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 83 (magiskpolicy), pid 83 (magiskpolicy)
-12-23 09:16:28.014    86    86 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
-12-23 09:16:28.014    86    86 F 
-=== 86b.3b boot props ===
-  bp0: 
-  bc: 1
-  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
-rc=0
-  bp1: 
-  rp: /system/xbin/resetprop
-rc=0
-  bp2: green ,1 ,locked ,green ,locked ,enforcing
-=== 86b.4 spic verdict ===
-  install: Performing Streamed Install
-Success
-  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
-  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
-  btn: (386, 634)
-  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
-  spic logcat: 12-23 09:20:35.215  6196  6236 W ziparchive: Unable to open '/data/app/~~qEJGHSQIJ0SE98_FrkAqeQ==/com.henrikherzig.playintegritychecker-Zsavd6436D0SIVDHlnXX3A==/base.dm': No such file or directory
-12-23 09:20:35.215  6196  6236 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +866ms
-12-23 09:20:35.655  6196  8710 D CoreBackPreview: Window{ca3b234 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
-12-23 09:20:35.656  6196  9124 W InputManager-JNI: Input channel object 'ca3b234 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
-12-23 09:20:39.738 12195 12303 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
-12-23 09:20:46.473 12195 12299 I PlayCore: UID: [10095]  PID: [12195] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=NWVtWXR1VGRBMkJRY0VNYks0VXFqUnozSzlXWUFkS3FCR211TzB1eWd3NXZXc01HbFo=
-12-23 09:20:46.474 12195 12336 I PlayCore: UID: [10095]  PID: [12195] IntegrityService : Initiate binding to the service.
-12-23 09:20:46.492 10704 10704 D BoundBrokerSvc: onBind: Intent { act=co
-  tricky log: 
-  ui3: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
---- 86b.4b target 去 ! 再测 ---
-  tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker
-  ui5: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
-=== 86b.5 KeyAttestation ===
-  install: Performing Streamed Install
-Success
-  tg2: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker io.github.vvb2060.keyattestation
-  am: Starting: Intent { cmp=io.github.vvb2060.keyattestation/.home.HomeActivity }
