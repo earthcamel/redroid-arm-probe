@@ -289,6 +289,9 @@ if dev:
     say("  st: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl status"], 30, "x2")[:300].replace("\n", " "))
     say("  str: " + sh_cmd(ADB + ["shell", "grep -a -o -E '.{0,90}ADB root shell.{0,90}' /data/adb/modules/zygisk_lsposed/bin/lspctl 2>/dev/null | head -3"], 30, "x3")[:500])
     say("  ldlog: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'lspd|lsposed' | tail -25"], 60, "x4")[:1000])
+    say("  cat lspctl: " + sh_cmd(ADB + ["shell", "cat /data/adb/modules/zygisk_lsposed/lspctl"], 30, "x5")[:600].replace("\n", " | "))
+    say("  dstr: " + sh_cmd(ADB + ["shell", "grep -a -o -E '.{0,120}ADB root shell.{0,120}' /data/adb/modules/zygisk_lsposed/daemon.apk 2>/dev/null | head -2"], 60, "x6")[:600])
+    say("  dbg: " + sh_cmd(ADB + ["shell", "logcat -c; /data/adb/modules/zygisk_lsposed/lspctl module list; logcat -d | grep -iE 'lspd|LSPosed' | tail -20"], 60, "x7")[:1200].replace("\n", " | "))
 
     say("=== 86b.8 lspd files ===")
     say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
