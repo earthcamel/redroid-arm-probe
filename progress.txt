@@ -46,3 +46,14 @@ zygisk
   diag zygote maps: fa2aca742000-fa2aca7a0000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
 fa2aca7a3000-fa2aca7a6000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
 fa2aca7a9000-fa2aca7aa000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
+  diag logcat: 12-23 02:43:24.361  5514  5514 D PIF     : Set 'TYPE' to 'user'
+12-23 02:43:24.361  5514  5514 D PIF     : Set 'ID' to 'ZP11.261120.006'
+12-23 02:43:24.361  5514  5514 D PIF     : Set 'TAGS' to 'release-keys'
+12-23 02:43:24.361  5514  5514 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
+12-23 02:43:24.361  5514  5514 D PIF     : Set 'DEVICE' to 'panther'
+12-23 02:43:24.361  5514  5514 D PIF     : Set 'MODEL' to 'Pixel 7'
+12-23 02:43:24.361  5514  5514 D PIF     : Set 'INCREMENTAL' to '17159518'
+12-23 02:43:24.361  5514  5514 D PIF     : [INJECT] Dex payload skipped because spoofProvider and spoofSignature are false
+12-23 02:43:26.072  6047  6047 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
+12-23 02:43:26.072  6047  6047 D
+=== 86b.3 TextFree ===
