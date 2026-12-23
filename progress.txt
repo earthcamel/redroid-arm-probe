@@ -141,3 +141,6 @@ Failed to write while dumping service package: Broken pipe
 Performing Streamed Install
   vending enable: Package com.android.vending new state: enabled
   --- try 1: force-stop vending ---
+  am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
+Error type 3
+Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.
