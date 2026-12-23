@@ -7,9 +7,21 @@ EXTRA_PROPS = os.environ.get("RDROID_EXTRA_PROPS", "").strip()
 KEEP_DATA = os.environ.get("RDROID_KEEP_DATA") == "1"
 
 def sh(cmd, t=180):
+    """无管道版：timeout -k + 落文件 + Popen.wait —— 避免 capture_output 在超时后被孙进程占管道卡死"""
+    out = "/tmp/_lr_out.txt"
     try:
-        r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=t)
-        return (r.stdout or "") + (r.stderr or "")
+        with open(out, "wb") as f:
+            p = subprocess.Popen(["timeout", "-k", "3", str(t), "/bin/bash", "-c", str(cmd)],
+                                 stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            try:
+                p.wait(timeout=t + 20)
+            except subprocess.TimeoutExpired:
+                p.kill()
+                try:
+                    p.wait(timeout=5)
+                except Exception:
+                    pass
+        return open(out, encoding="utf-8", errors="ignore").read()
     except Exception as e:
         return f"<timeout {e}>"
 
