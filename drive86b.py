@@ -228,19 +228,32 @@ if dev:
             if "Developer" in m.group(0):
                 say("  devnode: " + m.group(0)[:400])
                 break
-        say("  devtap: " + str(ui_tap(xd, "Developer")))
-        time.sleep(3)
-        x5 = ui_dump("m5")
-        say("  ui5: " + " | ".join(ui_texts(x5))[:900])
-        t5 = " | ".join(ui_texts(x5))
-        for cand in ["Toggle", "Developer mode", "Enable"]:
-            if cand in t5:
-                say("  tap2 " + cand + ": " + str(ui_tap(x5, cand)))
-                time.sleep(2)
+        dv = None
+        for m in re.finditer(r'<node[^>]*>', xd):
+            if "Developer" in m.group(0):
+                dv = m.group(0)
                 break
+        ymid = None
+        if dv:
+            bb = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', dv)
+            if bb:
+                ymid = (int(bb.group(2)) + int(bb.group(4))) // 2
+        if ymid:
+            for m in re.finditer(r'<node[^>]*>', xd):
+                n = m.group(0)
+                if 'checkable="true"' in n:
+                    bb = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+                    if bb and int(bb.group(2)) <= ymid <= int(bb.group(4)):
+                        cx = (int(bb.group(1)) + int(bb.group(3))) // 2
+                        cy = (int(bb.group(2)) + int(bb.group(4))) // 2
+                        say("  sw: " + n[:260])
+                        sh_cmd(ADB + ["shell", f"input tap {cx} {cy}"], 30, "sw3")
+                        break
+        time.sleep(3)
         x6 = ui_dump("m6")
         say("  ui6: " + " | ".join(ui_texts(x6))[:900])
-        say("  lspctl2: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl --help"], 60, "lc3")[-1200:])
+        say("  checked: " + ",".join(re.findall(r'checked="(true)"', x6))[:200])
+        say("  lspctl2: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl --help"], 60, "lc3")[-1500:])
 
     say("=== 86b.8 lspd files ===")
     say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
