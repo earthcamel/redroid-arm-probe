@@ -284,3 +284,23 @@ Do not build apps or unattended integrations against it.
   slist: developer commands are only allowed from an ADB root shell
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
   top: topResumedActivity=ActivityRecord{1a238f u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog: 12-23 12:16:46.205   266   315 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix token=2 restoreSet=0
+12-23 12:16:46.272   266  1543 W BackupTransportManager: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix enabled setting: 0
+12-23 12:17:04.187  5715  5715 V StorageManagerService: Package io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix does not have legacy storage
+12-23 12:18:17.907  5715  5786 I AppsFilter: interaction: PackageSetting{ed98faa io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{3e4279b com.google.android.googlequicksearchbox/10053} BLOCKED
+12-23 12:18:55.681  5715  5786 I AppsFilter: interaction: PackageSetting{ed98faa io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{a41f843 com.pinger.textfree/10095} BLOCKED
+12
+=== 86b.10 root shell check ===
+  id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) unconfined
+  ls mod: /data/adb/modules/zygisk_lsposed: total 12192 drwxr-xr-x 6 root root     4096 2026-12-23 12:16 . drwxr-xr-x 5 root root     4096 2026-12-23 12:16 .. -rw-r--r-- 1 root root      265 2026-12-23 12:16 action.sh drwxr-xr-x 2 root shell    4096 2026-12-23 12:16 bin -rwxr--r-- 1 root root     1529 2026-12-23 12:16 daemon -rw-r--r-- 1 root root  4579369 2026-12-23 12:16 daemon.apk -rw-r--r-- 1 root root       61 2026-12-23 12:16 emulated-soft-reboot.sh -rw-r--r-- 1 root root   243660 2026-12-23 12:16 framework.dex -rw-r--r-- 1 root root    15267 2026-12-23 12:16 launcher.png drwxr-xr-x 2 root root     4096 2026-12-23 12:16 lib -rwxr-xr-x 1 root root      353 2026-12-23 12:16 lspctl -rwxr--r-- 1 roo
+  st: LSPosed 2.2.3 (7982) API: 102 Developer mode: yes Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 0 enabled user states
+  str: 
+  ldlog: 12-23 12:22:10.576 12757 12757 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c35a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(56, 1288 - 410, 1328); packageName: org.lsposed.manager; className: android.widget.TextView; text: Module update channel; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-23 12:22:10.5
+=== 86b.8 lspd files ===
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T12:16:53.420807.log props.txt verbose_2026-12-23T12:16:53.420458.log  /data/adb/lspd/log.old:
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
