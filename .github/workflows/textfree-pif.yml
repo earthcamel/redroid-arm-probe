@@ -139,6 +139,13 @@ jobs:
           sleep 3
           echo "--- db write pairipfix ---"
           python3 dbwrite86.py 2>&1 | tail -20
+          echo "--- restart lspd after db write ---"
+          timeout 30 $ADB shell "su -c '/data/adb/modules/zygisk_lsposed/lspctl stop'" 2>&1 | tail -2
+          sleep 3
+          timeout 20 $ADB shell "head -30 /data/adb/modules/zygisk_lsposed/service.sh" 2>&1 | tail -20
+          timeout 60 $ADB shell "sh /data/adb/modules/zygisk_lsposed/service.sh" 2>&1 | tail -3
+          sleep 3
+          timeout 20 $ADB shell "ps -A | grep -iE 'lspd|lsposed' | head -5" 2>&1 | tail -5
           echo "--- stop/start ---"
           $ADB shell stop
           sleep 3
