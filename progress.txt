@@ -32,3 +32,32 @@ key=bootloop|value=0
   文字1: Updating Google apps… | Cancel updates | Sign in
   force-stop: 
   am2: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top2: topResumedActivity=ActivityRecord{ea0420d u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}
+  文字2: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  magisk logcat: 12-23 01:27:39.540    80    80 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-23 01:27:39.540    80    80 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-23 01:27:39.608    85    85 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 85 (magiskpolicy), pid 85 (magiskpolicy)
+12-23 01:27:39.619    88    88 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
+12-23 01:27:39.619    88    88 F 
+12-23 01:28:32.544  4394  4394 V SystemServerTiming: ssm.onStartUser-0_com.android.server.integrity.AppIntegrityManagerService took to complete: 0ms
+12-23 01:28:32.544  4394  4394 D SystemServerTiming: ssm.onStartUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 01:28:32.544  4394  4394 V SystemServerTiming: ssm.onStartUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle took to complete: 0ms
+12-23 01:28:32.600  4394  4394 D AccessibilityManagerService: Ignoring non-encryption-aware service ComponentInfo{com.google.android.marvin.talkback/com.google.android.accessibility.accessibilitymenu.AccessibilityMenuService}
+12-23 01:28:32.921  4616  4616 V SystemUIBootTiming: StartServices com.android.systemui.accessibility.SystemActions took to complete: 122ms
+12-23 01:28:32.922  4616  4616 V SystemUIBootTiming: StartServices com.android.systemui.accessibility.WindowMagnification took to complete: 0ms
+12-23 01:28:33.804  4394  4415 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.security.FileIntegrityService
+12-23 01:28:33.804  4394  4415 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.security.FileIntegrityService took to complete: 0ms
+12-23 01:28:33.807  4394  4415 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.integrity.AppIntegrityManagerService
+12-23 01:28:33.807  4394  4415 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.integrity.AppIntegrityManagerService took to complete: 0ms
+12-23 01:28:33.807  4394  4415 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 01:28:33.807  4394  4415 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.accessibility.AccessibilityManagerService$Lifecycle took to complete: 0ms
+12-23 01:28:33.886  4394  4421 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.security.FileIntegrityService
+12-23 01:28:33.886  4394  4421 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.security.FileIntegrityService took to complete: 0ms
+12-23 01:28:33.889  4394  4421 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.integrity.AppIntegrityManagerService
+12-23 01:28:33.890  4394  4421 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.integrity.AppIntegrityManagerService took to complete: 0ms
+12-23 01:28:33.890  4394  4421 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle
+12-23 01:28:33.890  4394  4421 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.accessibility.AccessibilityManagerService$Lifecycle took to complete: 0ms
+12-23 01:28:33.985  4394  4421 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.FileIntegrityService
+12-23 01:28:33.985  4394  4421 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.security.FileIntegrityService took to complete: 0ms
+12-
+=== 86b done ===
