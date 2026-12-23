@@ -56,19 +56,21 @@ if dev:
     say("  diag pif dir: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/playintegrityfix"], 30, "d3")[:300])
     say("  diag zygote maps: " + sh_cmd(ADB + ["shell", "cat /proc/$(pidof zygote64)/maps | grep -iE 'zygisk|magisk' | head -5"], 30, "d4")[:300])
     say("  diag logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'pif|playintegrity|integrityfix' | tail -20"], 60, "d5")[:800])
+    say("  ver gms: " + sh_cmd(ADB + ["shell", "dumpsys package com.google.android.gms | grep -m1 versionName"], 30, "g1")[:120])
+    say("  ver vending: " + sh_cmd(ADB + ["shell", "dumpsys package com.android.vending | grep -m1 versionName"], 30, "g2")[:120])
 
     say("=== 86b.3 TextFree ===")
     say("  install: " + sh_cmd(ADB + ["install-multiple", "-i", "com.android.vending", "-r", "-d",
         "/tmp/tfx/com.pinger.textfree.apk", "/tmp/tfx/config.arm64_v8a.apk",
         "/tmp/tfx/config.en.apk", "/tmp/tfx/config.xxhdpi.apk"], 300, "i1")[-200:])
-    say("  disable vending: " + sh_cmd(ADB + ["shell", "pm disable-user --user 0 com.android.vending"], 30, "dv")[:200])
+    say("  vending enable: " + sh_cmd(ADB + ["shell", "pm enable --user 0 com.android.vending"], 30, "dv")[:200])
     time.sleep(2)
-    for attempt in range(1, 4):
+    for attempt in range(1, 7):
         say(f"  --- try {attempt}: force-stop vending ---")
         sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, f"fs{attempt}")
         time.sleep(2)
         say("  am: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 60, f"a{attempt}")[:200])
-        time.sleep(12)
+        time.sleep(8)
         top = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 60, f"t{attempt}")
         say("  top: " + top[:200])
         u = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, f"u{attempt}")
