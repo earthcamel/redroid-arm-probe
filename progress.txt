@@ -134,3 +134,4 @@ drwxrwxrwx 2 root root 4096 2026-12-23 05:28 key_db
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
   --- try 6: force-stop vending ---
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{406114f u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
