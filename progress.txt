@@ -28,3 +28,6 @@ key=zygisk|value=1
 === 86b.3 TextFree ===
   install: Success
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{7818882 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
+  文字1: TextFree
+  force-stop: 
