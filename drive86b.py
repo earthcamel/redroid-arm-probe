@@ -176,10 +176,18 @@ if dev:
     say("=== 86b.7 LSPosed Manager ===")
     say("  pkgs: " + sh_cmd(ADB + ["shell", "pm list packages | grep -i lsp"], 30, "m0")[:200])
     say("  install mgr: " + sh_cmd(ADB + ["shell", "pm install -r /data/adb/modules/zygisk_lsposed/manager.apk"], 120, "m1")[-200:])
-    say("  start: " + sh_cmd(ADB + ["shell", "monkey -p org.lsposed.manager -c android.intent.category.LAUNCHER 1"], 60, "m2")[-200:])
+    rs = sh_cmd(ADB + ["shell", "cmd package resolve-activity --brief org.lsposed.manager"], 30, "m2")
+    say("  resolve: " + rs.replace("\n", " ")[:200])
+    comp = ""
+    m = re.search(r'([A-Za-z0-9_.]+/[A-Za-z0-9_.$]+)', rs)
+    if m:
+        comp = m.group(1)
+    say("  am: " + sh_cmd(ADB + ["shell", f"am start -n {comp}" if comp else "am start -a android.intent.action.MAIN -p org.lsposed.manager"], 60, "m2b")[:300])
     time.sleep(8)
+    say("  resumed: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep -m2 -iE 'ResumedActivity|topResumedActivity'"], 30, "m3").replace("\n", " ")[:300])
     x1 = ui_dump("m1")
     say("  ui: " + " | ".join(ui_texts(x1))[:900])
+    say("  lsp log: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'lsposed|lspd' | tail -20"], 60, "m4")[:900])
 
     say("=== 86b.6 lspctl ===")
     say("  ls lsp: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/zygisk_lsposed"], 30, "lc0")[:300])
