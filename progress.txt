@@ -74,3 +74,53 @@ Success
 tricky_store
 zygisk_lsposed
 === 86a done ===
+=== 86b.1 等设备 ===
+  [1] 0s state=device
+  root[1]: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca
+=== 86b.2 验证 ===
+  settings: key=zygisk|value=1
+key=bootloop|value=0
+  modules: playintegrityfix
+tricky_store
+zygisk_lsposed
+  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
+  brand: google
+  zygisk log: 
+  diag props: 0
+1
+user
+  diag ps: root          5201     1 10894432  5644 __skb_wait_for_more_packets 0 S magiskd
+root          6020     1 10873040  6172 poll_schedule_timeout.constprop.0 0 S zygiskd64
+  diag pif dir: action.sh
+autopif.sh
+autopif_ota.sh
+classes.dex
+common_func.sh
+module.prop
+pif.prop
+post-fs-data.sh
+security_patch.sh
+service.sh
+uninstall.sh
+webroot
+zygisk
+  diag zygote maps: e561de28d000-e561de2eb000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
+e561de2ee000-e561de2f1000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
+e561de2f4000-e561de2f5000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
+  diag logcat: 12-23 14:58:00.122  8695  8822 I Finsky:background: [55] xrt.E(22): Open stream from https://play.googleapis.com/download/by-token/download?token=AOTCm0Qlfk2Ccd96ySW4g0-DqYzJBjBx7rCYmWdyCpYZpCYECY8pNiBzxmnrylf4W3piFoFlAxSe36oaUjxzT47pCSzw5wuuvFU8LUmRUc4hkJ1WQvwHgOPF4BMN1LP81t6xbOnDJFUGjwy3Tn5XAAf_RA08MB4Hp0IotD_bUOB43hh-IAaRW7FpnRzRsSvy8uBDmP7qif75zayiK6ckcltJkld--h1YmR7g6tkawyl9JMD4O1glWCXOYWuP9gkdaJqp51-OejvzsZ5s4R-vrgPvGQ0feCbPIi3phWgKaw9ZQiFUGuaq5bf80fSb29cdSjoHbNDzKUbImGMfyJSOi1bMykOoMKXT8XnIzxlrA0DUI_p53Zu6_pTbiYsHc3ZMcyVUigsedaTKt1-6WmT2pSCT&cpn=OywAk1nnZX7vc-g2&isid=Kn8ZFUFRTNm_qFcq0CSmVA&isbg=1 [byteRangeStart=0-byteRangeStop=0]
+12-23 14:58:03.329  9044  9044 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
+12-23 14:5
+  ver gms: versionName=22.21.16 (140400-454906765)
+Failed to write while dumping service package: Broken pipe
+  tricky ps: root          5329  5328 13911556 164536 ep_poll            0 S TrickyStore
+  tricky dir: total 28
+drwxrwxrwx 3 root root 4096 2026-12-23 14:56 .
+drwx------ 8 root root 4096 2026-12-23 14:57 ..
+drwxrwxrwx 2 root root 4096 2026-12-23 14:56 key_db
+-rw-r--r-- 1 root root 5946 2026-12-23 14:56 keybox.xml
+-rw-r--r-- 1 root root  102 2026-12-23 14:56 target.txt
+-rw-rw-rw- 1 root root   15 2026
+  ver vending: versionName=55.1.15-31 [0] [PR] 1047245551
+Failed to write while dumping service package: Broken pipe
+  gms[1]: versionName=22.21.16 (140400-454906765)
+Failed to write while dumping service package: Broken pipe
