@@ -161,3 +161,23 @@ Failed to write while dumping service package: Broken pipe
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
   --- try 6: force-stop vending ---
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{5e92e6f u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  magisk logcat: 12-23 12:50:12.016    81    81 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-23 12:50:12.016    81    81 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-23 12:50:12.084    86    86 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 86 (magiskpolicy), pid 86 (magiskpolicy)
+12-23 12:50:12.095    89    89 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
+12-23 12:50:12.095    89    89 F 
+=== 86b.3b boot props ===
+  bp0: 
+  bc: 1
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0
+  bp1: 
+  rp: /system/xbin/resetprop
+rc=0
+  bp2: green ,1 ,locked ,green ,locked ,enforcing
+=== 86b.4 spic verdict ===
+  install: Performing Streamed Install
+Success
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
