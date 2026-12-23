@@ -60,6 +60,10 @@ if dev:
     say("  tricky ps: " + sh_cmd(ADB + ["shell", "ps -A | grep -i tricky"], 30, "g4")[:200])
     say("  tricky dir: " + sh_cmd(ADB + ["shell", "ls -la /data/adb/tricky_store"], 30, "g5")[:300])
     say("  ver vending: " + sh_cmd(ADB + ["shell", "dumpsys package com.android.vending | grep -m1 versionName"], 30, "g2")[:120])
+    for k in range(1, 4):
+        v = sh_cmd(ADB + ["shell", "dumpsys package com.google.android.gms | grep -m1 versionName"], 30, f"gm{k}")
+        say(f"  gms[{k}]: " + v[:120])
+        if k < 3: time.sleep(45)
 
     say("=== 86b.3 TextFree ===")
     say("  install: " + sh_cmd(ADB + ["install-multiple", "-i", "com.android.vending", "-r", "-d",
@@ -104,6 +108,11 @@ if dev:
         u2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u2.xml && cat /sdcard/u2.xml"], 60, "s5")
         say("  ui2: " + " | ".join(re.findall(r'text="([^"]+)"', u2))[:1200])
     say("  spic logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'integrity|playintegritychecker' | tail -20"], 60, "s6")[:1200])
+    say("  tricky log: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'tricky|keystore|attest' | tail -25"], 60, "s7")[:1500])
+    sh_cmd(ADB + ["shell", "input swipe 540 1800 540 600 300"], 30, "s8")
+    time.sleep(2)
+    u3 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u3.xml && cat /sdcard/u3.xml"], 60, "s9")
+    say("  ui3: " + " | ".join(re.findall(r'text="([^"]+)"', u3))[:1200])
 
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
     lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|textfree|Finsky:|PIF     :", l, re.I)]
