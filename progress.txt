@@ -384,3 +384,50 @@ Do not build apps or unattended integrations against it.
   am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
   top2a: topResumedActivity=ActivityRecord{516052d u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
   ResumedActivity: ActivityRecord{516052d u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
+  ui_tf_early: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog2: 
+  tfps: 
+  tfstack: * Task{7db2d57 #32 type=standard A=10050:com.android.vending U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+      rootOfTask=true task=Task{7db2d57 #32 type=standard A=10050:com.android.vending}
+  * Task{976dca2 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    * Task{66754f1 #29 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        rootOfTask=true task=Task{66754f1 #29 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{5edab49 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{47cde7c #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{3d85c4e #3 t
+  atl: 12-23 15:56:39.451 14314 15824 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.pinger.textfree/.call.activities.TFSplash} from uid 0
+12-23 15:56:39.651 14314 16978 W ActivityTaskManager: takeTaskSnapshot: taskId=24 not found or not visible
+12-23 15:56:39.957 14314 17173 I ActivityTaskManager: START u0 {act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE dat=playPassPaywall:/... pkg=com.android.vending cmp=com.android.vending/com.google.android.finsky.activities.MainActivityPrivate (has extras)} from uid 10050
+12-23 15:56:39.959 14314 17173 W ActivityTaskManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE dat=playPassPaywall:/... pkg=com.android.vending cmp=com.android.vending/com.google.android.finsky.activities.MainActivityPrivate (has extras) }
+12-23 15:56:39.962 14314 17173 W ActivityTaskManager: Finishing task with all activities already finished
+12-23 15:56:39.962 14314 17173 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{2335d9b u0 com.pinger.textfree/.call.activities.TFSplash} t30 f}}
+12-23 15:56:40.199 14314 15348 I ActivityTaskManager: START u0 {act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE cmp=com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity (has extras)} from uid 10050
+12-23 15:56:40.203 14314 15348 I ActivityTaskManager: Add Task{15e8d9f #31 type=standard A=10050:com.android.vending} to hidden list because adding Task{7db2d57 #32 type=standard A=10050:com.android.vending}
+12-23 15:56:40.231 14314 15824 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (712428)
+12-23 15:56:40.376 14314 14356 I ActivityTaskManager: Displayed com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity: +922ms
+12-23 15:56:40.460 14314 14359 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{2335d9b u0 com.pinger.textfree/.call.activities.TFSplash} t30 f} isExiting}
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: com.pinger.textfree
+    Historical Process Exit for uid=10095
+        ApplicationExitInfo #0:
+          timestamp=2026-12-23 15:56:39.982 pid=17286 realUid=10095 packageUid=10095 definingUid=10095 user=0
+          process=com.pinger.textfree reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null
+  tflog: 12-23 15:56:39.494 17286 17286 W pinger.textfree: Core platform API violation: Ldalvik/system/DexFile;->mCookie:Ljava/lang/Object; from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.494 17286 17286 W pinger.textfree: Core platform API violation: Ldalvik/system/DexFile;->mInternalCookie:Ljava/lang/Object; from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.494 17286 17286 W pinger.textfree: Core platform API violation: Ldalvik/system/DexFile;->mFileName:Ljava/lang/String; from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.496 17286 17286 W pinger.textfree: Core platform API violation: Ljava/lang/reflect/Executable;->accessFlags:I from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.496 17286 17286 W pinger.textfree: Core platform API violation: Ljava/lang/Class;->classLoader:Ljava/lang/ClassLoader; from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.496 17286 17286 W pinger.textfree: Core platform API violation: Ljava/lang/Class;->componentType:Ljava/lang/Class; from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.496 17286 17286 W pinger.textfree: Core platform API violation: Ljava/lang/Class;->superClass:Ljava/lang/Class; from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.496 17286 17286 W pinger.textfree: Core platform API violation: Ljava/lang/Class;->primitiveType:I from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.496 17286 17286 W pinger.textfree: Core platform API violation: Ljava/lang/ClassLoader;->classTable:J from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.497 17286 17286 W pinger.textfree: Core platform API violation: Ldalvik/system/BaseDexClassLoader;->pathList:Ldalvik/system/DexPathList; from Lcom/android/internal/os/Zygote; using JNI
+12-23 15:56:39.497
+  tflic: 12-23 15:56:39.911 17312 17347 I Finsky:background: [39] SDT:SDR: No account present, returning NOT_LICENSED for com.pinger.textfree:260183
+12-23 15:56:39.911 17312 17347 I Finsky:background: [39] SDT:SDR: Saving import result code NOT_LICENSED for com.pinger.textfree:260183
+12-23 15:56:39.914 17312 17354 I Finsky:background: [46] SDT:TS: Received NOT_LICENSED result for com.pinger.textfree:260183.
+12-23 15:56:39.915 17312 17354 I Finsky:background: [46] SDT:TS: Sending response with status NOT_LICENSED to com.pinger.textfree:260183
+12-23 15:56:39.916 17312 17341 I Finsky:background: [33] SDT:TS: Resetting existing key import status NOT_LICENSED for com.pinger.textfree:260183 as its export was successful
+  top2b: topResumedActivity=ActivityRecord{516052d u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
