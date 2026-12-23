@@ -381,3 +381,4 @@ Do not build apps or unattended integrations against it.
   scope now: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0)]
   push: /tmp/mc3.db: 1 file pushed, 0 skipped. 351.2 MB/s (61440 bytes in 0.000s)
   stop: LSPosed daemon stopped
+  framework stop/start ...
