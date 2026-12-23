@@ -18,8 +18,8 @@ key=zygisk|value=1
   pif.prop: patched /data/adb/modules_update/playintegrityfix
 spoofProvider=false
 === 86a.3 TrickyStore ===
-  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 559.4 MB/s (2840600 bytes in 0.005s)
-  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 56.5 MB/s (5933 bytes in 0.000s)
+  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 782.7 MB/s (2840600 bytes in 0.003s)
+  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 54.2 MB/s (5933 bytes in 0.000s)
   install:  module files
 - Verified module.prop
 - Verified post-fs-data.sh
@@ -41,10 +41,10 @@ spoofProvider=false
 - Unable to find preinit dir
 - Done
   cfg: total 20
-drwxrwxrwx 2 root root 4096 2026-12-23 05:28 .
-drwx------ 8 root root 4096 2026-12-23 05:28 ..
--rw-r--r-- 1 root root 5933 2026-12-23 05:28 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 05:28 target.txt
+drwxrwxrwx 2 root root 4096 2026-12-23 05:34 .
+drwx------ 8 root root 4096 2026-12-23 05:34 ..
+-rw-r--r-- 1 root root 5933 2026-12-23 05:34 keybox.xml
+-rw-r--r-- 1 root root  102 2026-12-23 05:34 target.txt
 com.android.vending
 com.google.android.gms!
 com.pinger.textfree
@@ -57,118 +57,3 @@ tricky_store
 playintegrityfix
 tricky_store
 === 86a done ===
-=== 86b.1 等设备 ===
-  [1] 0s state=device
-=== 86b.2 验证 ===
-  settings: key=zygisk|value=1
-key=bootloop|value=0
-  modules: playintegrityfix
-tricky_store
-  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
-  brand: google
-  zygisk log: 
-  diag props: 0
-1
-user
-  diag ps: root          4654     1 10882144  5316 __skb_wait_for_more_packets 0 S magiskd
-root          5269     1 10824424  3388 poll_schedule_timeout.constprop.0 0 S zygiskd64
-  diag pif dir: action.sh
-autopif.sh
-autopif_ota.sh
-classes.dex
-common_func.sh
-module.prop
-pif.prop
-post-fs-data.sh
-security_patch.sh
-service.sh
-uninstall.sh
-webroot
-zygisk
-  diag zygote maps: f5b669890000-f5b6698ee000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
-f5b6698f1000-f5b6698f4000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
-f5b6698f7000-f5b6698f8000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
-  diag logcat: 12-23 05:28:21.244  6451  6451 D PIF     : Set 'TYPE' to 'user'
-12-23 05:28:21.244  6451  6451 D PIF     : Set 'ID' to 'ZP11.261120.006'
-12-23 05:28:21.244  6451  6451 D PIF     : Set 'TAGS' to 'release-keys'
-12-23 05:28:21.244  6451  6451 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
-12-23 05:28:21.244  6451  6451 D PIF     : Set 'DEVICE' to 'panther'
-12-23 05:28:21.244  6451  6451 D PIF     : Set 'MODEL' to 'Pixel 7'
-12-23 05:28:21.244  6451  6451 D PIF     : Set 'INCREMENTAL' to '17159518'
-12-23 05:28:21.244  6451  6451 D PIF     : [INJECT] Dex payload skipped because spoofProvider and spoofSignature are false
-12-23 05:28:22.631  6893  6893 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
-12-23 05:28:22.631  6893  6893 D
-  ver gms: versionName=22.21.16 (140400-454906765)
-Failed to write while dumping service package: Broken pipe
-  tricky ps: root          4799  4798 13797464 146124 ep_poll            0 S TrickyStore
-  tricky dir: total 28
-drwxrwxrwx 3 root root 4096 2026-12-23 05:28 .
-drwx------ 7 root root 4096 2026-12-23 05:28 ..
-drwxrwxrwx 2 root root 4096 2026-12-23 05:28 key_db
--rw-r--r-- 1 root root 5933 2026-12-23 05:28 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 05:28 target.txt
--rw-rw-rw- 1 root root   15 2026
-  ver vending: versionName=35.2.19-21 [0] [PR] 522404461
-=== 86b.3 TextFree ===
-  install: Success
-  vending enable: Package com.android.vending new state: enabled
-  --- try 1: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{b043cfd u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
-  文字: Updating Google apps… | Cancel updates | Sign in
-  --- try 2: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{8740cb7 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 3: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{dce308b u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t15}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 4: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{8bcc688 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t18}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 5: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{2542960 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t21}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 6: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{406114f u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  magisk logcat: 12-23 05:27:12.724    80    80 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
-12-23 05:27:12.724    80    80 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
-12-23 05:27:12.801    85    85 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 85 (magiskpolicy), pid 85 (magiskpolicy)
-12-23 05:27:12.815    88    88 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
-12-23 05:27:12.815    88    88 F 
-=== 86b.4 spic verdict ===
-  install: Performing Streamed Install
-Success
-  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
-  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
-  btn: (386, 634)
-  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
-  spic logcat: 12-23 05:30:13.473  5262  5282 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +593ms
-12-23 05:30:13.942  5262  5736 D CoreBackPreview: Window{25b6584 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
-12-23 05:30:13.942  5262  7905 W InputManager-JNI: Input channel object '25b6584 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
-12-23 05:30:18.771 11215 11262 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
-12-23 05:30:25.055 11215 11259 I PlayCore: UID: [10095]  PID: [11215] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=Y0NIUGM4RVFOZTZhbDFyQWRGSkFaNUhPdVprQWJFWjIwVm82Qjd6Q0poMmJleHA0MG4=
-12-23 05:30:25.056 11215 11296 I PlayCore: UID: [10095]  PID: [11215] IntegrityService : Initiate binding to the service.
-12-23 05:30:25.063  9812  9812 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisplayListenerApiService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps }
-12-23 05:
-12-23 05:30:11.945 10938 11047 I Finsky  : [87] VerifyApps: PAM result saving to datastore delayed for package: com.henrikherzig.playintegritychecker
-12-23 05:30:11.945 10938 10961 I Finsky  : [34] VerifyApps: overallScanResult for package=com.henrikherzig.playintegritychecker: 0
-12-23 05:30:11.945 10938 10961 I Finsky  : [34] VerifyApps: chooseScanResult returning verdict 0 for package=com.henrikherzig.playintegritychecker
-12-23 05:30:11.950 10938 10938 I Finsky  : [2] VerifyApps: Install-time verification complete: id=4, package_name=com.henrikherzig.playintegritychecker
-12-23 05:30:11.979  5262  5313 W ziparchive: Unable to open '/data/app/~~jSzsUuj3swt5haVGR47yQQ==/com.henrikherzig.playintegritychecker-wYFrqzZ7sU2JdpK6ScgHhQ==/base.dm': No such file or directory
-12-23 05:30:11.979  5262  5313 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~jSzsUuj3swt5haVGR47yQQ==/com.henrikherzig.playintegritychecker-wYFrqzZ7sU2JdpK6ScgHhQ==/base.apk pkg=com.henrikherzig.playintegritychecker isa=arm64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~jSzsUuj3swt5haVGR47yQQ==/com.henrikherzig.playintegritychecker-wYFrqzZ7sU2JdpK6ScgHhQ==/oat classLoaderContext=PCL[]{}
-12-23 05:30:11.980   198   334 V installd: DexInv: --- BEGIN '/data/app/~~jSzsUuj3swt5haVGR47yQQ==/com.henrikherzig.playintegritychecker-wYFrqzZ7sU2JdpK6ScgHhQ==/base.apk' ---
-12-23 05:30:11.980   198   334 V installd: Running /apex/com.android.art/bin/dex2oat32 in=base.apk out=/data/app/~~jSzsUuj3swt5haVGR47yQQ==/com.henrikherzig.playintegritychecker-wYFrqzZ7sU2JdpK6ScgHhQ==/oat/arm64/base.odex
-12-23 05:30:11.995 11178 11178 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --classpath-dir=/data/app/~~jSzsUuj3swt5haVGR47yQQ==/com.henrikherzig.playintegritychecker-wYFrqzZ7sU2JdpK6ScgHhQ== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
-12-23 05:30:12.803   198   334 V installd: DexInv: --- END '/data/app/~~jSzsUuj3swt5haVGR47yQQ==/com.henrikherzig.playintegritychecker-wYFrqzZ7sU2JdpK6ScgHhQ==/base.apk' (success) ---
-12-23 05:30:12.805  5262  5313 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.henrikherzig.playintegritychecker token=5 restoreSet=0
-12-23 05:30:12.808  6028  6028 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.henrikherzig.playintegritychecker. Reason: package android.intent.action.PACKAGE_ADDED
-12-23 05:30:12.814 10860 10860 I Finsky:background: [2] aqht - Received: android.intent.action.PACKAGE_ADDED, [hUYzLYwrjoMDyD9qLO7rt5goKHa73iPe2PdOU4dK7a4]
-12-23 05:30:12.819  5674  5674 D CarrierSvcBindHelper: onPackageAdded: com.henrikherzig.playintegritychecker
-12-23 05:30:12.834  5262  6024 W BackupTransportManager: Package com.henrikherzig.playintegritychecker e
-=== 86b done ===
