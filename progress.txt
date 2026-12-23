@@ -16,3 +16,33 @@ key=zygisk|value=1
 - Done
   modules: playintegrityfix
 === 86a done ===
+=== 86b.1 等设备 ===
+  [1] 0s state=device
+=== 86b.2 验证 ===
+  settings: key=zygisk|value=1
+key=bootloop|value=0
+  modules: playintegrityfix
+  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
+  brand: google
+  zygisk log: 
+  diag props: 0
+1
+user
+  diag ps: root          4133     1 10898528  5512 __skb_wait_for_more_packets 0 S magiskd
+root          4378     1 10795752  3336 poll_schedule_timeout.constprop.0 0 S zygiskd64
+  diag pif dir: action.sh
+autopif.sh
+autopif_ota.sh
+classes.dex
+common_func.sh
+module.prop
+pif.prop
+post-fs-data.sh
+security_patch.sh
+service.sh
+uninstall.sh
+webroot
+zygisk
+  diag zygote maps: fa2aca742000-fa2aca7a0000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
+fa2aca7a3000-fa2aca7a6000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
+fa2aca7a9000-fa2aca7aa000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
