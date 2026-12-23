@@ -112,3 +112,5 @@ drwxrwxrwx 2 root root 4096 2026-12-23 05:21 key_db
   ver vending: versionName=55.1.15-31 [0] [PR] 1047245551
 Failed to write while dumping service package: Broken pipe
 === 86b.3 TextFree ===
+  install: Success
+  vending enable: Package com.android.vending new state: enabled
