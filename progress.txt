@@ -29,3 +29,7 @@ key=bootloop|value=0
   install: Success
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
   top: topResumedActivity=ActivityRecord{ab686d8 u0 com.pinger.textfree/.call.activities.TFSplash} t7}
+  文字1: Something went wrong | Check that Google Play is enabled on your device and that you're using an up-to-date version before opening the app. If the problem persists try reinstalling the app. | CLOSE
+  force-stop: 
+  am2: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
