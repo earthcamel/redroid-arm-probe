@@ -210,15 +210,29 @@ if dev:
     time.sleep(3)
     x4 = ui_dump("m4")
     say("  ui4: " + " | ".join(ui_texts(x4))[:900])
-    for k in range(1, 4):
+    tx = ""
+    for k in range(1, 9):
         sh_cmd(ADB + ["shell", "input swipe 360 900 360 300 300"], 30, "sw")
         time.sleep(2)
         xk = ui_dump("m4_%d" % k)
-        say("  ui4_%d: " % k + " | ".join(ui_texts(xk))[:900])
-    ui_tap(xk, "2.2.3")
-    time.sleep(3)
-    x5 = ui_dump("m5")
-    say("  ui5: " + " | ".join(ui_texts(x5))[:900])
+        tx = " | ".join(ui_texts(xk))
+        say("  ui4_%d: " % k + tx[:900])
+        if "Developer" in tx:
+            break
+    if "Developer" in tx:
+        say("  found Developer; tap: " + str(ui_tap(xk, "Developer")))
+        time.sleep(3)
+        x5 = ui_dump("m5")
+        say("  ui5: " + " | ".join(ui_texts(x5))[:900])
+        t5 = " | ".join(ui_texts(x5))
+        for cand in ["Enable", "Developer mode", "\\u5f00\\u542f", "OK"]:
+            if cand in t5:
+                say("  tap2 " + cand + ": " + str(ui_tap(x5, cand)))
+                time.sleep(2)
+                break
+        x6 = ui_dump("m6")
+        say("  ui6: " + " | ".join(ui_texts(x6))[:900])
+        say("  lspctl2: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl --help"], 60, "lc3")[-1200:])
 
     say("=== 86b.8 lspd files ===")
     say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
