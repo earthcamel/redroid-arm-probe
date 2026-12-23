@@ -254,6 +254,8 @@ if dev:
         say("  ui6: " + " | ".join(ui_texts(x6))[:900])
         say("  checked: " + ",".join(re.findall(r'checked="(true)"', x6))[:200])
         say("  lspctl2: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl --help"], 60, "lc3")[-1500:])
+        say("  modhelp: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl module --help"], 60, "lc4")[:1200])
+        say("  scopehelp: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl scope --help"], 60, "lc5")[:1200])
 
     say("=== 86b.8 lspd files ===")
     say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
