@@ -154,6 +154,11 @@ if dev:
     k2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/ka2.xml && cat /sdcard/ka2.xml"], 60, "ka5")
     say("  ka ui2: " + " | ".join(re.findall(r'text="([^"]+)"', k2))[:900])
 
+    say("=== 86b.6 lspctl ===")
+    say("  ls lsp: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/zygisk_lsposed"], 30, "lc0")[:300])
+    say("  ps lsp: " + sh_cmd(ADB + ["shell", "ps -A | grep -i lsp"], 30, "lc1")[:300])
+    say("  help: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl --help"], 60, "lc2")[:1500])
+
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
     lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|textfree|Finsky:|PIF     :", l, re.I)]
     say("\n".join(lines[-60:])[:3000])

@@ -89,6 +89,17 @@ jobs:
             echo "  ka retry $i"; sleep 5
           done
           ls -la /tmp/keyatt.apk
+          for i in 1 2 3; do
+            curl -sSL --max-time 240 -w "  lsposed http=%{http_code}\n" -o /tmp/lsposed.zip \
+              "https://github.com/LSPosed/LSPosed/releases/download/v2.2.3/LSPosed-v2.2.3-7982-release.zip" && [ -s /tmp/lsposed.zip ] && break
+            echo "  lsposed retry $i"; sleep 5
+          done
+          for i in 1 2 3; do
+            curl -sSL --max-time 120 -w "  pairipfix http=%{http_code}\n" -o /tmp/pairipfix.apk \
+              "https://github.com/ahmedmani/pairipfix/releases/download/v1.2/app-debug.apk" && [ -s /tmp/pairipfix.apk ] && break
+            echo "  pairipfix retry $i"; sleep 5
+          done
+          ls -la /tmp/lsposed.zip /tmp/pairipfix.apk
           timeout 30 adb connect 127.0.0.1:5555 | head -2
           sleep 8
           timeout 60 adb -s 127.0.0.1:5555 wait-for-device
