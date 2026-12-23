@@ -200,6 +200,9 @@ if dev:
     time.sleep(3)
     x3 = ui_dump("m3")
     say("  ui3: " + " | ".join(ui_texts(x3))[:900])
+    say("  x3raw: " + x3[:1800].replace("\n", " "))
+    d3 = re.findall(r'content-desc="([^"]+)"', x3)
+    say("  x3desc: " + " | ".join(t for t in d3 if t.strip())[:400])
     for cand in ["Developer mode", "Developer", "\u5f00\u53d1\u8005\u6a21\u5f0f", "\u5f00\u53d1\u8005"]:
         if ui_tap(x3, cand):
             say("  tapped: " + cand)
