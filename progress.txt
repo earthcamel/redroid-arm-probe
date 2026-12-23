@@ -129,3 +129,4 @@ drwxrwxrwx 2 root root 4096 2026-12-23 05:28 key_db
   top: topResumedActivity=ActivityRecord{8bcc688 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t18}
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
   --- try 5: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
