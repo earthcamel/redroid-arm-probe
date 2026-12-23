@@ -86,6 +86,12 @@ if dev:
 
     say("  magisk logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'zygisk|magisk' | tail -12"], 60, "m1")[:600])
 
+    say("=== 86b.3b boot props ===")
+    pcmd = "getprop ro.boot.verifiedbootstate; getprop ro.boot.flash.locked; getprop ro.secureboot.lockstate; getprop vendor.boot.verifiedbootstate; getprop ro.boot.vbmeta.device_state; getprop ro.boot.veritymode"
+    say("  bp0: " + " ,".join(sh_cmd(ADB + ["shell", pcmd], 30, "bp0").splitlines())[:400])
+    say("  bc: " + sh_cmd(ADB + ["shell", "getprop sys.boot_completed"], 30, "bc").strip()[:20])
+    say("  pif svc: " + sh_cmd(ADB + ["shell", "sh /data/adb/modules/playintegrityfix/service.sh; echo rc=$?"], 40, "bp1")[-200:])
+    say("  bp1: " + " ,".join(sh_cmd(ADB + ["shell", pcmd], 30, "bp2").splitlines())[:400])
     say("=== 86b.4 spic verdict ===")
     say("  install: " + sh_cmd(ADB + ["install", "-r", "/tmp/spic.apk"], 120, "s1")[-300:])
     say("  am: " + sh_cmd(ADB + ["shell", "am start -n com.henrikherzig.playintegritychecker/.MainActivity"], 60, "s2")[:200])
@@ -108,7 +114,7 @@ if dev:
         u2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u2.xml && cat /sdcard/u2.xml"], 60, "s5")
         say("  ui2: " + " | ".join(re.findall(r'text="([^"]+)"', u2))[:1200])
     say("  spic logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'integrity|playintegritychecker' | tail -20"], 60, "s6")[:1200])
-    say("  tricky log: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'tricky|keystore|attest' | tail -25"], 60, "s7")[:1500])
+    say("  tricky log: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'tricky|TrickyStore' | tail -25"], 60, "s7")[:1500])
     sh_cmd(ADB + ["shell", "input swipe 540 1800 540 600 300"], 30, "s8")
     time.sleep(2)
     u3 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u3.xml && cat /sdcard/u3.xml"], 60, "s9")
