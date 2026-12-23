@@ -31,3 +31,4 @@ key=bootloop|value=0
   top: topResumedActivity=ActivityRecord{5f53834 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
   文字1: Updating Google apps… | Cancel updates | Sign in
   force-stop: 
+  am2: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
