@@ -18,8 +18,8 @@ key=zygisk|value=1
   pif.prop: patched /data/adb/modules_update/playintegrityfix
 spoofProvider=false
 === 86a.3 TrickyStore ===
-  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 878.9 MB/s (2840600 bytes in 0.003s)
-  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 5.7 MB/s (5946 bytes in 0.001s)
+  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 810.2 MB/s (2840600 bytes in 0.003s)
+  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 57.8 MB/s (5946 bytes in 0.000s)
   install:  module files
 - Verified module.prop
 - Verified post-fs-data.sh
@@ -41,10 +41,10 @@ spoofProvider=false
 - Unable to find preinit dir
 - Done
   cfg: total 20
-drwxrwxrwx 2 root root 4096 2026-12-23 13:12 .
-drwx------ 8 root root 4096 2026-12-23 13:12 ..
--rw-r--r-- 1 root root 5946 2026-12-23 13:12 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 13:12 target.txt
+drwxrwxrwx 2 root root 4096 2026-12-23 13:20 .
+drwx------ 8 root root 4096 2026-12-23 13:20 ..
+-rw-r--r-- 1 root root 5946 2026-12-23 13:20 keybox.xml
+-rw-r--r-- 1 root root  102 2026-12-23 13:20 target.txt
 com.android.vending
 com.google.android.gms!
 com.pinger.textfree
@@ -57,8 +57,8 @@ tricky_store
 playintegrityfix
 tricky_store
 === 86a.4 LSPosed + pairipfix ===
-  push lsp: /tmp/lsposed.zip: 1 file pushed, 0 skipped. 489.1 MB/s (6155062 bytes in 0.012s)
-  push pfix: /tmp/pairipfix.apk: 1 file pushed, 0 skipped. 382.2 MB/s (5604804 bytes in 0.014s)
+  push lsp: /tmp/lsposed.zip: 1 file pushed, 0 skipped. 55.2 MB/s (6155062 bytes in 0.106s)
+  push pfix: /tmp/pairipfix.apk: 1 file pushed, 0 skipped. 485.8 MB/s (5604804 bytes in 0.011s)
   install lsp: extract bin/arm64-v8a/dex2oat -> /data/adb/modules_update/zygisk_lsposed/bin/dex2oat64
 - extract lib/armeabi-v7a/libframework.so -> /data/adb/modules_update/zygisk_lsposed/zygisk/armeabi-v7a.so
 - extract lib/armeabi-v7a/libpreload.so -> /data/adb/modules_update/zygisk_lsposed/lib/libpreload32.so
@@ -74,90 +74,3 @@ Success
 tricky_store
 zygisk_lsposed
 === 86a done ===
-=== 86b.1 等设备 ===
-  [1] 0s state=device
-  root[1]: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca
-=== 86b.2 验证 ===
-  settings: key=zygisk|value=1
-key=bootloop|value=0
-  modules: playintegrityfix
-tricky_store
-zygisk_lsposed
-  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
-  brand: google
-  zygisk log: 
-  diag props: 0
-1
-user
-  diag ps: root          5660     1 10876000  5392 __skb_wait_for_more_packets 0 S magiskd
-root          7683     1 10897664  5412 poll_schedule_timeout.constprop.0 0 S zygiskd64
-  diag pif dir: action.sh
-autopif.sh
-autopif_ota.sh
-classes.dex
-common_func.sh
-module.prop
-pif.prop
-post-fs-data.sh
-security_patch.sh
-service.sh
-uninstall.sh
-webroot
-zygisk
-  diag zygote maps: f45bd8701000-f45bd875f000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
-f45bd8762000-f45bd8765000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
-f45bd8768000-f45bd8769000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
-  diag logcat: 12-23 13:13:43.711  9889  9889 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'MANUFACTURER' to 'Google'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'BRAND' to 'google'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'PRODUCT' to 'panther_beta'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'RELEASE' to 'CANARY'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'TYPE' to 'user'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'ID' to 'ZP11.261120.006'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'TAGS' to 'release-keys'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
-12-23 13:13:43.711  9889  9889 D PIF     : Set 'DEVICE' to 'panther'
-12-23 13:13:4
-  ver gms: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-  tricky ps: root          7610  5770 13792088 149672 ep_poll            0 S TrickyStore
-  tricky dir: total 28
-drwxrwxrwx 3 root root 4096 2026-12-23 13:12 .
-drwx------ 8 root root 4096 2026-12-23 13:13 ..
-drwxrwxrwx 2 root root 4096 2026-12-23 13:13 key_db
--rw-r--r-- 1 root root 5946 2026-12-23 13:12 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 13:12 target.txt
--rw-rw-rw- 1 root root   15 2026
-  ver vending: versionName=55.1.15-31 [0] [PR] 1047245551
-Failed to write while dumping service package: Broken pipe
-  gms[1]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-  gms[2]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-  gms[3]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-=== 86b.3 TextFree ===
-  install: Success
-  vending enable: Package com.android.vending new state: enabled
-  --- try 1: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{a1365d4 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 2: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{6b013f6 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 3: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{70a04fe u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t15}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 4: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{1d024bf u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t18}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 5: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{726ba7a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t21}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 6: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
