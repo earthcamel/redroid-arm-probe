@@ -378,6 +378,8 @@ try:
     say("  tfps: " + sh_cmd(ADB + ["shell", "ps -A | grep -i pinger"], 30, "z12g")[:200])
     say("  tfstack: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep -iE 'pinger|Task\\{' | head -25"], 30, "z12h")[:900])
     say("  atl: " + sh_cmd(ADB + ["shell", "logcat -d | grep -E 'ActivityTaskManager|market://' | tail -30"], 30, "z12i")[:1300])
+    say("  exinfo: " + sh_cmd(ADB + ["shell", "dumpsys activity exit-info com.pinger.textfree | head -60"], 30, "z12j")[:1400])
+    say("  tflog: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'textfree|AndroidRuntime|FATAL' | tail -60"], 30, "z12k")[:1800])
     time.sleep(6)
     say("  top2b: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11b")[:200])
     u3 = ui_dump("z12c")
