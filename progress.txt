@@ -280,3 +280,12 @@ Do not build apps or unattended integrations against it.
 === 86b.9 pairipfix enable ===
   ppkg: 
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+  top: topResumedActivity=ActivityRecord{d7ea8c8 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  plog: 
+=== 86b.8 lspd files ===
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T11:35:43.428491.log props.txt verbose_2026-12-23T11:35:43.427922.log  /data/adb/lspd/log.old:
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
