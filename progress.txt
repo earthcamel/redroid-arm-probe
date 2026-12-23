@@ -57,3 +57,5 @@ fa2aca7a9000-fa2aca7aa000 rw-p 0005f000 00:4a 2                          /system
 12-23 02:43:26.072  6047  6047 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
 12-23 02:43:26.072  6047  6047 D
 === 86b.3 TextFree ===
+  install: Success
+  disable vending: Package com.android.vending new state: disabled-user
