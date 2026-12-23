@@ -283,6 +283,13 @@ if dev:
     say("  ui: " + " | ".join(re.findall(r'text="([^"]+)"', uu))[:600])
     say("  plog: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'pairip|PairIPFix' | tail -25"], 60, "pp9")[:1000])
 
+    say("=== 86b.10 root shell check ===")
+    say("  id: " + sh_cmd(ADB + ["shell", "id; cat /proc/self/attr/current"], 30, "x0")[:300].replace("\n", " "))
+    say("  ls mod: " + sh_cmd(ADB + ["shell", "ls -la /data/adb/modules/zygisk_lsposed/ /data/adb/modules/zygisk_lsposed/bin 2>/dev/null"], 30, "x1")[:700].replace("\n", " "))
+    say("  st: " + sh_cmd(ADB + ["shell", "/data/adb/modules/zygisk_lsposed/lspctl status"], 30, "x2")[:300].replace("\n", " "))
+    say("  str: " + sh_cmd(ADB + ["shell", "grep -a -o -E '.{0,90}ADB root shell.{0,90}' /data/adb/modules/zygisk_lsposed/bin/lspctl 2>/dev/null | head -3"], 30, "x3")[:500])
+    say("  ldlog: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'lspd|lsposed' | tail -25"], 60, "x4")[:1000])
+
     say("=== 86b.8 lspd files ===")
     say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
     say("  grep dev: " + sh_cmd(ADB + ["shell", "grep -rli developer /data/adb/lspd /data/data/org.lsposed.manager /data/user/0/org.lsposed.manager 2>/dev/null | head"], 60, "d1")[:300])
