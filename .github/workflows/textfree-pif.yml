@@ -93,7 +93,13 @@ jobs:
           adb -s 127.0.0.1:5555 shell stop
           sleep 3
           adb -s 127.0.0.1:5555 shell start
-          sleep 5
+          for i in $(seq 1 30); do
+            p=$(timeout 15 adb -s 127.0.0.1:5555 shell pidof com.android.systemui 2>/dev/null | tr -d '\r\n')
+            echo "sysui[$i]: $p"
+            [ -n "$p" ] && break
+            sleep 5
+          done
+          sleep 10
           adb connect 127.0.0.1:5555
 
       - name: D3. drive86b（等设备 + 验证 + TextFree）
