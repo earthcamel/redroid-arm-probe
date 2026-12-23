@@ -177,3 +177,20 @@ Success
 12-23 05:38:24.595  4757  7358 E TrickyStore: 	at Ca.h(Unknown Source:1608)
 12-23 05:38:24.595  4757  7358 E TrickyStore: 	at Yg.b(Unknown Source:253)
 12-23 05:38:24.595  47
+  ui3: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+12-23 05:38:11.209 11414 11569 I Finsky  : [95] Scanning package com.henrikherzig.playintegritychecker contents with client side protections. File: [hPvu1pcyMyOhGODXTtB8Tx61nglRBfZiG4Z5CvirEzA]
+12-23 05:38:11.211 11414 11570 E Finsky  : [96] VerifyApps: APK Analysis scan failed for com.henrikherzig.playintegritychecker.
+12-23 05:38:11.435 11414 11414 I Finsky  : [2] VerifyApps: Install-time verification complete: id=4, package_name=com.henrikherzig.playintegritychecker
+12-23 05:38:11.461  5237  5288 W ziparchive: Unable to open '/data/app/~~5uHRfkyIBz37RaIiPXg74A==/com.henrikherzig.playintegritychecker-5Fn1bc7v2koYtfyBR7WDYA==/base.dm': No such file or directory
+12-23 05:38:11.462  5237  5288 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~5uHRfkyIBz37RaIiPXg74A==/com.henrikherzig.playintegritychecker-5Fn1bc7v2koYtfyBR7WDYA==/base.apk pkg=com.henrikherzig.playintegritychecker isa=arm64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~5uHRfkyIBz37RaIiPXg74A==/com.henrikherzig.playintegritychecker-5Fn1bc7v2koYtfyBR7WDYA==/oat classLoaderContext=PCL[]{}
+12-23 05:38:11.462   197   197 V installd: DexInv: --- BEGIN '/data/app/~~5uHRfkyIBz37RaIiPXg74A==/com.henrikherzig.playintegritychecker-5Fn1bc7v2koYtfyBR7WDYA==/base.apk' ---
+12-23 05:38:11.462   197   197 V installd: Running /apex/com.android.art/bin/dex2oat32 in=base.apk out=/data/app/~~5uHRfkyIBz37RaIiPXg74A==/com.henrikherzig.playintegritychecker-5Fn1bc7v2koYtfyBR7WDYA==/oat/arm64/base.odex
+12-23 05:38:11.476 11588 11588 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --classpath-dir=/data/app/~~5uHRfkyIBz37RaIiPXg74A==/com.henrikherzig.playintegritychecker-5Fn1bc7v2koYtfyBR7WDYA== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-23 05:38:12.242   197   197 V installd: DexInv: --- END '/data/app/~~5uHRfkyIBz37RaIiPXg74A==/com.henrikherzig.playintegritychecker-5Fn1bc7v2koYtfyBR7WDYA==/base.apk' (success) ---
+12-23 05:38:12.244  5237  5288 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.henrikherzig.playintegritychecker token=5 restoreSet=0
+12-23 05:38:12.246  6041  6041 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.henrikherzig.playintegritychecker. Reason: package android.intent.action.PACKAGE_ADDED
+12-23 05:38:12.248 11337 11337 I Finsky:background: [2] aqht - Received: android.intent.action.PACKAGE_ADDED, [hUYzLYwrjoMDyD9qLO7rt5goKHa73iPe2PdOU4dK7a4]
+12-23 05:38:12.253  5653  5653 D CarrierSvcBindHelper: onPackageAdded: com.henrikherzig.playintegritychecker
+12-23 05:38:12.262  5237  6014 W BackupTransportManager: Package com.henrikherzig.playintegritychecker enabled setting: 0
+12-23 05:38:12.266  5653  5653 D CarrierSvcBindHelper: onPackageModified: com.henrikherz
+=== 86b done ===
