@@ -302,3 +302,32 @@ Do not build apps or unattended integrations against it.
 12-23 12:56:20.863 12983 12983 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@a031; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(52, 152 - 286, 260); pack
   cat lspctl: #!/system/bin/sh |  | script=$(realpath "$0") | dir=${script%/*} |  | if [ -z "$BOOTCLASSPATH" ]; then |   echo "lspctl: Android runtime environment is unavailable; use su instead of tsu" >&2 |   exit 1 | fi |  | exec /system/bin/app_process \ |   -Djava.class.path="$dir/daemon.apk" \ |   -Xnoimage-dex2oat \ |   /system/bin --nice-name=lspctl org.lsposed.lspd.cli.CliMain "$@"
   dstr: 
+  dbg: developer commands are only allowed from an ADB root shell | 12-23 12:57:08.883 13562 13562 D AndroidRuntime: Calling main entry org.lsposed.lspd.cli.CliMain | 12-23 12:57:08.925  5795  5822 E LSPosed-CliOriginVerifier: no su process found
+=== 86b.11 lspd db inspect ===
+  pull: /data/adb/lspd/config/modules_config.db: 1 file pulled, 0 skipped. 9.2 MB/s (4096 bytes in 0.000s)
+  schema: ('table', 'android_metadata', 'CREATE TABLE android_metadata (locale TEXT)')
+  schema: ('table', 'modules', 'CREATE TABLE modules (module_pkg_name text PRIMARY KEY NOT NULL,apk_path text)')
+  schema: ('index', 'sqlite_autoindex_modules_1', None)
+  schema: ('table', 'modules_state', 'CREATE TABLE modules_state(module_pkg_name text NOT NULL, user_id integer NOT NULL, enabled BOOLEAN DEFAULT 0,scope_request_blocked BOOLEAN DEFAULT 0,CHECK (enabled IN (0, 1)),CHECK (scope_request_blocked IN (0, 1)),PRIMARY KEY (module_pkg_name, user_id),CONSTRAINT modules_state_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')
+  schema: ('index', 'sqlite_autoindex_modules_state_1', None)
+  schema: ('table', 'scope', 'CREATE TABLE scope (module_pkg_name text NOT NULL,app_pkg_name text NOT NULL,user_id integer NOT NULL,PRIMARY KEY (module_pkg_name, app_pkg_name, user_id),CONSTRAINT scope_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')
+  schema: ('index', 'sqlite_autoindex_scope_1', None)
+  schema: ('table', 'module_configs', 'CREATE TABLE module_configs (module_pkg_name text NOT NULL,user_id integer NOT NULL,group_name text NOT NULL,key_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (module_pkg_name, user_id, group_name, key_name),CONSTRAINT config_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')
+  schema: ('index', 'sqlite_autoindex_module_configs_1', None)
+  schema: ('table', 'app_configs', 'CREATE TABLE app_configs (app_pkg_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (app_pkg_name))')
+  schema: ('index', 'sqlite_autoindex_app_configs_1', None)
+  schema: ('table', 'lspd_configs', 'CREATE TABLE lspd_configs (key_name text NOT NULL PRIMARY KEY,data blob NOT NULL)')
+  schema: ('index', 'sqlite_autoindex_lspd_configs_1', None)
+  rows android_metadata: [('en_US',)]
+  rows modules: []
+  rows modules_state: []
+  rows scope: []
+  rows module_configs: []
+  rows app_configs: []
+  rows lspd_configs: [('misc_path', b'\xac\xed\x00\x05t\x008/data/misc/apexdata/687e7a4f-0b32-406f-abe0-64cbba77bdfc'), ('enable_developer_mode', b'\xac\xed\x00\x05sr\x00\x11java.lang.Boolean\xcd r\x80\xd5\x9c\xfa\xee\x02\x00\x01Z\x00\x05valuexp\x01')]
+=== 86b.8 lspd files ===
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-23T12:51:07.951544.log props.txt verbose_2026-12-23T12:51:07.947284.log  /data/adb/lspd/log.old:
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
