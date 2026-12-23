@@ -88,3 +88,27 @@ zygisk
   diag zygote maps: e582d8e87000-e582d8ee5000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
 e582d8ee8000-e582d8eeb000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
 e582d8eee000-e582d8eef000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
+  diag logcat: 12-23 05:22:06.516  7828  7828 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'MANUFACTURER' to 'Google'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'BRAND' to 'google'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'PRODUCT' to 'panther_beta'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'RELEASE' to 'CANARY'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'TYPE' to 'user'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'ID' to 'ZP11.261120.006'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'TAGS' to 'release-keys'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
+12-23 05:22:06.516  7828  7828 D PIF     : Set 'DEVICE' to 'panther'
+12-23 05:22:0
+  ver gms: versionName=22.21.16 (140400-454906765)
+Failed to write while dumping service package: Broken pipe
+  tricky ps: root          5312  5311 13773148 147000 ep_poll            0 S TrickyStore
+  tricky dir: total 28
+drwxrwxrwx 3 root root 4096 2026-12-23 05:21 .
+drwx------ 7 root root 4096 2026-12-23 05:22 ..
+drwxrwxrwx 2 root root 4096 2026-12-23 05:21 key_db
+-rw-r--r-- 1 root root 5933 2026-12-23 05:21 keybox.xml
+-rw-r--r-- 1 root root  102 2026-12-23 05:21 target.txt
+-rw-rw-rw- 1 root root   15 2026
+  ver vending: versionName=55.1.15-31 [0] [PR] 1047245551
+Failed to write while dumping service package: Broken pipe
+=== 86b.3 TextFree ===
