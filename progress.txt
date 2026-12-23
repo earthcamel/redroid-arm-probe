@@ -59,3 +59,5 @@ fa2aca7a9000-fa2aca7aa000 rw-p 0005f000 00:4a 2                          /system
 === 86b.3 TextFree ===
   install: Success
   disable vending: Package com.android.vending new state: disabled-user
+  --- try 1: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
