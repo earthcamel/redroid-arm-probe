@@ -293,6 +293,25 @@ if dev:
     say("  dstr: " + sh_cmd(ADB + ["shell", "grep -a -o -E '.{0,120}ADB root shell.{0,120}' /data/adb/modules/zygisk_lsposed/daemon.apk 2>/dev/null | head -2"], 60, "x6")[:600])
     say("  dbg: " + sh_cmd(ADB + ["shell", "logcat -c; /data/adb/modules/zygisk_lsposed/lspctl module list; logcat -d | grep -iE 'lspd|LSPosed' | tail -20"], 60, "x7")[:1200].replace("\n", " | "))
 
+    say("=== 86b.11 lspd db inspect ===")
+    say("  pull: " + sh_cmd(ADB + ["pull", "/data/adb/lspd/config/modules_config.db", "/tmp/mc.db"], 60, "db0")[:200])
+    sh_cmd(ADB + ["pull", "/data/adb/lspd/config/modules_config.db-wal", "/tmp/mc.db-wal"], 60, "db1")
+    sh_cmd(ADB + ["pull", "/data/adb/lspd/config/modules_config.db-shm", "/tmp/mc.db-shm"], 60, "db2")
+    try:
+        import sqlite3
+        con = sqlite3.connect('/tmp/mc.db')
+        for r in con.execute("select type,name,sql from sqlite_master"):
+            say("  schema: " + str(r)[:600])
+        for t in [r[0] for r in con.execute("select name from sqlite_master where type='table'")]:
+            try:
+                rows = con.execute(f"select * from {t} limit 20").fetchall()
+                say(f"  rows {t}: " + str(rows)[:800])
+            except Exception as e:
+                say(f"  rows {t} err {e}")
+        con.close()
+    except Exception as e:
+        say("  db err: " + str(e)[:200])
+
     say("=== 86b.8 lspd files ===")
     say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
     say("  grep dev: " + sh_cmd(ADB + ["shell", "grep -rli developer /data/adb/lspd /data/data/org.lsposed.manager /data/user/0/org.lsposed.manager 2>/dev/null | head"], 60, "d1")[:300])
