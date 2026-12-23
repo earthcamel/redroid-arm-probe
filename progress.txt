@@ -61,3 +61,7 @@ e6194d3f7000-e6194d3f8000 rw-p 0005f000 00:4b 2                          /system
 12-23 03:03:50.077  6877  6877 D PIF     : Set 'INCREMENTAL' to '17159518'
 12-23 03:03:50
 === 86b.3 TextFree ===
+  install: Success
+  disable vending: Package com.android.vending new state: disabled-user
+  --- try 1: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
