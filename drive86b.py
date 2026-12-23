@@ -220,12 +220,20 @@ if dev:
         if "Developer" in tx:
             break
     if "Developer" in tx:
-        say("  found Developer; tap: " + str(ui_tap(xk, "Developer")))
+        sh_cmd(ADB + ["shell", "input swipe 360 800 360 500 400"], 30, "sw2")
+        time.sleep(2)
+        xd = ui_dump("m4d")
+        say("  ui4d: " + " | ".join(ui_texts(xd))[:800])
+        for m in re.finditer(r'<node[^>]*>', xd):
+            if "Developer" in m.group(0):
+                say("  devnode: " + m.group(0)[:400])
+                break
+        say("  devtap: " + str(ui_tap(xd, "Developer")))
         time.sleep(3)
         x5 = ui_dump("m5")
         say("  ui5: " + " | ".join(ui_texts(x5))[:900])
         t5 = " | ".join(ui_texts(x5))
-        for cand in ["Enable", "Developer mode", "\\u5f00\\u542f", "OK"]:
+        for cand in ["Toggle", "Developer mode", "Enable"]:
             if cand in t5:
                 say("  tap2 " + cand + ": " + str(ui_tap(x5, cand)))
                 time.sleep(2)
