@@ -26,8 +26,11 @@ PKG = "com.talkatone.android"
 LOG = open("/tmp/drive_log.txt", "a")
 atexit.register(lambda: LOG.close())
 
+T0 = time.time()
+
 def say(s):
-    print(s); LOG.write(str(s) + "\n"); LOG.flush()
+    el = int(time.time() - T0)
+    print(f"{s}  @{el}s"); LOG.write(f"{s}  @{el}s" + "\n"); LOG.flush()
 
 def sh_cmd(args, t=60, tag="c"):
     out = f"/tmp/_o_{tag}.txt"

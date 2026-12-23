@@ -171,7 +171,7 @@ jobs:
         run: |
           set +e
           bash push_progress.sh >/dev/null 2>&1 &
-          timeout -k 5 700 python3 -u drive86b.py > /tmp/d3.out 2>&1
+          timeout -k 5 1500 python3 -u drive86b.py > /tmp/d3.out 2>&1
           rc=$?
           tail -300 /tmp/d3.out
           echo "---- head 80 ----"
