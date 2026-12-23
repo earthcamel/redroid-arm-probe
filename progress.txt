@@ -172,3 +172,16 @@ Success
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
   btn: (386, 634)
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+  spic logcat: 12-23 09:20:35.215  6196  6236 W ziparchive: Unable to open '/data/app/~~qEJGHSQIJ0SE98_FrkAqeQ==/com.henrikherzig.playintegritychecker-Zsavd6436D0SIVDHlnXX3A==/base.dm': No such file or directory
+12-23 09:20:35.215  6196  6236 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +866ms
+12-23 09:20:35.655  6196  8710 D CoreBackPreview: Window{ca3b234 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-23 09:20:35.656  6196  9124 W InputManager-JNI: Input channel object 'ca3b234 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-23 09:20:39.738 12195 12303 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-23 09:20:46.473 12195 12299 I PlayCore: UID: [10095]  PID: [12195] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=NWVtWXR1VGRBMkJRY0VNYks0VXFqUnozSzlXWUFkS3FCR211TzB1eWd3NXZXc01HbFo=
+12-23 09:20:46.474 12195 12336 I PlayCore: UID: [10095]  PID: [12195] IntegrityService : Initiate binding to the service.
+12-23 09:20:46.492 10704 10704 D BoundBrokerSvc: onBind: Intent { act=co
+  tricky log: 
+  ui3: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+--- 86b.4b target 去 ! 再测 ---
+  tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker
