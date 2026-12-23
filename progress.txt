@@ -26,3 +26,5 @@ key=bootloop|value=0
   brand: google
   zygisk log: 
 === 86b.3 TextFree ===
+  install: Success
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
