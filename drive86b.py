@@ -130,6 +130,19 @@ if dev:
     u3 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u3.xml && cat /sdcard/u3.xml"], 60, "s9")
     say("  ui3: " + " | ".join(re.findall(r'text="([^"]+)"', u3))[:1200])
 
+    say("--- 86b.4b target 去 ! 再测 ---")
+    say("  tg: " + sh_cmd(ADB + ["shell", "sed -i 's/^com.google.android.gms!$/com.google.android.gms/' /data/adb/tricky_store/target.txt; cat /data/adb/tricky_store/target.txt"], 30, "tg1")[:200].replace("\n", " "))
+    time.sleep(3)
+    sh_cmd(ADB + ["shell", "am force-stop com.henrikherzig.playintegritychecker"], 30, "tg2")
+    time.sleep(1)
+    sh_cmd(ADB + ["shell", "am start -n com.henrikherzig.playintegritychecker/.MainActivity"], 60, "tg3")
+    time.sleep(8)
+    if tgt:
+        sh_cmd(ADB + ["shell", f"input tap {tgt[0]} {tgt[1]}"], 30, "tg4")
+        time.sleep(15)
+    u5 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u5.xml && cat /sdcard/u5.xml"], 60, "tg5")
+    say("  ui5: " + " | ".join(re.findall(r'text="([^"]+)"', u5))[:800])
+
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
     lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|textfree|Finsky:|PIF     :", l, re.I)]
     say("\n".join(lines[-60:])[:3000])
