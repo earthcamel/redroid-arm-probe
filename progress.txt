@@ -45,3 +45,21 @@ service.sh
 uninstall.sh
 webroot
 zygisk
+  diag zygote maps: ecf1d9a84000-ecf1d9ae2000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
+ecf1d9ae5000-ecf1d9ae8000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
+ecf1d9aeb000-ecf1d9aec000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
+  diag logcat: 12-23 05:13:26.793  5877  5877 I PIF     : Parsed 12 fields from JSON
+12-23 05:13:27.314  5877  5899 W PIF     : DroidGuard invoke engineGetCertificateChain! Throwing exception...
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'MANUFACTURER' to 'Google'
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'BRAND' to 'google'
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'PRODUCT' to 'panther_beta'
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'RELEASE' to 'CANARY'
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'TYPE' to 'user'
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'ID' to 'ZP11.261120.006'
+12-23 05:13:27.909  6302  6302 D PIF     : Set 'TAGS' 
+  ver gms: versionName=22.21.16 (140400-454906765)
+Failed to write while dumping service package: Broken pipe
+  ver vending: versionName=35.2.19-21 [0] [PR] 522404461
+Failed to write while dumping service package: Broken pipe
+=== 86b.3 TextFree ===
