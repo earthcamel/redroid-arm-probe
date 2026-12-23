@@ -164,3 +164,13 @@ Success
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
   btn: (386, 634)
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+  spic logcat: 12-23 08:34:53.871 11495 11495 I Finsky  : [2] Received an install/uninstall event for package com.henrikherzig.playintegritychecker
+12-23 08:34:54.076  5186  5206 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +541ms
+12-23 08:34:54.485  5186  8927 D CoreBackPreview: Window{14f1456 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-23 08:34:54.485  5186  7143 W InputManager-JNI: Input channel object '14f1456 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-23 08:34:59.254 11757 11832 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-23 08:35:05.672 11757 11826 I PlayCore: UID: [10095]  PID: [11757] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=Y2ZGd1FVME1pcUZlN2tSaVF5azV1RVU5V3ZJNU80bmNvbW5WWTlLQ0dQNlp6bWtMYnE=
+12-23 08:35:05.673 11757 11866 I PlayCore: UID: [10095]  PID: [11757] IntegrityService : Initiate binding to the service.
+12-23 08:35:05.679 10713 10713 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisp
+  tricky log: 
