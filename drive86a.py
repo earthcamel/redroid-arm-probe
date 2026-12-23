@@ -38,6 +38,7 @@ say("  settings: " + sh_cmd(ADB + ["shell", "magisk --sqlite \"SELECT key,value 
 say("=== 86a.2 PIF 安装 ===")
 say("  " + sh_cmd(ADB + ["shell", "magisk --install-module /data/local/tmp/pif.zip"], 120, "p1")[-300:])
 say("  modules: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules"], 60, "p2")[:200])
+say("  pif.prop: " + sh_cmd(ADB + ["shell", "sed -i 's/^spoofProvider=false/spoofProvider=true/' /data/adb/modules/playintegrityfix/pif.prop; grep -E 'spoof' /data/adb/modules/playintegrityfix/pif.prop | tr '\\n' ' '"], 30, "p3")[:300])
 
 say("=== 86a done ===")
 LOG.close()
