@@ -78,6 +78,29 @@ if dev:
 
     say("  magisk logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'zygisk|magisk' | tail -12"], 60, "m1")[:600])
 
+    say("=== 86b.4 spic verdict ===")
+    say("  install: " + sh_cmd(ADB + ["install", "-r", "/tmp/spic.apk"], 120, "s1")[-300:])
+    say("  am: " + sh_cmd(ADB + ["shell", "am start -n com.henrikherzig.playintegritychecker/.MainActivity"], 60, "s2")[:200])
+    time.sleep(10)
+    u = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, "s3")
+    say("  ui1: " + " | ".join(re.findall(r'text="([^"]+)"', u))[:600])
+    tgt = None
+    for tm in re.finditer(r'<node[^>]*>', u):
+        tag = tm.group(0)
+        if 'Play Integrity' in tag and 'Request' in tag:
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+            if b:
+                x1, y1, x2, y2 = map(int, b.groups())
+                tgt = ((x1 + x2) // 2, (y1 + y2) // 2)
+                break
+    say(f"  btn: {tgt}")
+    if tgt:
+        sh_cmd(ADB + ["shell", f"input tap {tgt[0]} {tgt[1]}"], 30, "s4")
+        time.sleep(15)
+        u2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u2.xml && cat /sdcard/u2.xml"], 60, "s5")
+        say("  ui2: " + " | ".join(re.findall(r'text="([^"]+)"', u2))[:1200])
+    say("  spic logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'integrity|playintegritychecker' | tail -20"], 60, "s6")[:1200])
+
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
     lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|pinger|textfree|Finsky:|PIF     :", l, re.I)]
     say("\n".join(lines[-60:])[:3000])

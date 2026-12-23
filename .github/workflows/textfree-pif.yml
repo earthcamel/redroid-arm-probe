@@ -66,6 +66,12 @@ jobs:
             echo "  pif retry $i"; sleep 5
           done
           ls -la /tmp/pif.zip /tmp/tfx
+          for i in 1 2 3; do
+            curl -sSL --max-time 180 -w "  spic http=%{http_code}\n" -o /tmp/spic.apk \
+              "https://github.com/herzhenr/spic-android/releases/download/v1.4.0/spic-v1.4.0.apk" && [ -s /tmp/spic.apk ] && break
+            echo "  spic retry $i"; sleep 5
+          done
+          ls -la /tmp/spic.apk
           timeout 30 adb connect 127.0.0.1:5555 | head -2
           sleep 8
           timeout 60 adb -s 127.0.0.1:5555 wait-for-device
