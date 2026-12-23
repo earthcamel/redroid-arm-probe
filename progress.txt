@@ -398,3 +398,28 @@ Do not build apps or unattended integrations against it.
 12-23 14:25:18.365 14371 15457 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{3dcaeed u0 com.pinger.textfree/.call.activities.TFSplash} t30 f}}
 12-23 14:25:18.606 14371 15329 I ActivityTaskManager: START u0 {act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE cmp=com.androi
   top2b: topResumedActivity=ActivityRecord{7976ac9 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t32}
+  ui_tf_mid: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
+  top2c: topResumedActivity=ActivityRecord{9b63f02 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t29}
+  ui_tf_back: Gallery | Play Store | Contacts | WebView Browser Tester | Camera
+  lspdlog: kmsg.log
+modules_2026-12-23T14:23:45.487526.log
+props.txt
+verbose_2026-12-23T14:23:45.482775.log
+==> /data/adb/lspd/log/kmsg.log <==
+[  825.661037] binder_linux: 14229:13624 reply target not found
+[  870.728933] binder_debug: 2 callbacks suppressed
+[  870.728941] binder_linux: release 17707:17709 transaction 673068 out, still active
+[  870.737153] binder_linux: 14229:13624 reply target not found
+[  870.737164] binder_linux: 13624:14229 transaction reply to 0:0 failed 673069/29189/0, code 0 size 4-0 line 3185
+[  870.737168] binder_linux: send failed reply for transaction 673068, target dead
+[  915.789897] binder_linux: release 17873:17875 transaction 675555 out, still active
+[  915.797370] binder_linux: 16740:13624 reply target not found
+[  915.797380] binder_linux: 13624:16740 transaction 
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states
+=== ASSERT ===
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states
+  check connected=True enabled=True
+  db state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1)]
+  db scope: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0)]
+  flags: srv=True en=True db=True
+=== ASSERT PASS ===
