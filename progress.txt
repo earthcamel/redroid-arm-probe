@@ -16,16 +16,3 @@ key=zygisk|value=1
 - Done
   modules: playintegrityfix
 === 86a done ===
-=== 86b.1 等设备 ===
-  [1] 0s state=device
-=== 86b.2 验证 ===
-  settings: Cannot connect to daemon: Connection refused (os error 111)
-  modules: playintegrityfix
-  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
-  brand: google
-  zygisk log: 
-=== 86b.3 TextFree ===
-  install: Success
-  --- try 1: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{e67a2bd u0 com.pinger.textfree/.call.activities.TFSplash} t7}
