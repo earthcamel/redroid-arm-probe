@@ -190,3 +190,5 @@ Success
 === 86b.5 KeyAttestation ===
   install: Performing Streamed Install
 Success
+  tg2: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker io.github.vvb2060.keyattestation
+  am: Starting: Intent { cmp=io.github.vvb2060.keyattestation/.home.HomeActivity }
