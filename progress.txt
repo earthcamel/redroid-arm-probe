@@ -318,3 +318,54 @@ Do not build apps or unattended integrations against it.
 /data/data/org.lsposed.manager/files/repo.json
 /data/user/0/org.lsposed.manager/files/repo.json
   sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>
+  mgr strings: ules and provide feedback to the module developers. ddAllow dumping of hook debugging information of hooked p
+ect all Deselect all selected apps? Developer mode Device Dex Optimizer Wrapper Dialog Disable Sa
+nd LSPosed, or submit a full log to the developers. ffThis module cannot be loaded because it's installed on 
+ay impact performance Tips for module developer 55Tonal algorithm used to derive the Material 3 palette T
+  db tables: total 124 drwxrwxrwx 2 root root  4096 2026-12-23 15:23 . drwxrwxrwx 5 root root  4096 2026-12-23 15:23 .. -rw------- 1 root root 61440 2026-12-23 15:23 modules_config.db -rw------- 1 root root 32768 2026-12-23 15:30 modules_config.db-shm -rw------- 1 root root 20632 2026-12-23 15:30 modules_config.
+=== 86b.6 lspctl ===
+  ls lsp: action.sh
+bin
+daemon
+daemon.apk
+emulated-soft-reboot.sh
+framework.dex
+launcher.png
+lib
+lspctl
+lspd
+machikado
+manager.apk
+mazoku
+module.prop
+oat
+package.pb
+sepolicy.rule
+service.sh
+uninstall.sh
+zn_modules.txt
+zygisk
+  ps lsp: root          7596  7590 14233460 187380 ep_poll            0 S lspd
+u0_a98       13569  7721 15133092 273960 ep_poll            0 S org.lsposed.manager
+  help: Usage: lspctl [-hV] [--json] COMMAND
+Interactively debug LSPosed modules from a computer. Enable developer mode for full function.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  status      Show LSPosed daemon status.
+  stop        Stop the LSPosed daemon.
+  module      Inspect or change Xposed modules.
+  scope       Inspect or change Xposed module scopes.
+  hook-debug  Inspect, configure, or dump hook debugging information.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.
+
+=== 86b done ===
+=== 86b.12 scope fix + restart lspd + TextFree ===
+  pkg: io.github.ahmedmani.pairipfix
+  scope now: [('io.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0)]
+  push: /tmp/mc3.db: 1 file pushed, 0 skipped. 391.6 MB/s (61440 bytes in 0.000s)
+  stop: LSPosed daemon stopped
