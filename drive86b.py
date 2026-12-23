@@ -213,6 +213,10 @@ if dev:
         xk = ui_dump("m4_%d" % k)
         say("  ui4_%d: " % k + " | ".join(ui_texts(xk))[:900])
 
+    say("=== 86b.8 lspd files ===")
+    say("  ls lspd: " + sh_cmd(ADB + ["shell", "ls -R /data/adb/lspd 2>/dev/null | head -60"], 30, "d0")[:500].replace("\n", " "))
+    say("  grep dev: " + sh_cmd(ADB + ["shell", "grep -rli developer /data/adb/lspd /data/data/org.lsposed.manager /data/user/0/org.lsposed.manager 2>/dev/null | head"], 60, "d1")[:300])
+    say("  sp: " + sh_cmd(ADB + ["shell", "ls /data/data/org.lsposed.manager/shared_prefs 2>/dev/null; head -c 600 /data/data/org.lsposed.manager/shared_prefs/*.xml 2>/dev/null"], 30, "d2")[:700].replace("\n", " "))
     say("=== 86b.6 lspctl ===")
     say("  ls lsp: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/zygisk_lsposed"], 30, "lc0")[:300])
     say("  ps lsp: " + sh_cmd(ADB + ["shell", "ps -A | grep -i lsp"], 30, "lc1")[:300])
