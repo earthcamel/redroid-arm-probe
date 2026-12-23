@@ -137,6 +137,8 @@ jobs:
           echo "--- service ---"
           timeout 60 $ADB shell "/sbin/magisk --auto-selinux --service" 2>&1 | tail -5
           sleep 3
+          echo "--- db write pairipfix ---"
+          python3 dbwrite86.py 2>&1 | tail -20
           echo "--- stop/start ---"
           $ADB shell stop
           sleep 3
