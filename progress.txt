@@ -18,8 +18,8 @@ key=zygisk|value=1
   pif.prop: patched /data/adb/modules_update/playintegrityfix
 spoofProvider=false
 === 86a.3 TrickyStore ===
-  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 832.0 MB/s (2840600 bytes in 0.003s)
-  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 38.8 MB/s (5946 bytes in 0.000s)
+  push tricky: /tmp/tricky.zip: 1 file pushed, 0 skipped. 615.7 MB/s (2840600 bytes in 0.004s)
+  push keybox: /tmp/keybox.xml: 1 file pushed, 0 skipped. 46.4 MB/s (5946 bytes in 0.000s)
   install:  module files
 - Verified module.prop
 - Verified post-fs-data.sh
@@ -41,10 +41,10 @@ spoofProvider=false
 - Unable to find preinit dir
 - Done
   cfg: total 20
-drwxrwxrwx 2 root root 4096 2026-12-23 08:17 .
-drwx------ 8 root root 4096 2026-12-23 08:17 ..
--rw-r--r-- 1 root root 5946 2026-12-23 08:17 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 08:17 target.txt
+drwxrwxrwx 2 root root 4096 2026-12-23 08:24 .
+drwx------ 8 root root 4096 2026-12-23 08:24 ..
+-rw-r--r-- 1 root root 5946 2026-12-23 08:24 keybox.xml
+-rw-r--r-- 1 root root  102 2026-12-23 08:24 target.txt
 com.android.vending
 com.google.android.gms!
 com.pinger.textfree
@@ -57,126 +57,3 @@ tricky_store
 playintegrityfix
 tricky_store
 === 86a done ===
-=== 86b.1 等设备 ===
-  [1] 0s state=device
-=== 86b.2 验证 ===
-  settings: key=zygisk|value=1
-key=bootloop|value=0
-  modules: playintegrityfix
-tricky_store
-  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys
-  brand: google
-  zygisk log: 
-  diag props: 0
-1
-user
-  diag ps: root          4568     1 10898528  5280 __skb_wait_for_more_packets 0 S magiskd
-root          5274     1 10842856  3416 poll_schedule_timeout.constprop.0 0 S zygiskd64
-  diag pif dir: action.sh
-autopif.sh
-autopif_ota.sh
-classes.dex
-common_func.sh
-module.prop
-pif.prop
-post-fs-data.sh
-security_patch.sh
-service.sh
-uninstall.sh
-webroot
-zygisk
-  diag zygote maps: f22dc2b54000-f22dc2bb2000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
-f22dc2bb5000-f22dc2bb8000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
-f22dc2bbb000-f22dc2bbc000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so
-  diag logcat: 12-23 08:17:33.524  6454  6454 D PIF     : Set 'TYPE' to 'user'
-12-23 08:17:33.524  6454  6454 D PIF     : Set 'ID' to 'ZP11.261120.006'
-12-23 08:17:33.524  6454  6454 D PIF     : Set 'TAGS' to 'release-keys'
-12-23 08:17:33.524  6454  6454 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
-12-23 08:17:33.524  6454  6454 D PIF     : Set 'DEVICE' to 'panther'
-12-23 08:17:33.524  6454  6454 D PIF     : Set 'MODEL' to 'Pixel 7'
-12-23 08:17:33.524  6454  6454 D PIF     : Set 'INCREMENTAL' to '17159518'
-12-23 08:17:33.524  6454  6454 D PIF     : [INJECT] Dex payload skipped because spoofProvider and spoofSignature are false
-12-23 08:17:34.934  6938  6938 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
-12-23 08:17:34.934  6938  6938 D
-  ver gms: versionName=22.21.16 (140400-454906765)
-Failed to write while dumping service package: Broken pipe
-  tricky ps: root          4823  4822 13967576 149008 ep_poll            0 S TrickyStore
-  tricky dir: total 28
-drwxrwxrwx 3 root root 4096 2026-12-23 08:17 .
-drwx------ 7 root root 4096 2026-12-23 08:17 ..
-drwxrwxrwx 2 root root 4096 2026-12-23 08:17 key_db
--rw-r--r-- 1 root root 5946 2026-12-23 08:17 keybox.xml
--rw-r--r-- 1 root root  102 2026-12-23 08:17 target.txt
--rw-rw-rw- 1 root root   15 2026
-  ver vending: versionName=35.2.19-21 [0] [PR] 522404461
-Failed to write while dumping service package: Broken pipe
-  gms[1]: versionName=22.21.16 (140400-454906765)
-Failed to write while dumping service package: Broken pipe
-  gms[2]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-  gms[3]: versionName=26.49.34 (190400-1044288524)
-Failed to write while dumping service package: Broken pipe
-=== 86b.3 TextFree ===
-  install: Success
-  vending enable: Package com.android.vending new state: enabled
-  --- try 1: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{17d519e u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 2: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{283866a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 3: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{91da5e9 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t15}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 4: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{fc58705 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t18}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 5: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{9b76f3a u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t21}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  --- try 6: force-stop vending ---
-  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
-  top: topResumedActivity=ActivityRecord{b816325 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}
-  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in
-  magisk logcat: 12-23 08:16:27.918    77    77 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
-12-23 08:16:27.991    82    82 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 82 (magiskpolicy), pid 82 (magiskpolicy)
-12-23 08:16:28.003    85    85 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
-12-23 08:16:28.003    85    85 F DEBUG   : pid: 82, tid: 82, name: magiskpolicy  >>> /system/etc/init/magisk/magiskpolicy <<<
-12-23 08:16:28.003    85    85 F DEBUG   :       #03 pc 000000000002d5
-=== 86b.4 spic verdict ===
-  install: Performing Streamed Install
-Success
-  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
-  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
-  btn: (386, 634)
-  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
-  spic logcat: 12-23 08:20:33.263 11497 11497 I Finsky  : [2] Received an install/uninstall event for package com.henrikherzig.playintegritychecker
-12-23 08:20:33.509  5269  5288 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +558ms
-12-23 08:20:33.972  5269  8072 D CoreBackPreview: Window{8fa773e u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
-12-23 08:20:33.972  5269  8065 W InputManager-JNI: Input channel object '8fa773e Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
-12-23 08:20:38.785 11708 11784 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
-12-23 08:20:45.167 11708 11780 I PlayCore: UID: [10095]  PID: [11708] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=Z2M3a2lkcWptOEc1NkJEQnJ0UWVUSTJGYlZwSnVMajd5TXc5YzQ2bWZmckdCczBFOWU=
-12-23 08:20:45.168 11708 11816 I PlayCore: UID: [10095]  PID: [11708] IntegrityService : Initiate binding to the service.
-12-23 08:20:45.177 11273 11273 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.play.integrity.api.service.IntegrityApiDisp
-  tricky log: 12-23 08:17:59.591    38    45 E keystore2: 
-12-23 08:17:59.591    38    45 E keystore2: Caused by:
-12-23 08:17:59.591    38    45 E keystore2:     0: While generating Key without explicit attestation key.
-12-23 08:17:59.591    38    45 E keystore2:     1: Error::Km(ErrorCode(-66))
-12-23 08:18:10.092    38  8780 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
-12-23 08:18:31.318    38    45 E keystore2: keystore2::error: In import_key.
-12-23 08:18:31.318    38    45 E keystore2: 
-12-23 08:18:31.318    38    45 E keystore2: Caused by:
-12-23 08:18:31.318    38    45 E keystore2:     0: In store_new_key.
-12-23 08:18:31.318    38    45 E keystore2:     1: In store_new_key. Failed to handle super encryption.
-12-23 08:18:31.318    38    45 E keystore2:     2: In handle_super_encryption_on_key_init: User ECDH key missing.
-12-23 08:18:31.318    38    45 E keystore2:     3: Error::Rc(ResponseCode(4))
-12-23 08:18:47.483    38  9331 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
-12-23 08:19:31.117    38  9812 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
-12-23 08:19:36.885  5269 10405 E ActivityManager:   0.1% 4823/TrickyStore: 0% user + 0% kernel / faults: 4850 minor
-12-23 08:19:36.885  5269 10405 E ActivityManager:   0% 38/keystore2: 0% user + 0% kernel / faults: 83 minor
-12-23 08:19:43.287    38 10183 I keystore2: keystore2::watchdog: Watchdog thread idle -> te
