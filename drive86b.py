@@ -61,12 +61,21 @@ if dev:
     say("  top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 60, "i3")[:200])
     u = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, "i4")
     say("  文字1: " + " | ".join(re.findall(r'text="([^"]+)"', u))[:400])
+
+    # Play Store 的「Updating Google apps」把 TFSplash 顶走 → 踢掉它再拉一次
+    say("  force-stop: " + sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, "i4b")[:80])
+    time.sleep(3)
+    say("  am2: " + sh_cmd(ADB + ["shell", f"am start -n {PKG}/.call.activities.TFSplash"], 60, "i4c")[:200])
     time.sleep(15)
-    u2 = sh_cmd(ADB + ["shell", "cat /sdcard/u.xml"], 30, "i5")
+    say("  top2: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 60, "i4d")[:200])
+    u2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u.xml && cat /sdcard/u.xml"], 60, "i5")
     say("  文字2: " + " | ".join(re.findall(r'text="([^"]+)"', u2))[:400])
+
+    say("  magisk logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'zygisk|magisk' | tail -12"], 60, "m1")[:600])
+
     lc = sh_cmd(ADB + ["logcat", "-d"], 80, "i6")
-    lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|Finsky|PlayCore|zygisk", l, re.I)]
-    say("\n".join(lines[-80:])[:4000])
+    lines = [l for l in lc.splitlines() if re.search(r"ntegrity|pairip|PlayCore|zygisk|Accessibility", l, re.I)]
+    say("\n".join(lines[-60:])[:3000])
 else:
     say("  设备没回来 (dev False)")
 
