@@ -143,7 +143,7 @@ if dev:
         say("  ui2: " + " | ".join(re.findall(r'text="([^"]+)"', u2))[:1200])
     say("  spic logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'integrity|playintegritychecker' | tail -20"], 60, "s6")[:1200])
     say("  tricky log: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'tricky|TrickyStore' | tail -25"], 60, "s7")[:1500])
-    sh_cmd(ADB + ["shell", "input swipe 540 1800 540 600 300"], 30, "s8")
+    sh_cmd(ADB + ["shell", "input swipe 360 1100 360 400 300"], 30, "s8")
     time.sleep(2)
     u3 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/u3.xml && cat /sdcard/u3.xml"], 60, "s9")
     say("  ui3: " + " | ".join(re.findall(r'text="([^"]+)"', u3))[:1200])
@@ -211,7 +211,7 @@ if dev:
     x4 = ui_dump("m4")
     say("  ui4: " + " | ".join(ui_texts(x4))[:900])
     for k in range(1, 4):
-        sh_cmd(ADB + ["shell", "input swipe 540 1700 540 500 300"], 30, "sw")
+        sh_cmd(ADB + ["shell", "input swipe 360 1100 360 400 300"], 30, "sw")
         time.sleep(2)
         xk = ui_dump("m4_%d" % k)
         say("  ui4_%d: " % k + " | ".join(ui_texts(xk))[:900])
