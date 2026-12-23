@@ -51,6 +51,11 @@ if dev:
     say("  fp: " + sh_cmd(ADB + ["shell", "getprop ro.build.fingerprint"], 30, "v3")[:150])
     say("  brand: " + sh_cmd(ADB + ["shell", "getprop ro.product.brand"], 30, "v4")[:80])
     say("  zygisk log: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'zygisk|playintegrity' | tail -5"], 60, "v5")[:300])
+    say("  diag props: " + sh_cmd(ADB + ["shell", "getprop ro.debuggable; getprop ro.secure; getprop ro.build.type; getprop ro.boot.verifiedbootstate"], 30, "d1")[:200])
+    say("  diag ps: " + sh_cmd(ADB + ["shell", "ps -A | grep -iE 'zygisk|magisk'"], 30, "d2")[:300])
+    say("  diag pif dir: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/playintegrityfix"], 30, "d3")[:300])
+    say("  diag zygote maps: " + sh_cmd(ADB + ["shell", "cat /proc/$(pidof zygote64)/maps | grep -iE 'zygisk|magisk' | head -5"], 30, "d4")[:300])
+    say("  diag logcat: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'pif|playintegrity|integrityfix' | tail -20"], 60, "d5")[:800])
 
     say("=== 86b.3 TextFree ===")
     say("  install: " + sh_cmd(ADB + ["install-multiple", "-i", "com.android.vending", "-r", "-d",
