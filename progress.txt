@@ -134,3 +134,7 @@ Failed to write while dumping service package: Broken pipe
   gms[3]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe
 === 86b.3 TextFree ===
+  install: Success
+  vending enable: Package com.android.vending new state: enabled
+  --- try 1: force-stop vending ---
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
