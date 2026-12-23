@@ -181,3 +181,16 @@ Success
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About
   btn: (386, 634)
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About
+  spic logcat: 12-23 13:05:26.324  6296  6338 W ziparchive: Unable to open '/data/app/~~-7Sm4o3l7UOlojO0H75VCw==/com.henrikherzig.playintegritychecker-tkWH9v7xdhrs3HqIvO3LVg==/base.dm': No such file or directory
+12-23 13:05:26.324  6296  6338 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +829ms
+12-23 13:05:26.751  6296  9068 D CoreBackPreview: Window{e2dd727 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-23 13:05:26.751  6296  9697 W InputManager-JNI: Input channel object 'e2dd727 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-23 13:05:31.586 12365 12445 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-23 13:05:37.643 12365 12441 I PlayCore: UID: [10096]  PID: [12365] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=ZnZwZWV6WGpwenAxQldtNmlmT2F1QVM0VkllV05GMFpuek5CNFozSnV1cVlXTFZ4QUI=
+12-23 13:05:37.644 12365 12477 I PlayCore: UID: [10096]  PID: [12365] IntegrityService : Initiate binding to the service.
+12-23 13:05:37.664 10669 10669 D BoundBrokerSvc: onBind: Intent { act=co
+  tricky log: 
+  ui3: SPIC | Simple Play Integrity Checker | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | App licensing verdict | UNEVALUATED | Request Details | Nonce | fvpeezXjpzp1BWm6ifOauAS4VIeWNF0ZnzNB4Z3JuuqYWLVxAB | Request Package Name | com.henrikherzig.playintegritychecker | Timestamp | December 23, 2026 at 1:05:37 PM GMT | Raw JSON | Play Integ. | SafetyNet | Settings | About
+--- 86b.4b target 去 ! 再测 ---
+  tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker
