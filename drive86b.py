@@ -4,6 +4,24 @@ import subprocess, os, time, re
 
 SERIAL = os.environ.get("SERIAL", "127.0.0.1:5555")
 ADB = ["adb", "-s", SERIAL]
+
+def ui_dump(tag):
+    return sh_cmd(ADB + ["shell", f"uiautomator dump /sdcard/ui_{tag}.xml && cat /sdcard/ui_{tag}.xml"], 60, f"ud_{tag}")
+
+def ui_texts(x):
+    return [t for t in re.findall(r'text="([^"]+)"', x) if t.strip()]
+
+def ui_tap(x, needle):
+    for m in re.finditer(r'<node[^>]*>', x):
+        n = m.group(0)
+        if needle in n:
+            b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+            if b:
+                cx = (int(b.group(1)) + int(b.group(3))) // 2
+                cy = (int(b.group(2)) + int(b.group(4))) // 2
+                sh_cmd(ADB + ["shell", f"input tap {cx} {cy}"], 30, "tap")
+                return (cx, cy)
+    return None
 PKG = "com.pinger.textfree"
 LOG = open("/tmp/drive_log.txt", "a")
 
@@ -153,6 +171,15 @@ if dev:
     time.sleep(3)
     k2 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/ka2.xml && cat /sdcard/ka2.xml"], 60, "ka5")
     say("  ka ui2: " + " | ".join(re.findall(r'text="([^"]+)"', k2))[:900])
+
+
+    say("=== 86b.7 LSPosed Manager ===")
+    say("  pkgs: " + sh_cmd(ADB + ["shell", "pm list packages | grep -i lsp"], 30, "m0")[:200])
+    say("  install mgr: " + sh_cmd(ADB + ["shell", "pm install -r /data/adb/modules/zygisk_lsposed/manager.apk"], 120, "m1")[-200:])
+    say("  start: " + sh_cmd(ADB + ["shell", "monkey -p org.lsposed.manager -c android.intent.category.LAUNCHER 1"], 60, "m2")[-200:])
+    time.sleep(8)
+    x1 = ui_dump("m1")
+    say("  ui: " + " | ".join(ui_texts(x1))[:900])
 
     say("=== 86b.6 lspctl ===")
     say("  ls lsp: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/zygisk_lsposed"], 30, "lc0")[:300])
