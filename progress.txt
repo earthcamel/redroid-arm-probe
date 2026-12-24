@@ -134,3 +134,29 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/ta.apk: 1 file pushed, 0 skipped. 274.1 MB/s (64210198 bytes in 0.223s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 09:33:21.835  7664  7664 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-24 09:33:21.835  7664  7664 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-24 09:33:24.304  7664  7664 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-24 09:33:24.304  7664  7664 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-24 09:33:25.566  9680  9721 I Finsky  : [48] Component class com.google.android.finsky.wearsupport.WearSupportService disabled via PackageManager.
+12-24 09:33:25.566  9680  9721 I Finsky  : [48] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-24 09:33:30.955  7664  9622 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 09:33:30.955  7664  9622 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 09:33:30.955  7664  9622 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 09:33:31.063  7664  8458 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 09:33:31.063  7664  8458 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 09:33:31.063  7664  8458 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 09:33:31.106  7664  8458 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 09:33:31.106  7664  8458 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 09:33:31.106  7664  845  @96s
+  inst ps: root           198     1 10939956  7380 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
