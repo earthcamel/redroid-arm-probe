@@ -134,3 +134,26 @@ Failed to write while dumping service package: Broken pipe  @4s
 Failed to write while dumping service package: Broken pipe  @4s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 718.8 MB/s (29722834 bytes in 0.039s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 13:09:41.614  9367  9427 W Finsky  : [43] PSR is not cached, using PackageManager instead.
+12-24 13:09:42.028  8607  9574 I ModuleSetResolution: Computing pending module set with APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [TfliteDynamiteDynamite.integ:264010405100400], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measurementdynamite:264934190000]]
+12-24 13:09:42.029  8607  9574 I ModuleSetResolution: Pending container module APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400]]
+12-24 13:09:42.029  8607  9574 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 13:09:42.043  8607  9574 I ChimeraCfgMgr: APKs changed, regenerating config
+12-24 13:09:42.321  7733  7733 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-24 13:09:42.321  7733  7733 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-24 13:09:48.479  9367  9431 I Finsky  : [47] Component class com.google.android.finsky.wearsupport.WearSupportService disabled via PackageManager.
+12-24 13:09:48.479  9367  9431 I Finsky  : [47] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-24 13:09:54.734  7733  8180 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 13:09:54.734  7733  8180 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 13:09:54.734  7733  8180 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManager  @95s
+  inst ps: root           196     1 11058740  7716 binder_wait_for_work 0 S installd  @95s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @95s
+  vending enable: Package com.android.vending new state: enabled  @95s
+  --- try 1: force-stop vending ---  @97s
