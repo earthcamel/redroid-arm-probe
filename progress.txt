@@ -134,3 +134,21 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 710.6 MB/s (29722834 bytes in 0.040s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 23:32:35.701 10188 10316 I ModuleSetResolution: Computing pending module set with APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [TfliteDynamiteDynamite.integ:264010405100400], [VisionOcr.optional:264934100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measurementdynamite:264934190000]]
+12-24 23:32:35.703 10188 10316 I ModuleSetResolution: Pending container module APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [VisionOcr.optional:264934100000]]
+12-24 23:32:35.703 10188 10316 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 23:32:35.729 10188 10300 I ModuleSetResolution: Computing pending module set with APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [TfliteDynamiteDynamite.integ:264010405100400], [VisionOcr.optional:264934100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measurementdynamite:264934190000]]
+12-24 23:32:35.734 10188 10300 I ModuleSetResolution: Pending container module APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [VisionOcr.optional:264934100000]]
+12-24 23:32:35.734 10188 10300 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 23:32:39.216  8221  8221 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$ge  @95s
+  inst ps: root           196     1 10983960  7236 binder_wait_for_work 0 S installd  @95s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @95s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
