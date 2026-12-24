@@ -362,3 +362,25 @@ zn_modules.txt
 zygisk  @344s
   ps lsp: root          7602  7596 14026236 166464 ep_poll            0 S lspd
 u0_a98       12599  7722 15330816 279484 ep_poll            0 S org.lsposed.manager  @344s
+  help: Usage: lspctl [-hV] [--json] COMMAND
+Interactively debug LSPosed modules from a computer. Enable developer mode for full function.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  status      Show LSPosed daemon status.
+  stop        Stop the LSPosed daemon.
+  module      Inspect or change Xposed modules.
+  scope       Inspect or change Xposed module scopes.
+  hook-debug  Inspect, configure, or dump hook debugging information.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.  @345s
+  @345s
+=== 86b done ===  @345s
+=== 86b.12 scope fix + restart lspd + Talkatone ===  @345s
+  pkg: io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix  @345s
+  scope now: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.enflick.android.TextNow', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.  @345s
+  push: /tmp/mc3.db: 1 file pushed, 0 skipped. 354.1 MB/s (61440 bytes in 0.000s)  @345s
+  stop: LSPosed daemon stopped  @346s
