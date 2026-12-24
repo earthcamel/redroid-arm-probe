@@ -390,3 +390,4 @@ Do not build apps or unattended integrations against it.  @346s
   stop: LSPosed daemon stopped  @347s
   framework stop/start ...  @414s
   sysui up at 3: 14204  @428s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.talkatone.android/com.talkatone.vedroid.Loading  @441s
