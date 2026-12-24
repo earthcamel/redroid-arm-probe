@@ -133,3 +133,26 @@ drwxrwxrwx 2 root root 4096 2026-12-24 08:38 key_db
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/ta.apk: 1 file pushed, 0 skipped. 265.2 MB/s (64206102 bytes in 0.231s)  @96s
+  verifier: 0,0  @96s
+  install: Success  @96s
+  inst logcat: 12-24 08:40:33.309  9625  9842 I GmsDebugLogger: [56] VisionOcr.optional_264934100000_2.apk
+12-24 08:40:33.341  9625  9686 I GmsDebugLogger: [56] MlkitOcrCommon.optional_264934100400_2.apk
+12-24 08:40:33.352 10031 10283 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/arm64:/system/product/app/webview/webview.apk!/lib/arm64-v8a:/product/lib64:/system/product/lib64
+12-24 08:40:33.366  9625  9713 I GmsDebugLogger: [56] TfliteDynamiteDynamite.integ_264010405100400_2.apk
+12-24 08:40:33.564  9625  9842 I ModuleSetResolution: Computing pending module set with APKs: [[VisionOcr.optional:264934100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measurementdynamite:264934190000]]
+12-24 08:40:33.566  9625  9842 I ModuleSetResolution: Pending container module APKs: []
+12-24 08:40:33.566  9625  9842 I ModuleSetResolution: Pending non-container module APKs: []
+12-24 08:40:33.764  9625  9686 I ModuleSetResolution: Computing pending module set with APKs: [[MlkitOcrCommon.optional:264934100400], [VisionOcr.optional:264934100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measurementdynamite:264934190000]]
+12-24 08:40:33.766  9625  9686 I ModuleSetResolution: Pending container module APKs: []
+12-24 08:40:33.766  9625  9686 I ModuleSetResolution: Pending non-container module APKs: []
+12-24 08:40:33.952  9625  9713 I ModuleSetResolution: Computing pending module set with APKs: [[MlkitOcrCommon.optional:264934100400], [TfliteDynamiteDynamite.integ:264010405100400], [VisionOcr.optional:264934100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measureme  @96s
+  inst ps: root           196     1 10937908  7432 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   97G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
+  am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @101s
