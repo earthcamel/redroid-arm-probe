@@ -251,3 +251,18 @@ Commands:
 This CLI is intended for humans and AI agents debugging modules through ADB.
 It is not a stable control protocol. Everything may change without notice.
 Do not build apps or unattended integrations against it.  @315s
+  modhelp: Usage: lspctl module [-hV] [--json] COMMAND
+Inspect or change Xposed modules.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  list         List installed Xposed modules.
+  show         Show details for an Xposed module.
+  enable       Enable an Xposed module for one user.
+  disable      Disable an Xposed module for one user.
+  disable-all  Disable all Xposed modules for one or all users.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.  @316s
