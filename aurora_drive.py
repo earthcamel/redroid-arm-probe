@@ -77,13 +77,22 @@ def main():
         tap(tgt['cx'], tgt['cy'])
         time.sleep(5)
 
-    # login chooser: tap Anonymous (no Google account)
-    x = dump("l0"); ns = show("l0", x)
-    for n in ns:
-        if n['text'] == 'Anonymous' or n['desc'] == 'Anonymous':
-            print('tap Anonymous', n['cx'], n['cy'], flush=True)
-            tap(n['cx'], n['cy']); time.sleep(12)
+    # login chooser: tap Anonymous (no Google account); retry if token dispenser says Access denied
+    for attempt in range(1, 6):
+        tag = f"l{attempt}"
+        x = dump(tag); ns = show(tag, x)
+        blob = ' '.join([n['text'] for n in ns])
+        if 'Access denied' in blob:
+            print('access denied (attempt %d), wait 30s' % attempt, flush=True)
+            time.sleep(30)
+        anon = None
+        for n in ns:
+            if n['text'] == 'Anonymous' or n['desc'] == 'Anonymous':
+                anon = n; break
+        if anon is None:
             break
+        print('tap Anonymous', anon['cx'], anon['cy'], flush=True)
+        tap(anon['cx'], anon['cy']); time.sleep(12)
 
     # main screen: try tap search field
     x = dump("s0"); ns = show("s0", x)
