@@ -436,3 +436,23 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 12-24 13:00:56.290 16848 16848 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
 12-24 13:00:57.304 16848 16848 D AndroidRuntime: Shutting down VM  @451s
   tflic:   @452s
+  top2b: topResumedActivity=ActivityRecord{57f574c u0 com.pinger.textfree/.call.activities.TfWelcome} t15}  @458s
+  ui_tf_mid: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @460s
+  lspdmod: ----part 1 start----
+[ 2026-12-24T13:00:27.296     1000: 14311: 14311 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,37e7-1a2a8237b20-2-1,0,1] [PairIPFix] Module loaded for package: com.android.settings
+[ 2026-12-24T13:00:27.297     1000: 14311: 14311 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,37e7-1a2a8237b20-2-2,0,1] [PairIPFix] App with package name com.android.settings does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-24T13:00:33.365    10095: 16002: 16002 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3e82-1a2a82392d5-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+[ 2026-12-24T13:00:33.369    10095: 16002: 16002 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3e82-1a2a82392d5-2-2,0,1] [PairIPFix] App with package name com.pinger.textfree does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-24T13:00:33.408    10095: 16002: 16065 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3e82-1a2a82392d5-1f-3,0,1] [PairIPFix] Module loaded for package: com.googl  @460s
+  lspdverb: [ 2026-12-24T13:00:37.533     1002: 16448: 16448 F/DEBUG           ]       #07 pc 00000000002451ac  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::Reset(bluetooth::hci::CommandView)+468) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T13:00:37.533     1002: 16448: 16448 F/DEBUG           ]       #08 pc 0000000000244ee0  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1, std::__1::allocator<rootcanal::DualModeController::DualModeController(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, unsigned short)::$_1>, void (bluetooth::hci::CommandView)>::operator()(bluetooth::hci::CommandView&&)+528) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T13:00:37.533     1002: 16448: 16448 F/DEBUG           ]       #09 pc 000000000024dd0c  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::HandleCommand(std::__1::shared_ptr<std::__1::vector<unsigned char, std::__1::allocator<unsigned char> > >)+1720) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T13:00:37.533     1002: 16448: 16448 F/DEBUG           ]       #10 pc 00000000000e4194  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (std::__1::__function::__func<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12, std::__1::allocator<android::hardware::bluetooth::V1_1::sim::BluetoothHci::sendHciCommand(android::hardware::hidl_vec<unsigned char> const&)::$_12>, void ()>::operator()()+388) (BuildId: 8833264  @460s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @461s
+=== ASSERT ===  @461s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @462s
+  check connected=True enabled=True  @462s
+  db state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1)]  @462s
+  db scope: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.android.settings', 0)]  @462s
+  flags: srv=True en=True db=True  @462s
+=== ASSERT PASS ===  @462s
