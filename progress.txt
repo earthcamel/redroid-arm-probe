@@ -407,3 +407,66 @@ Do not build apps or unattended integrations against it.  @341s
   top2a: topResumedActivity=ActivityRecord{c89e68a u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}
   ResumedActivity: ActivityRecord{c89e68a u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @439s
   ui_tf_early: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @441s
+  plog2: 12-24 04:04:52.781 16682 16682 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~sYXy4V9F_tELPzr07VNOSQ==/com.talkatone.android-JYAbqJQvqDqDQmGEWd473w==/lib/arm64/libpairipcore.so  @441s
+  tfps:   @441s
+  tfstack: * Task{4af46bf #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{a7c562c #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        rootOfTask=true task=Task{a7c562c #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{207f1b7 #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{50d079a #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{27f7242 #4 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+  topDisplayFocusedRootTask=Task{4af46bf #1 type=home}
+      mPreferredTopFocusableRootTask=Task{4af46bf #1 type=home}
+     @441s
+  atl: 12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleTransaction(IApplicationThread.java:1900)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at android.app.servertransaction.ClientTransaction.schedule(ClientTransaction.java:136)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:47)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:69)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.schedulePauseActivity(TaskFragment.java:1725)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.startPausing(TaskFragment.java:1664)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.finishIfPossible(ActivityRecord.java:3520)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.finishIfPossible(ActivityRecord.java:3410)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.Task.finishTopCrashedActivityLocked(Task.java:5318)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.RootWindowContainer.lambda$finishTopCrashedActivities$17(RootWindowContainer.java:2236)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.RootWindowContainer.$r8$lambda$tU3uq54E6s47P2cFrn4v86Si-94(Unknown Source:0)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda44.accept(Unknown Source:10)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.Task.forAllTasks(Task.java:3176)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:04:52.912 13727 16685 W ActivityTaskManager: 	at com.android.server.wm.WindowCon  @441s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: com.talkatone.android
+    Historical Process Exit for uid=10095
+        ApplicationExitInfo #0:
+          timestamp=2026-12-24 04:04:52.787 pid=16657 realUid=10095 packageUid=10095 definingUid=10095 user=0
+          process=com.talkatone.android reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null  @441s
+  tflog: 12-24 04:04:52.508 13727 14308 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.talkatone.android/com.talkatone.vedroid.Loading} from uid 0
+12-24 04:04:52.514 14376 14568 W ShellStartingWindow: android.content.res.Resources$NotFoundException: Drawable com.talkatone.android:drawable/bg_main_screen_preview with resource ID #0x7f0800ac
+12-24 04:04:52.516 13727 14308 D CoreBackPreview: Window{a5ec900 u0 Splash Screen com.talkatone.android}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@267752c, mPriority=0}
+12-24 04:04:52.522 13727 13778 I ActivityManager: Start proc 16657:com.talkatone.android/u0a95 for next-top-activity {com.talkatone.android/com.talkatone.vedroid.Loading}
+12-24 04:04:52.603 16657 16657 W ziparchive: Unable to open '/data/app/~~sYXy4V9F_tELPzr07VNOSQ==/com.talkatone.android-JYAbqJQvqDqDQmGEWd473w==/base.dm': No such file or directory
+12-24 04:04:52.603 16657 16657 W ziparchive: Unable to open '/data/app/~~sYXy4V9F_tELPzr07VNOSQ==/com.talkatone.android-JYAbqJQvqDqDQmGEWd473w==/base.dm': No such file or directory
+12-24 04:04:52.685 16657 16657 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0xb400e72ab4ece000 in tid 16657 (lkatone.android), pid 16657 (lkatone.android)
+12-24 04:04:52.781 16682 16682 F DEBUG   : Cmdline: com.talkatone.android
+12-24 04:04:52.781 16682 16682 F DEBUG   : pid: 16657, tid: 16657, name: lkatone.android  >>> com.talkatone.android <<<
+12-24 04:04:52.781 16682 16682 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~sYXy4V9F_tELPzr07VNOSQ==/com.talkatone.android-JYAbqJQvqDqDQmGEWd473w==/lib/arm64/libpairipcore.so
+12-24 04:04:52.787 13727 16685 W ActivityTaskManager:   Force finishing activity com.talkatone.android/com.talkatone.vedroid.Load  @441s
+  tflic: 12-24 04:04:52.781 16682 16682 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~sYXy4V9F_tELPzr07VNOSQ==/com.talkatone.android-JYAbqJQvqDqDQmGEWd473w==/lib/arm64/libpairipcore.so  @441s
+  top2b: topResumedActivity=ActivityRecord{c89e68a u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @447s
+  ui_tf_mid: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @450s
+  lspdmod: ----part 1 start----  @450s
+  lspdverb: [ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]     x20 0000000000004075  x21 00000000ffffffff  x22 0000feaecf6b8010  x23 0000feaecf9195e0
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]     x24 0000c8f42b4d3618  x25 0000c8f42b4d38d0  x26 0000feac382fe000  x27 0000c8f42b4d3890
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]     x28 0000000000000000  x29 0000feac382fd480
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]     lr  0000feaecc90a968  sp  0000feac382fd3e0  pc  0000feaecc90a994  pst 0000000000001000
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ] backtrace:
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]       #03 pc 0000000000045550  /apex/com.android.runtime/bin/linker64 (__dl__ZN15CFIShadowWriter7CfiFailEmPvS0_S0_+136) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+[ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]       #04 pc 00000000000379bc  /apex/com.android.runtime/bin/linker64 (__loader_cfi_fail+68) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
+[ 2026-12-24T04:04:45.648     1002:   @450s
