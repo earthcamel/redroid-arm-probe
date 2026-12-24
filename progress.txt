@@ -470,3 +470,11 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
 [ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]       #03 pc 0000000000045550  /apex/com.android.runtime/bin/linker64 (__dl__ZN15CFIShadowWriter7CfiFailEmPvS0_S0_+136) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
 [ 2026-12-24T04:04:45.648     1002: 16505: 16505 F/DEBUG           ]       #04 pc 00000000000379bc  /apex/com.android.runtime/bin/linker64 (__loader_cfi_fail+68) (BuildId: 1d94c6be42c8226f62b5cd3de520f0f9)
 [ 2026-12-24T04:04:45.648     1002:   @450s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @451s
+=== ASSERT ===  @451s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @452s
+  check connected=True enabled=True  @452s
+  db state: [('io.github.ahmedmani.pairipfix', 0, 1)]  @452s
+  db scope: [('io.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.pairipfix', 'com.talkatone.android', 0)]  @452s
+  flags: srv=True en=True db=True  @452s
+=== ASSERT PASS ===  @452s
