@@ -176,3 +176,15 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @161s
   --- try 6: force-stop vending ---  @161s
   am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @163s
+  top: topResumedActivity=ActivityRecord{b482504 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t6}  @171s
+  文字: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @173s
+  magisk logcat: 12-24 09:16:50.836    77    77 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-24 09:16:50.836    77    77 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-24 09:16:50.910    82    82 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 82 (magiskpolicy), pid 82 (magiskpolicy)
+12-24 09:16:50.928    85    85 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
+12-24 09:16:50.928    85    85 F   @173s
+=== 86b.3b boot props ===  @173s
+  bp0:   @173s
+  bc: 1  @173s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @173s
