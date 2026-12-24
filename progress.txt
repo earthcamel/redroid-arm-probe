@@ -303,3 +303,5 @@ Do not build apps or unattended integrations against it.  @314s
   sad: developer commands are only allowed from an ADB root shell  @315s
   slist: developer commands are only allowed from an ADB root shell  @315s
   am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @317s
+  top: topResumedActivity=ActivityRecord{ad7002f u0 org.lsposed.manager/.ui.activity.MainActivity} t16}  @327s
+  ui: Module repository CDN | Default | Backup and restore | Backup | Backup module list and scope lists. | Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Prevent entering Safe Mode when system components keep stopping | Settings | 2.2.3 (7982) | Overview | 1 | Modules | Repository | Settings  @329s
