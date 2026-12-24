@@ -414,3 +414,4 @@ Do not build apps or unattended integrations against it.  @432s
   stop: LSPosed daemon stopped  @433s
   framework stop/start ...  @500s
   sysui up at 3: 13362  @513s
+  resolve tf: No activity found  @527s
