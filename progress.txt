@@ -296,3 +296,4 @@ Do not build apps or unattended integrations against it.  @312s
   men: developer commands are only allowed from an ADB root shell  @313s
   sad: developer commands are only allowed from an ADB root shell  @313s
   slist: developer commands are only allowed from an ADB root shell  @313s
+  am: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @315s
