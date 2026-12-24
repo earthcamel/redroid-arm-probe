@@ -458,6 +458,27 @@ try:
         say("  tfpa_nodes: " + " ~~ ".join(summ7)[:1800])
     except Exception as e:
         say("  tfpa err: " + str(e)[:200])
+    # --- patch_lsp43: enter area code 212 + continue ---
+    try:
+        say("  tfac: tap " + str(ui_tap(u7, "et_code_area")))
+        time.sleep(1)
+        sh_cmd(ADB + ["shell", "input text 212"], 30, "z12ac1")
+        time.sleep(1)
+        say("  tfac2: tap " + str(ui_tap(u7, "continue_btn")))
+        time.sleep(5)
+        u8 = ui_dump("z12ac")
+        say("  tfac_texts: " + " | ".join(ui_texts(u8))[:800])
+        say("  tfac_top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11h")[:200])
+        nodes8 = re.findall(r'<node[^>]*>', u8)
+        summ8 = []
+        for n in nodes8[:80]:
+            t = re.search(r'text="([^"]*)"', n)
+            r = re.search(r'resource-id="([^"]*)"', n)
+            b = re.search(r'bounds="([^"]*)"', n)
+            summ8.append((t.group(1) if t else '') + '|' + (r.group(1) if r else '') + '|' + (b.group(1) if b else ''))
+        say("  tfac_nodes: " + " ~~ ".join(summ8)[:1800])
+    except Exception as e:
+        say("  tfac err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
