@@ -305,3 +305,36 @@ Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does
   ls mod: /data/adb/modules/zygisk_lsposed: total 12192 drwxr-xr-x 6 root root     4096 2026-12-24 00:24 . drwxr-xr-x 5 root root     4096 2026-12-24 00:24 .. -rw-r--r-- 1 root root      265 2026-12-24 00:24 action.sh drwxr-xr-x 2 root shell    4096 2026-12-24 00:24 bin -rwxr--r-- 1 root root     1529 2026-12-24 00:24 daemon -rw-r--r-- 1 root root  4579369 2026-12-24 00:24 daemon.apk -rw-r--r-- 1 root root       61 2026-12-24 00:24 emulated-soft-reboot.sh -rw-r--r-- 1 root root   243660 2026-12-24 00:24 framework.dex -rw-r--r-- 1 root root    15267 2026-12-24 00:24 launcher.png drwxr-xr-x 2 root root     4096 2026-12-24 00:24 lib -rwxr-xr-x 1 root root      353 2026-12-24 00:24 lspctl -rwxr--r-- 1 roo  @929s
   st: LSPosed 2.2.3 (7982) API: 102 Developer mode: yes Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @930s
   str:   @930s
+  ldlog: 12-24 00:40:56.716 12576 12576 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9f6a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 720, 188); packageName: org.lsposed.manager; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-24 00:40:56.716 12576 12576 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9fc7; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(286, 56 - 433, 152); package  @931s
+  cat lspctl: #!/system/bin/sh |  | script=$(realpath "$0") | dir=${script%/*} |  | if [ -z "$BOOTCLASSPATH" ]; then |   echo "lspctl: Android runtime environment is unavailable; use su instead of tsu" >&2 |   exit 1 | fi |  | exec /system/bin/app_process \ |   -Djava.class.path="$dir/daemon.apk" \ |   -Xnoimage-dex2oat \ |   /system/bin --nice-name=lspctl org.lsposed.lspd.cli.CliMain "$@"  @931s
+  dstr:   @931s
+  dbg: developer commands are only allowed from an ADB root shell | 12-24 00:41:49.731 13002 13002 D AndroidRuntime: Calling main entry org.lsposed.lspd.cli.CliMain | 12-24 00:41:49.769  5855  5881 E LSPosed-CliOriginVerifier: no su process found  @931s
+=== 86b.11 lspd db inspect ===  @931s
+  pull: /data/adb/lspd/config/modules_config.db: 1 file pulled, 0 skipped. 109.6 MB/s (61440 bytes in 0.001s)  @931s
+  schema: ('table', 'android_metadata', 'CREATE TABLE android_metadata (locale TEXT)')  @931s
+  schema: ('table', 'modules', 'CREATE TABLE modules (module_pkg_name text PRIMARY KEY NOT NULL,apk_path text)')  @931s
+  schema: ('index', 'sqlite_autoindex_modules_1', None)  @931s
+  schema: ('table', 'modules_state', 'CREATE TABLE modules_state(module_pkg_name text NOT NULL, user_id integer NOT NULL, enabled BOOLEAN DEFAULT 0,scope_request_blocked BOOLEAN DEFAULT 0,CHECK (enabled IN (0, 1)),CHECK (scope_request_blocked IN (0, 1)),PRIMARY KEY (module_pkg_name, user_id),CONSTRAINT modules_state_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @931s
+  schema: ('index', 'sqlite_autoindex_modules_state_1', None)  @931s
+  schema: ('table', 'scope', 'CREATE TABLE scope (module_pkg_name text NOT NULL,app_pkg_name text NOT NULL,user_id integer NOT NULL,PRIMARY KEY (module_pkg_name, app_pkg_name, user_id),CONSTRAINT scope_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @931s
+  schema: ('index', 'sqlite_autoindex_scope_1', None)  @931s
+  schema: ('table', 'module_configs', 'CREATE TABLE module_configs (module_pkg_name text NOT NULL,user_id integer NOT NULL,group_name text NOT NULL,key_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (module_pkg_name, user_id, group_name, key_name),CONSTRAINT config_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @931s
+  schema: ('index', 'sqlite_autoindex_module_configs_1', None)  @931s
+  schema: ('table', 'app_configs', 'CREATE TABLE app_configs (app_pkg_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (app_pkg_name))')  @931s
+  schema: ('index', 'sqlite_autoindex_app_configs_1', None)  @931s
+  schema: ('table', 'lspd_configs', 'CREATE TABLE lspd_configs (key_name text NOT NULL PRIMARY KEY,data blob NOT NULL)')  @931s
+  schema: ('index', 'sqlite_autoindex_lspd_configs_1', None)  @931s
+  rows android_metadata: [('en_US',)]  @931s
+  rows modules: [('io.github.ahmedmani.pairipfix', '/data/app/~~vN1c_D8mjUReO1-iaL9ZBw==/io.github.ahmedmani.pairipfix-KH7RJcBVp9IxBZR4J85aUA==/base.apk')]  @931s
+  rows modules_state: [('io.github.ahmedmani.pairipfix', 0, 1, 0)]  @931s
+  rows scope: []  @931s
+  rows module_configs: []  @931s
+  rows app_configs: []  @931s
+  rows lspd_configs: [('misc_path', b'\xac\xed\x00\x05t\x008/data/misc/apexdata/5738832d-0b3f-44d9-8ab6-ca625486bc40'), ('enable_developer_mode', b'\xac\xed\x00\x05sr\x00\x11java.lang.Boolean\xcd r\x80\xd5\x9c\xfa\xee\x02\x00\x01Z\x00\x05valuexp\x01')]  @931s
+=== 86b.8 lspd files ===  @931s
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-24T00:24:52.138077.log props.txt verbose_2026-12-24T00:24:52.133714.log  /data/adb/lspd/log.old: kmsg.log modules_2026-12-24T00:24:45.260133.log props.txt verbose_2026-12-24T00:24:45.259848.log  @931s
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json  @931s
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>  @931s
