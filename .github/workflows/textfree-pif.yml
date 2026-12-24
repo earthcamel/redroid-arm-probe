@@ -217,34 +217,7 @@ jobs:
           timeout 120 adb -s $S shell pm install -r /data/local/tmp/aurora.apk
           timeout 30 adb -s $S shell appops set com.aurora.store REQUEST_INSTALL_PACKAGES allow
           timeout 30 adb -s $S shell appops set com.aurora.store MANAGE_EXTERNAL_STORAGE allow
-          timeout 30 adb -s $S shell appops get com.aurora.store | head -20
-          timeout 30 adb -s $S shell am start -n com.aurora.store/com.aurora.store.MainActivity
-          sleep 12
-          echo "---- top ----"
-          timeout 30 adb -s $S shell dumpsys activity activities | grep -E "topResumedActivity" | head -3
-          timeout 40 adb -s $S shell uiautomator dump /sdcard/au1.xml >/dev/null 2>&1
-          timeout 40 adb -s $S pull /sdcard/au1.xml /tmp/au1.xml >/dev/null 2>&1
-          echo "---- au1 ui ----"
-          python3 - <<'PY'
-          import re
-          try:
-              x=open('/tmp/au1.xml',encoding='utf-8',errors='ignore').read()
-          except Exception as e:
-              print('no xml', e); raise SystemExit
-          for m in re.finditer(r'<node[^>]*>', x):
-              n=m.group(0)
-              t=re.search(r'text="([^"]*)"', n); d=re.search(r'content-desc="([^"]*)"', n)
-              b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
-              cl=('clickable="true"' in n)
-              if (t and t.group(1)) or (d and d.group(1)) or cl:
-                  cx=cy=None
-                  if b: cx=(int(b.group(1))+int(b.group(3)))//2; cy=(int(b.group(2))+int(b.group(4)))//2
-                  t1 = t.group(1) if t else ''
-                  d1 = d.group(1) if d else ''
-                  print("  text=%r desc=%r click=%s at=%s" % (t1, d1, cl, (cx,cy)))
-          PY
-          echo "---- aulog ----"
-          timeout 40 adb -s $S shell logcat -d | grep -iE "aurora" | tail -15
+          timeout 300 python3 -u aurora_drive.py
           exit 0
 
       - name: 上传
