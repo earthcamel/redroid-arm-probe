@@ -134,3 +134,24 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/ta.apk: 1 file pushed, 0 skipped. 273.7 MB/s (64210198 bytes in 0.224s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 03:30:08.354 10991 11020 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 03:30:08.871 10991 11064 I ModuleSetResolution: Computing pending module set with APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [TfliteDynamiteDynamite.integ:264010405100400], [VisionOcr.optional:264934100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measurementdynamite:264934190000]]
+12-24 03:30:08.878 10991 11064 I ModuleSetResolution: Pending container module APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [VisionOcr.optional:264934100000]]
+12-24 03:30:08.878 10991 11064 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 03:30:08.895 10991 11064 I ChimeraCfgMgr: APKs changed, regenerating config
+12-24 03:30:09.248  7898  7898 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-24 03:30:09.248  7898  7898 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-24 03:30:10.650  9940  9996 I Finsky  : [42] Component class com.google.android.finsky.wearsupport.WearSupportService disabled via PackageManager.
+12-24 03:30:10.651  9940  9996 I Finsky  : [42] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-24 03:30:15.123  7898 10843 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 03:30:15.123  7898 10843 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12  @96s
+  inst ps: root           197     1 10991156  7148 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @96s
