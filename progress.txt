@@ -392,3 +392,30 @@ Do not build apps or unattended integrations against it.  @942s
   framework stop/start ...  @1010s
   sysui up at 3: 13826  @1023s
   resolve tf: No activity found  @1036s
+  am tf: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
+Error type 3
+Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.  @1037s
+  top2a: topResumedActivity=ActivityRecord{d7ae4c1 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t12}
+  ResumedActivity: ActivityRecord{d7ae4c1 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t12}  @1039s
+  ui_tf_early: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @1041s
+  plog2:   @1041s
+  tfps:   @1041s
+  tfstack: * Task{9eba959 #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{dedd5cb #12 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        rootOfTask=true task=Task{dedd5cb #12 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{7931f32 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{85bee39 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{fd1b483 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+  topDisplayFocusedRootTask=Task{9eba959 #1 type=home}
+      mPreferredTopFocusableRootTask=Task{9eba959 #1 type=home}
+     @1041s
+  atl: 12-24 00:43:36.055 13258 14822 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.talkatone.android/com.talkatone.vedroid.Loading} from uid 0  @1041s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  @1042s
+  tflog: 12-24 00:43:36.055 13258 14822 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.talkatone.android/com.talkatone.vedroid.Loading} from uid 0
+12-24 00:43:38.156 16212 16212 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 00:43:38.159 16212 16212 I AndroidRuntime: Using default boot image
+12-24 00:43:38.159 16212 16212 I AndroidRuntime: Leaving lock profiling enabled
+12-24 00:43:38.234 16212 16212 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 00:43:39.249 16212 16212 D AndroidRuntime: Shutting down VM  @1042s
+  tflic:   @1042s
