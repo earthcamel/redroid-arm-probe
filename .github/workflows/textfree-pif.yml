@@ -130,6 +130,17 @@ jobs:
           done
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
+      - name: P0. mirror probe from GHA
+        run: |
+          set +e
+          for u in "https://d.apkpure.com/b/XAPK/com.talkatone.android?versionCode=2012101021" "https://apkpure.com/talkatone/com.talkatone.android/download"; do
+            echo "== $u"
+            curl -sS -L --max-time 60 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -o /tmp/p0.out -w "http=%{http_code} size=%{size_download} type=%{content_type}\n" "$u"
+            head -c 300 /tmp/p0.out | tr -d '\0' | head -3
+            echo
+          done
+          exit 0
+
       - name: D1. drive86a（zygisk INSERT + PIF）
         env:
           GH_TOKEN: ${{ github.token }}
