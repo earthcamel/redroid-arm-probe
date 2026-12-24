@@ -405,3 +405,4 @@ Do not build apps or unattended integrations against it.  @345s
   stop: LSPosed daemon stopped  @347s
   framework stop/start ...  @414s
   sysui up at 3: 14004  @427s
+  canary:   @446s
