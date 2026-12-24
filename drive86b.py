@@ -502,6 +502,23 @@ try:
         say("  tfc_nodes: " + " ~~ ".join(summ9)[:1800])
     except Exception as e:
         say("  tfc err: " + str(e)[:200])
+    # --- patch_lsp45: diagnose continue button ---
+    try:
+        d5 = ui_dump("z12d5")
+        m5 = re.search(r'<node[^>]*continue_btn[^>]*>', d5)
+        say("  d5_btn: " + (m5.group(0)[:400] if m5 else "none"))
+        m6 = re.search(r'<node[^>]*et_code_area[^>]*>', d5)
+        say("  d5_et: " + (m6.group(0)[:400] if m6 else "none"))
+        say("  d5: tap et " + str(ui_tap(d5, "et_code_area")))
+        time.sleep(1)
+        sh_cmd(ADB + ["shell", "input keyevent 66"], 30, "z12e66")
+        time.sleep(4)
+        u10 = ui_dump("z12e66d")
+        say("  d5_texts: " + " | ".join(ui_texts(u10))[:800])
+        say("  d5_top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11k")[:200])
+        say("  d5_log: " + sh_cmd(ADB + ["shell", "logcat -d -t 300 | grep -iE 'pinger|textfree' | tail -25"], 30, "z12e1l")[:1500])
+    except Exception as e:
+        say("  d5 err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
