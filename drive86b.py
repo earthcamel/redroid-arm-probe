@@ -99,7 +99,7 @@ if dev:
     sh_cmd(ADB + ["shell", "settings put global package_verifier_enable 0"], 30, "v1")
     sh_cmd(ADB + ["shell", "settings put global verifier_verify_adb_installs 0"], 30, "v2")
     say("  verifier: " + sh_cmd(ADB + ["shell", "settings get global package_verifier_enable; settings get global verifier_verify_adb_installs"], 30, "v3").replace("\n", ",")[:60])
-    say("  install: " + sh_cmd(ADB + ["shell", "pm install -i com.android.vending -r -d /data/local/tmp/tn20.apk"], 300, "i1")[-400:])
+    say("  install: " + sh_cmd(ADB + ["shell", "pm install -r -d /data/local/tmp/tn20.apk"], 300, "i1")[-400:])
     say("  inst logcat: " + sh_cmd(ADB + ["shell", "logcat -d -t 3000 | grep -iE 'PackageManager|installd|PackageInstaller|dex2oat|apk' | tail -40"], 60, "i2")[:2200])
     say("  inst ps: " + sh_cmd(ADB + ["shell", "ps -A | grep -iE 'installd|dex2oat'"], 30, "i3")[:400])
     say("  df data: " + sh_cmd(ADB + ["shell", "df -h /data"], 30, "i4")[:400])
