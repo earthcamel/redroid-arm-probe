@@ -440,3 +440,4 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   top2b: topResumedActivity=ActivityRecord{f949e5e u0 com.pinger.textfree/.call.activities.TfWelcome} t15}  @454s
   ui_tf_mid: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @456s
   tfsu: tap (528, 1102)  @456s
+  tfsu_top: topResumedActivity=ActivityRecord{e2e2faf u0 com.pinger.textfree/.call.activities.LocationPermissionActivity} t15}  @461s
