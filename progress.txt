@@ -400,3 +400,8 @@ Do not build apps or unattended integrations against it.  @339s
   stop: LSPosed daemon stopped  @340s
   framework stop/start ...  @407s
   sysui up at 3: 14472  @421s
+  canary:   @440s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash  @442s
+  am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @443s
+  top2a: topResumedActivity=ActivityRecord{cc7b817 u0 com.pinger.textfree/.call.activities.TfWelcome} t15}
+  ResumedActivity: ActivityRecord{cc7b817 u0 com.pinger.textfree/.call.activities.TfWelcome} t15}  @445s
