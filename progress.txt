@@ -210,3 +210,6 @@ Success  @171s
 12-24 13:12:53.487 11963 12199 I PlayCore: UID: [10096]  PID: [11963] IntegrityService : Initiate binding to the service.
 12-24 13:12:53.493 10409 10409 D BoundBrokerSvc: onBind: Intent { act=co  @200s
   tricky log: 12-24 13:09:13.770   271  7624 E ActivityManager:  +0% 7060/TrickyStore: 0% user + 0% kernel  @201s
+  ui3: SPIC | Simple Play Integrity Checker | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | App licensing verdict | UNEVALUATED | Request Details | Nonce | hnVWghaUGVrrgqyOeJm2xyIB2LnF4VE68vl23KvNu4SKJnqUpD | Request Package Name | com.henrikherzig.playintegritychecker | Timestamp | December 24, 2026 at 1:12:53 PM GMT | Raw JSON | Play Integ. | SafetyNet | Settings | About  @205s
+--- 86b.4b target 去 ! 再测 ---  @205s
+  tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker  @205s
