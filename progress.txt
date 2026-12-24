@@ -490,3 +490,11 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
 [ 2026-12-24T10:08:56.324     1002: 16364: 16364 F/DEBUG           ]       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
 [ 2026-12-24T10:08:56.324     1002: 16364: 16364 F/DEBUG           ]       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
 [ 2026-12-24T10:08:56.324     1002: 16364: 16364 F/DEBUG           ]       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThre  @459s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @460s
+=== ASSERT ===  @460s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @461s
+  check connected=True enabled=True  @461s
+  db state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1)]  @461s
+  db scope: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.talkatone.android', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairip  @461s
+  flags: srv=True en=True db=True  @461s
+=== ASSERT PASS ===  @461s
