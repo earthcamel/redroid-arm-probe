@@ -124,3 +124,30 @@ Failed to write while dumping service package: Broken pipe  @4s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 705.5 MB/s (29722834 bytes in 0.040s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 23:16:41.234 10358 10385 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-24 23:16:41.234 10358 10385 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:253)
+12-24 23:16:41.234 10358 10385 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-24 23:16:41.234 10358 10385 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:207)
+12-24 23:16:41.234 10358 10385 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-24 23:16:41.234 10358 10385 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:253)
+12-24 23:16:41.234 10358 10385 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-24 23:16:41.234 10358 10385 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:207)
+12-24 23:16:45.636  9443  9492 I Finsky  : [47] Component class com.google.android.finsky.wearsupport.WearSupportService disabled via PackageManager.
+12-24 23:16:45.636  9443  9492 I Finsky  : [47] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-24 23:16:51.467  7781  9889 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 23:16:51.467  7781  9889 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 23:16:51.467  7781  9889 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 23:16:51.581  7781  9889 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 23:16:51.581  7781  9889 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 23:16:51.581  7781  9889 W FastPrintWriter: 	at co  @95s
+  inst ps: root           194     1 10978868  7660 binder_wait_for_work 0 S installd  @95s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @95s
+  vending enable: Package com.android.vending new state: enabled  @95s
+  --- try 1: force-stop vending ---  @98s
