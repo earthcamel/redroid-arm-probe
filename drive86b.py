@@ -105,6 +105,8 @@ if dev:
     say("  df data: " + sh_cmd(ADB + ["shell", "df -h /data"], 30, "i4")[:400])
     say("  vending enable: " + sh_cmd(ADB + ["shell", "pm enable --user 0 com.android.vending"], 30, "dv")[:200])
     time.sleep(2)
+    sh_cmd(ADB + ["shell", "logcat -c"], 20, "lc0")
+    sh_cmd(ADB + ["shell", "nohup logcat -v time -s server:V FirebaseAppCheck:V PIF:V TrickyStore:V > /data/local/tmp/srv.log 2>&1 &"], 20, "lc1")
     for attempt in range(1, 7):
         say(f"  --- try {attempt}: force-stop vending ---")
         sh_cmd(ADB + ["shell", "am force-stop com.android.vending"], 30, f"fs{attempt}")
@@ -564,6 +566,48 @@ try:
         say("  e6_spic1: " + " | ".join(ui_texts(u13))[:800])
     except Exception as e:
         say("  e6 err: " + str(e)[:200])
+    # --- patch_lsp47: 全量 server 日志 + prefs 每文件 + tfa 库 ---
+    try:
+        def _mask7(t):
+            return re.sub(r'[A-Za-z0-9_\-\.]{40,}', lambda m: '<long%d>' % len(m.group(0)), t)
+        srv = sh_cmd(ADB + ["shell", "cat /data/local/tmp/srv.log 2>/dev/null"], 60, "z16srv")
+        sl = [l for l in srv.split("\n") if l.strip()]
+        say("  e7_srv_n: %d" % len(sl))
+        kk = [_mask7(x)[:220] for x in sl]
+        for i in range(0, min(len(kk), 260), 20):
+            say("  e7_srv%03d: " % i + " // ".join(kk[i:i+20])[:2300])
+        sh_cmd(ADB + ["pull", "/data/data/com.pinger.textfree/shared_prefs", "/tmp/tf_prefs"], 60, "z16p")
+        sh_cmd(ADB + ["pull", "/data/data/com.pinger.textfree/databases/tfa", "/tmp/tfa.db"], 60, "z16d")
+        import os, sqlite3
+        import xml.etree.ElementTree as ET
+        pl = []
+        try:
+            for fn in sorted(os.listdir("/tmp/tf_prefs")):
+                try:
+                    root = ET.parse("/tmp/tf_prefs/" + fn).getroot()
+                    for el in root:
+                        v = el.text or el.attrib.get("value") or ""
+                        pl.append("%s:%s(len=%d)" % (fn.replace(".xml", "")[:22], el.attrib.get("name"), len(str(v))))
+                except Exception:
+                    pl.append(fn + ":parse_err")
+        except Exception as e2:
+            pl.append("lst_err " + str(e2)[:60])
+        say("  e7_prefs: " + ", ".join(pl)[:1900])
+        try:
+            con = sqlite3.connect("/tmp/tfa.db")
+            tb = [r[0] for r in con.execute("select name from sqlite_master where type='table'")]
+            cnt = {}
+            for t in tb[:25]:
+                try:
+                    cnt[t] = con.execute('select count(*) from "%s"' % t).fetchone()[0]
+                except Exception:
+                    cnt[t] = -1
+            say("  e7_tfa: " + str(cnt)[:900])
+            con.close()
+        except Exception as e2:
+            say("  e7_tfa_err: " + str(e2)[:200])
+    except Exception as e:
+        say("  e7 err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
