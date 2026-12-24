@@ -433,3 +433,29 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
 12-24 11:14:51.868 16671 16671 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
 12-24 11:14:52.539 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
 12-24 11:14:52.540 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.  @453s
+  top2b: topResumedActivity=ActivityRecord{2d9fa25 u0 com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} t21}  @459s
+  ui_tf_mid: Installation failed | The app TextNow is missing required components and must be reinstalled from the Google Play Store. | CLOSE | REINSTALL  @461s
+  lspdmod: ----part 1 start----
+[ 2026-12-24T11:14:24.595     1000: 14419: 14419 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3853-1a2a7c264d3-2-1,0,1] [PairIPFix] Module loaded for package: com.android.settings
+[ 2026-12-24T11:14:24.596     1000: 14419: 14419 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3853-1a2a7c264d3-2-2,0,1] [PairIPFix] App with package name com.android.settings does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-24T11:14:51.867    10095: 16671: 16671 I/LSPosedFramework ] (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+[ 2026-12-24T11:14:51.868    10095: 16671: 16671 I/LSPosedFramework ] (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-24T11:14:52.539    10095: 16713: 16713 I/LSPosedFramework ] (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41  @461s
+  lspdverb: [ 2026-12-24T11:14:34.801     1002: 16497: 16497 F/DEBUG           ]       #11 pc 00000000002fae40  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::AsyncManager::AsyncTaskManager::ThreadRoutine()+644) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T11:14:34.801     1002: 16497: 16497 F/DEBUG           ]       #12 pc 00000000002fab10  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, rootcanal::AsyncManager::AsyncTaskManager::tryStartThread()::'lambda'()> >(void*) (.cfi)+40) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T11:14:34.801     1002: 16497: 16497 F/DEBUG           ]       #13 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[ 2026-12-24T11:14:34.801     1002: 16497: 16497 F/DEBUG           ]       #14 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[ 2026-12-24T11:14:34.884     1002: 16443: 16490 F/libc            ] Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 16490 (HwBinder:16443_), pid 16443 (droid.bluetooth)
+[ 2026-12-24T11:14:35.030     1002: 16502: 16502 F/DEBUG           ] *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+[ 2026-12-24T11:14:35.030     1002: 16502: 16502 F/DEBUG           ] Build fingerprint: 'google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys'
+[ 2026-12-24T11:14:35.030     1002: 16502: 16502 F/DEBUG           ] Revision: '0'
+[ 2026-12-24T11:14:35.030     1002: 16502: 16502 F/DEBUG           ] ABI: 'arm64'
+[ 2026-12-24T11:1  @461s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @462s
+=== ASSERT ===  @462s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @463s
+  check connected=True enabled=True  @463s
+  db state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1)]  @463s
+  db scope: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.enflick.android.TextNow', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.  @463s
+  flags: srv=True en=True db=True  @463s
+=== ASSERT PASS ===  @463s
