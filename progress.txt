@@ -477,3 +477,9 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 [ 2026-12-24T14:06:02.483     1002: 16769: 16769 F/DEBUG           ] uid: 1  @490s
   st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @491s
 === ASSERT ===  @491s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @492s
+  check connected=True enabled=True  @492s
+  db state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1)]  @492s
+  db scope: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.android.settings', 0)]  @492s
+  flags: srv=True en=True db=True  @492s
+=== ASSERT PASS ===  @492s
