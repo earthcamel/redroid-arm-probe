@@ -74,3 +74,12 @@ Success
 tricky_store
 zygisk_lsposed
 === 86a done ===
+=== 86b.1 等设备 ===  @0s
+  [1] 0s state=device  @0s
+  root[1]: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca  @4s
+=== 86b.2 验证 ===  @4s
+  settings: key=zygisk|value=1
+key=bootloop|value=0  @4s
+  modules: playintegrityfix
+tricky_store
+zygisk_lsposed  @4s
