@@ -56,7 +56,7 @@ def show(tag, x):
 def tap(x, y):
     sh_cmd(ADB + ["shell", f"input tap {x} {y}"], 20, "tap")
 
-NEXT = ('Next', 'Continue', 'Skip', 'Accept', 'Agree', 'Got it', 'Done', 'Allow', 'OK', 'Agree & Continue')
+NEXT = ('Next', 'Continue', 'Skip', 'Accept', 'Agree', 'Got it', 'Done', 'Allow', 'OK', 'Agree & Continue', 'Finish')
 
 def main():
     print("fs:", sh_cmd(ADB + ["shell", "am force-stop com.aurora.store"], 20, "fs"), flush=True)
