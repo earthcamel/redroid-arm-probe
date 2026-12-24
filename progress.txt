@@ -202,3 +202,6 @@ Success  @174s
 12-24 09:50:25.064 12003 12187 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
 12-24 09:50:31.080 12003 12180 I PlayCore: UID: [10096]  PID: [12003] IntegrityService : requestIntegrityToken(Int  @204s
   tricky log:   @204s
+  ui3: SPIC | Simple Play Integrity Checker | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | App licensing verdict | UNEVALUATED | Request Details | Nonce | 4sq7LxUVRtIn1ciYkkPDS5tR30Ion9jkWPoxxvlr8KPLu8U2eW | Request Package Name | com.henrikherzig.playintegritychecker | Timestamp | December 24, 2026 at 9:50:31 AM GMT | Play Integ. | SafetyNet | Settings | About  @208s
+--- 86b.4b target 去 ! 再测 ---  @208s
+  tg: com.android.vending com.google.android.gms com.talkatone.android com.henrikherzig.playintegritychecker  @208s
