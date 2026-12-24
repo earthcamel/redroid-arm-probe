@@ -175,3 +175,22 @@ Failed to write while dumping service package: Broken pipe  @95s
   --- try 6: force-stop vending ---  @158s
   am: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @160s
   top: topResumedActivity=ActivityRecord{94eeccd u0 com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} t8}  @168s
+  文字: Installation failed | The app TextNow is missing required components and must be reinstalled from the Google Play Store. | CLOSE | REINSTALL  @170s
+  magisk logcat: 12-24 11:41:35.561    77    77 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-24 11:41:35.561    77    77 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-24 11:41:35.633    82    82 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 82 (magiskpolicy), pid 82 (magiskpolicy)
+12-24 11:41:35.655    85    85 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
+12-24 11:41:35.655    85    85 F   @171s
+=== 86b.3b boot props ===  @171s
+  bp0:   @171s
+  bc: 1  @171s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @171s
+  bp1:   @171s
+  rp: /system/xbin/resetprop
+rc=0  @171s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @171s
+=== 86b.4 spic verdict ===  @171s
+  install: Performing Streamed Install
+Success  @171s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @171s
