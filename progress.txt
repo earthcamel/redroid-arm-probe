@@ -386,3 +386,6 @@ Do not build apps or unattended integrations against it.  @345s
   stop: LSPosed daemon stopped  @346s
   framework stop/start ...  @413s
   sysui up at 3: 14371  @426s
+  canary:   @445s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.enflick.android.TextNow/authorization.ui.AuthorizationActivity  @447s
+  am tf: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @449s
