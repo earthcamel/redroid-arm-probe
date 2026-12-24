@@ -456,3 +456,4 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
 12-24 03:37:33.302 16822 16822 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~tWqax6NTt1pNO9VYGnOkcQ==/com.talkatone.android-dEif293MqViLjIvekqVWQQ==/lib/arm64/libpairipcore.so
 12-24 03:37:33.309 13820 16825 W ActivityTaskManager:   Force finishing activity com.talkatone.android/com.talkatone.vedroid.Load  @447s
   tflic: 12-24 03:37:33.302 16822 16822 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~tWqax6NTt1pNO9VYGnOkcQ==/com.talkatone.android-dEif293MqViLjIvekqVWQQ==/lib/arm64/libpairipcore.so  @447s
+  top2b: topResumedActivity=ActivityRecord{a69ffb2 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @453s
