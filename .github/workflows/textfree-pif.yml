@@ -61,11 +61,11 @@ jobs:
           ls -la /tmp/tf.xapk
           mkdir -p /tmp/tfx && unzip -o -q /tmp/tf.xapk -d /tmp/tfx
           for i in 1 2 3; do
-            curl -sSL --max-time 300 -w "  ta http=%{http_code}\n" -o /tmp/ta.apk \
-              "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/ta.apk" && [ -s /tmp/ta.apk ] && break
+            curl -sSL --max-time 300 -w "  ta http=%{http_code}\n" -o /tmp/tn.apk \
+              "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/tn_upload.apk" && [ -s /tmp/tn.apk ] && break
             echo "  ta retry $i"; sleep 5
           done
-          ls -la /tmp/ta.apk
+          ls -la /tmp/tn.apk
           for i in 1 2 3; do
             curl -sSL --max-time 120 -w "  aurora http=%{http_code}\n" -o /tmp/aurora.apk \
               "https://github.com/earthcamel/redroid-arm-probe/releases/download/apks-v1/aurora.apk" && [ -s /tmp/aurora.apk ] && break
