@@ -406,3 +406,41 @@ Do not build apps or unattended integrations against it.  @347s
   topDisplayFocusedRootTask=Task{428c907 #1 type=home}
       mPreferredTopFocusableRootTask=Task{428c907 #1 type=home}
      @447s
+  atl: 12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at android.app.servertransaction.ClientTransaction.schedule(ClientTransaction.java:136)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:47)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.ClientLifecycleManager.scheduleTransaction(ClientLifecycleManager.java:69)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.schedulePauseActivity(TaskFragment.java:1725)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.TaskFragment.startPausing(TaskFragment.java:1664)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.finishIfPossible(ActivityRecord.java:3520)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.ActivityRecord.finishIfPossible(ActivityRecord.java:3410)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.Task.finishTopCrashedActivityLocked(Task.java:5318)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.RootWindowContainer.lambda$finishTopCrashedActivities$17(RootWindowContainer.java:2236)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.RootWindowContainer.$r8$lambda$tU3uq54E6s47P2cFrn4v86Si-94(Unknown Source:0)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.RootWindowContainer$$ExternalSyntheticLambda44.accept(Unknown Source:10)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.Task.forAllTasks(Task.java:3176)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTasks(WindowContainer.java:2038)
+12-24 04:43:03.378 13613 16639 W ActivityTaskManager: 	at com.android.server.wm.WindowContainer.forAllTa  @447s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: com.talkatone.android
+    Historical Process Exit for uid=10095
+        ApplicationExitInfo #0:
+          timestamp=2026-12-24 04:43:03.240 pid=16612 realUid=10095 packageUid=10095 definingUid=10095 user=0
+          process=com.talkatone.android reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null  @447s
+  tflog: 12-24 04:43:02.930 13613 14484 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.talkatone.android/com.talkatone.vedroid.Loading} from uid 0
+12-24 04:43:02.938 14187 14324 W ShellStartingWindow: android.content.res.Resources$NotFoundException: Drawable com.talkatone.android:drawable/bg_main_screen_preview with resource ID #0x7f0800ac
+12-24 04:43:02.941 13613 16368 D CoreBackPreview: Window{449595a u0 Splash Screen com.talkatone.android}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@22c9b14, mPriority=0}
+12-24 04:43:02.947 13613 13665 I ActivityManager: Start proc 16612:com.talkatone.android/u0a95 for next-top-activity {com.talkatone.android/com.talkatone.vedroid.Loading}
+12-24 04:43:03.042 16612 16612 W ziparchive: Unable to open '/data/app/~~HKrwM67HMIsWd0G08sQ4UA==/com.talkatone.android-k0wqiygOywC4bW1zlANF9g==/base.dm': No such file or directory
+12-24 04:43:03.042 16612 16612 W ziparchive: Unable to open '/data/app/~~HKrwM67HMIsWd0G08sQ4UA==/com.talkatone.android-k0wqiygOywC4bW1zlANF9g==/base.dm': No such file or directory
+12-24 04:43:03.129 16612 16612 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0xb400f21511a9d000 in tid 16612 (lkatone.android), pid 16612 (lkatone.android)
+12-24 04:43:03.233 16636 16636 F DEBUG   : Cmdline: com.talkatone.android
+12-24 04:43:03.233 16636 16636 F DEBUG   : pid: 16612, tid: 16612, name: lkatone.android  >>> com.talkatone.android <<<
+12-24 04:43:03.233 16636 16636 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~HKrwM67HMIsWd0G08sQ4UA==/com.talkatone.android-k0wqiygOywC4bW1zlANF9g==/lib/arm64/libpairipcore.so
+12-24 04:43:03.240 13613 16639 W ActivityTaskManager:   Force finishing activity com.talkatone.android/com.talkatone.vedroid.Load  @447s
+  tflic: 12-24 04:43:03.233 16636 16636 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~HKrwM67HMIsWd0G08sQ4UA==/com.talkatone.android-k0wqiygOywC4bW1zlANF9g==/lib/arm64/libpairipcore.so  @447s
