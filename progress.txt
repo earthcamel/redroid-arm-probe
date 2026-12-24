@@ -394,3 +394,9 @@ Do not build apps or unattended integrations against it.  @646s
   stop: LSPosed daemon stopped  @647s
   framework stop/start ...  @714s
   sysui up at 3: 13799  @727s
+  resolve tf: No activity found  @740s
+  am tf: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
+Error type 3
+Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.  @741s
+  top2a: topResumedActivity=ActivityRecord{6f164f5 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t12}
+  ResumedActivity: ActivityRecord{6f164f5 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t12}  @744s
