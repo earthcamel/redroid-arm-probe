@@ -392,3 +392,17 @@ Do not build apps or unattended integrations against it.  @347s
   sysui up at 3: 14187  @428s
   resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.talkatone.android/com.talkatone.vedroid.Loading  @441s
   am tf: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @442s
+  top2a: topResumedActivity=ActivityRecord{165571d u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}
+  ResumedActivity: ActivityRecord{165571d u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @445s
+  ui_tf_early: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @447s
+  plog2: 12-24 04:43:03.233 16636 16636 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~HKrwM67HMIsWd0G08sQ4UA==/com.talkatone.android-k0wqiygOywC4bW1zlANF9g==/lib/arm64/libpairipcore.so  @447s
+  tfps:   @447s
+  tfstack: * Task{428c907 #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{6c01b48 #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        rootOfTask=true task=Task{6c01b48 #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{b7aacfb #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{257c956 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{9125118 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+  topDisplayFocusedRootTask=Task{428c907 #1 type=home}
+      mPreferredTopFocusableRootTask=Task{428c907 #1 type=home}
+     @447s
