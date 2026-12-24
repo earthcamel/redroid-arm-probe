@@ -418,6 +418,29 @@ try:
         say("  tfsu_nodes: " + " ~~ ".join(summ5)[:1500])
     except Exception as e:
         say("  tfsu err: " + str(e)[:200])
+    # --- patch_lsp41: location perm OK -> android dialog -> next screen ---
+    try:
+        say("  tfok: tap " + str(ui_tap(u5, 'com.pinger.textfree:id/btn_ok')))
+        time.sleep(4)
+        u6 = ui_dump("z12ok")
+        say("  tfok_texts: " + " | ".join(ui_texts(u6))[:600])
+        if ("Allow" in u6) or ("While using" in u6) or ("while using" in u6):
+            tap1 = ui_tap(u6, "While using") or ui_tap(u6, "Allow")
+            say("  tfperm: tap " + str(tap1))
+            time.sleep(3)
+            u6 = ui_dump("z12ok2")
+            say("  tfperm_texts: " + " | ".join(ui_texts(u6))[:600])
+        say("  tfok_top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11f")[:200])
+        nodes6 = re.findall(r'<node[^>]*>', u6)
+        summ6 = []
+        for n in nodes6[:70]:
+            t = re.search(r'text="([^"]*)"', n)
+            r = re.search(r'resource-id="([^"]*)"', n)
+            b = re.search(r'bounds="([^"]*)"', n)
+            summ6.append((t.group(1) if t else '') + '|' + (r.group(1) if r else '') + '|' + (b.group(1) if b else ''))
+        say("  tfok_nodes: " + " ~~ ".join(summ6)[:1600])
+    except Exception as e:
+        say("  tfok err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
