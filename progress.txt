@@ -74,3 +74,5 @@ Success
 tricky_store
 zygisk_lsposed
 === 86a done ===
+=== 86b.1 等设备 ===  @0s
+  [1] 0s state=device  @0s
