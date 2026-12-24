@@ -396,3 +396,18 @@ Do not build apps or unattended integrations against it.  @340s
   stop: LSPosed daemon stopped  @341s
   framework stop/start ...  @408s
   sysui up at 3: 14058  @422s
+  canary:   @441s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.enflick.android.TextNow/authorization.ui.AuthorizationActivity  @443s
+  am tf: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @444s
+  top2a: topResumedActivity=ActivityRecord{797cf3d u0 com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} t21}
+  ResumedActivity: ActivityRecord{797cf3d u0 com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} t  @446s
+  ui_tf_early: Installation failed | The app TextNow is missing required components and must be reinstalled from the Google Play Store. | CLOSE | REINSTALL  @448s
+  plog2: 12-24 11:52:20.452 16543 16543 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,409f-1a2a7e51ee4-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:52:20.453 16543 16543 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,409f-1a2a7e51ee4-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+12-24 11:52:21.114 16586 16586 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,40ca-1a2a7e52179-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:52:21.115 16586 16586 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,40ca-1a2a7e52179-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.  @448s
+  plog3: 12-24 11:52:20.452 16543 16543 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,409f-1a2a7e51ee4-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:52:20.453 16543 16543 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,409f-1a2a7e51ee4-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+12-24 11:52:21.114 16586 16586 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,40ca-1a2a7e52179-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:52:21.115 16586 16586 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,40ca-1a2a7e52179-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.  @448s
+  tfps:   @448s
