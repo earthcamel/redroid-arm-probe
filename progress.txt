@@ -138,3 +138,25 @@ Failed to write while dumping service package: Broken pipe  @50s
 Failed to write while dumping service package: Broken pipe  @95s
 === 86b.3 Talkatone ===  @95s
   push: /tmp/ta.apk: 1 file pushed, 0 skipped. 254.1 MB/s (63911114 bytes in 0.240s)  @96s
+  install:   @186s
+  inst logcat: 12-24 00:50:35.750 10161 10228 V u       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/209/en-min-apk-11.34.6/nga_genie_fm/i18n_resources.binarypb)
+12-24 00:50:35.771 10161 10218 D u       : Starting download: https://dl.google.com/mdi-serving/209/en-min-apk-11.34.6/nga_genie_fm/patterns.binarypb
+12-24 00:50:35.771 10161 10218 V u       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/209/en-min-apk-11.34.6/nga_genie_fm/patterns.binarypb)
+12-24 00:50:35.774 10161 10273 D u       : Starting download: https://dl.google.com/mdi-serving/209/en-min-apk-11.34.6/nga_genie_fm/vertical_resources.binarypb
+12-24 00:50:35.774 10161 10273 V u       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/209/en-min-apk-11.34.6/nga_genie_fm/vertical_resources.binarypb)
+12-24 00:50:36.437  6024  6062 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 00:50:36.437  6024  6062 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 00:50:36.437  6024  6062 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 00:50:36.811  6024  6096 E PackageManager: ERROR: could not load root hash from incremental install
+12-24 00:50:36.817  9843  9843 I Finsky  : [2] VerifyApps: Install-time verification requested for package com.talkatone.android, PackageManager id = 3, Verifier id = 1a8b183c-dbde-40e3-8b59-1cfe238bed77
+12-24 00:50:36.822  6024  6096 I PackageManager: Integrity check passed for file:///data/app/vmdl988497636.tmp
+12-24 00:50:36.861  9843  9977 W PackageParser: Unknown element under <manifest>: queries at /data/app/vmdl988497636.tmp/base.apk Binary XML file line #37
+12-24 00:50:36.946  9843 10098 I Finsky  : [90] VerifyApps: APK is not malformed
+12-24 00:50:36.971  9843  9977 I Finsky  : [43] VerifyApps: Starting APK Analysis scan for com.talkatone.android.
+12-24 00:50:36.973  9843  9977 I Finsky  : [43] VerifyApps: APK Analysis scan finished for com.talkatone.android. Verdict: 0
+12-24 00:50:36.974  9843 10319 I Finsky  @186s
+  inst ps: root           192     1 11053648  7624 binder_wait_for_work 0 S installd  @186s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @186s
+  vending enable: Package com.android.vending new state: enabled  @186s
+  --- try 1: force-stop vending ---  @188s
