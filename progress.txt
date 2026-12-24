@@ -424,3 +424,5 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 12-24 23:24:12.763 17352 17352 D AndroidRuntime: Shutting down VM  @447s
   tflic:   @447s
   top2b: topResumedActivity=ActivityRecord{18e1d17 u0 com.pinger.textfree/.call.activities.TfWelcome} t15}  @453s
+  ui_tf_mid: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @455s
+  tfsu: tap (528, 1102)  @455s
