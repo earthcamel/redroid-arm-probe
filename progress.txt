@@ -296,3 +296,6 @@ Do not build apps or unattended integrations against it.  @618s
   men: developer commands are only allowed from an ADB root shell  @618s
   sad: developer commands are only allowed from an ADB root shell  @619s
   slist: developer commands are only allowed from an ADB root shell  @619s
+  am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
+Error type 3
+Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.  @621s
