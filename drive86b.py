@@ -479,6 +479,29 @@ try:
         say("  tfac_nodes: " + " ~~ ".join(summ8)[:1800])
     except Exception as e:
         say("  tfac err: " + str(e)[:200])
+    # --- patch_lsp44: retry CONTINUE (keyboard may swallow first tap) ---
+    try:
+        for k in range(3):
+            d2 = ui_dump(f"z12c{k}")
+            tnow = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11i")[:200]
+            say(f"  tfc{k}: top=" + tnow[:120])
+            if "AreaCodesActivity" not in tnow:
+                break
+            say(f"  tfc{k}: tap " + str(ui_tap(d2, "continue_btn")))
+            time.sleep(4)
+        u9 = ui_dump("z12c9")
+        say("  tfc_texts: " + " | ".join(ui_texts(u9))[:800])
+        say("  tfc_top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11j")[:200])
+        nodes9 = re.findall(r'<node[^>]*>', u9)
+        summ9 = []
+        for n in nodes9[:80]:
+            t = re.search(r'text="([^"]*)"', n)
+            r = re.search(r'resource-id="([^"]*)"', n)
+            b = re.search(r'bounds="([^"]*)"', n)
+            summ9.append((t.group(1) if t else '') + '|' + (r.group(1) if r else '') + '|' + (b.group(1) if b else ''))
+        say("  tfc_nodes: " + " ~~ ".join(summ9)[:1800])
+    except Exception as e:
+        say("  tfc err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
