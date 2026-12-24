@@ -74,3 +74,61 @@ Success
 tricky_store
 zygisk_lsposed
 === 86a done ===
+=== 86b.1 等设备 ===  @0s
+  [1] 0s state=device  @0s
+  root[1]: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca  @4s
+=== 86b.2 验证 ===  @4s
+  settings: key=zygisk|value=1
+key=bootloop|value=0  @4s
+  modules: playintegrityfix
+tricky_store
+zygisk_lsposed  @4s
+  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys  @4s
+  brand: google  @4s
+  zygisk log:   @4s
+  diag props: 0
+1
+user  @4s
+  diag ps: root          5643     1 10923104  5572 __skb_wait_for_more_packets 0 S magiskd
+root          7671     1 10886328  5544 poll_schedule_timeout.constprop.0 0 S zygiskd64  @4s
+  diag pif dir: action.sh
+autopif.sh
+autopif_ota.sh
+classes.dex
+common_func.sh
+module.prop
+pif.prop
+post-fs-data.sh
+security_patch.sh
+service.sh
+uninstall.sh
+webroot
+zygisk  @4s
+  diag zygote maps: ec228ba89000-ec228bae7000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
+ec228baea000-ec228baed000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
+ec228baf0000-ec228baf1000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so  @4s
+  diag logcat: 12-24 09:33:15.471  9680  9680 D PIF     : Set 'TYPE' to 'user'
+12-24 09:33:15.471  9680  9680 D PIF     : Set 'ID' to 'ZP11.261120.006'
+12-24 09:33:15.471  9680  9680 D PIF     : Set 'TAGS' to 'release-keys'
+12-24 09:33:15.471  9680  9680 D PIF     : Set 'SECURITY_PATCH' to '2026-12-05'
+12-24 09:33:15.471  9680  9680 D PIF     : Set 'DEVICE' to 'panther'
+12-24 09:33:15.471  9680  9680 D PIF     : Set 'MODEL' to 'Pixel 7'
+12-24 09:33:15.471  9680  9680 D PIF     : Set 'INCREMENTAL' to '17159518'
+12-24 09:33:15.720  9776  9776 D PIF     : Set 'FINGERPRINT' to 'google/panther_beta/panther:CANARY/ZP11.261120.006/17159518:user/release-keys'
+12-24 09:33:15.720  9776  9776 D PIF     : Set 'MANUFACTURER' to 'Google'
+12-24 09:33:15.720  9776  9776 D PIF     : Set 'BRAND' to 'google'
+12-24 09:33:15  @4s
+  ver gms: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @4s
+  tricky ps: root          7580  5748 13823804 149260 ep_poll            0 S TrickyStore  @4s
+  tricky dir: total 28
+drwxrwxrwx 3 root root 4096 2026-12-24 09:31 .
+drwx------ 8 root root 4096 2026-12-24 09:33 ..
+drwxrwxrwx 2 root root 4096 2026-12-24 09:33 key_db
+-rw-r--r-- 1 root root 5946 2026-12-24 09:31 keybox.xml
+-rw-r--r-- 1 root root  104 2026-12-24 09:31 target.txt
+-rw-rw-rw- 1 root root   15 2026  @5s
+  ver vending: versionName=55.1.15-31 [0] [PR] 1047245551
+Failed to write while dumping service package: Broken pipe  @5s
+  gms[1]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @5s
