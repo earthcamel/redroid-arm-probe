@@ -483,3 +483,43 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 12-24 15:59:46.970 16359 16461 E server  : 	at com.pinger.common.net.requests.Request.H(SourceFile:211)
 12-24 15:59:46.970 16359 16461 E server  : 	at com.pinger.common.  @524s
   e6_btn: tap (600, 545)  @526s
+  e6_lc_n: total=351 keep=45  @534s
+  e6_lc000: 12-24 15:59:54.166 I/AccessibilityNodeInfoDumper(17915): Skipping invisible child: <long48>@1ca5d; boundsInParent: Rect(0, 0 - 0, 112); boundsInScreen: Rect(712, 48 - 712, 160); packageName: com.pinger.textfree; className: <long44>; text: n // 12-24 15:59:55.047 I/server  (16359):  INFO 2026-12-24T15:59:55.046+00:00||INFO| [main] UserInteractionManager: Changing state from: IDLE, to FOREGROUND // 12-24 15:59:55.115 I/server  (16359):  INFO 2026-12-24T15:59:55.115+00:00||INFO| [main] f(2212) / id = 29 // 12-24 15:59:55.115 I/server  (16359):  INFO 2026-12-24T15:59:55.115+00:00||INFO| [main] a(4008) / id = 30 // 12-24 15:59:55.115 I/server  (16359):  INFO 2026-12-24T15:59:55.115+00:00||INFO| [pool-25-thread-1] BackgroundRestrictor: Allowing request: f[2212]. Reason: Not in restrictive mode // 12-24 15:59:55.115 I/server  (16359):  INFO 2026-12-24T15:59:55.115+00:00||INFO| [pool-25-thread-1] List Available Dnx Url: https://api.pinger.com/1.0/account/phone/listAvailableDnxNumbers // 12-24 15:59:55.116 I/server  (16359):  INFO 2026-12-24T15:59:55.116+00:00|List Available Dnx Authorisation Level: 6 // 12-24 15:59:55.116 I/server  (16359):  INFO 2026-12-24T15:59:55.116+00:00||INFO| [pool-25-thread-1] List Available Dnx Payload: {"areaCode":"212"} // 12-24 15:59:55.116 I/server  (16359):  INFO 2026-12-24T15:59:55.116+00:00||INFO| [pool-25-thread-1] List Available Dnx Header:  // 12-24 15:59:55.117 I/server  (16359):  INFO 2026-12-24T15:59:55.116+00:00||INFO| [pool-25-thread-1] List Available Dnx	Authorization:OAuth realm="https://api.pinger.com", oauth_consumer_key="textfree-android", oauth_signature_method="HMAC-S // 12-24 15:59:55.117 I/server  (16359):  INFO 2026-12-24T15:59:55.117+00:00||INFO| [pool-25-thread-1] List Available Dnx	X-Install-Id:2c0866999a56f15c47c935358e151994 // 12-24 15:59:55.117 I/server  (16359):  INFO 2026-12-24T15:59:55.117+00:00||INFO| [pool-25-thread-1] List Available Dnx	x-client: textfree-android,8.89.1,149_RC_v.89.1_STORE_CONFIG // 12-24 15:59:55.117 I/server  (16359):  INFO 2026-12-24T15:59:55.117+00:00||INFO| [pool-25-thread-1] List Available Dnx	x-udid:96014e1d-86d6-4c96-be06-7f7254d65676,f9eb26a8-7000-482c-a599-579bb7875b33 // 12-24 15  @534s
+  e6_lc015: 12-24 15:59:55.117 I/server  (16359):  INFO 2026-12-24T15:59:55.117+00:00||INFO| [pool-25-thread-1] List Available Dnx	x-rest-method:GET // 12-24 15:59:55.117 I/server  (16359):  INFO 2026-12-24T15:59:55.117+00:00||INFO| [pool-25-thread-1] List Available Dnx	Content-Type:application/json // 12-24 15:59:55.180 I/server  (16359):  INFO 2026-12-24T15:59:55.180+00:00||INFO| [main] Message Success (what / arg2 / obj): WHAT_SHOW_LOADING_DIALOG / 0 / null // 12-24 15:59:55.180 I/server  (16359):  INFO 2026-12-24T15:59:55.180+00:00||INFO| [main] Dispatching [4008:WHAT_SHOW_LOADING_DIALOG] to <long58>@75c5b5f // 12-24 15:59:55.240 I/server  (16359):  INFO 2026-12-24T15:59:55.240+00:00||INFO| [pool-25-thread-1] List Available Dnx Response Code: 403 // 12-24 15:59:55.240 E/server  (16359):  ERROR 2026-12-24T15:59:55.240+00:00||SEVERE| [pool-25-thread-1] <long52>: Invalid response code: 403 // 12-24 15:59:55.240 E/server  (16359): 	at com.pinger.common.net.requests.c.a.a(SourceFile:24) // 12-24 15:59:55.240 E/server  (16359): 	at <long44>(SourceFile:131) // 12-24 15:59:55.240 E/server  (16359): 	at <long44>(SourceFile:146) // 12-24 15:59:55.240 E/server  (16359): 	at <long40>(SourceFile:211) // 12-24 15:59:55.240 E/server  (16359): 	at <long43>(SourceFile:34) // 12-24 15:59:55.240 E/server  (16359):  ERROR 2026-12-24T15:59:55.240+00:00||SEVERE| [pool-25-thread-1] Message Error (what / arg1): List Available Dnx / Invalid Response Error // 12-24 15:59:55.240 E/server  (16359):  ERROR 2026-12-24T15:59:55.240+00:00||SEVERE| [pool-25-thread-1] <long52>: Invalid response code: 403 // 12-24 15:59:55.240 E/server  (16359): 	at com.pinger.common.net.requests.c.a.a(SourceFile:24) // 12-24 15:59:55.240 E/server  (16359): 	at <long44>(SourceFile:131)  @534s
+  e6_lc030: 12-24 15:59:55.240 E/server  (16359): 	at <long44>(SourceFile:146) // 12-24 15:59:55.240 E/server  (16359): 	at <long40>(SourceFile:211) // 12-24 15:59:55.240 E/server  (16359): 	at <long43>(SourceFile:34) // 12-24 15:59:55.241 I/server  (16359):  INFO 2026-12-24T15:59:55.240+00:00||INFO| [pool-25-thread-1] Dispatching [2212:List Available Dnx] to AreaCodesFragment{fee6474} (3c5a7247-6184-4877-adb6-dcd4bddca4d4) id=0x7f090094} // 12-24 15:59:55.241 I/server  (16359):  INFO 2026-12-24T15:59:55.241+00:00||INFO| [pool-25-thread-1] Dispatching [2212:List Available Dnx] to <long58>@75c5b5f // 12-24 15:59:55.243 I/server  (16359):  INFO 2026-12-24T15:59:55.243+00:00||INFO| [DefaultDispatcher-worker-2] Error reports cannot be sent: reason =  error reporting disabled // 12-24 15:59:55.247 I/server  (16359):  INFO 2026-12-24T15:59:55.247+00:00||INFO| [main] a(4009) / id = 31 // 12-24 15:59:55.254 D/CoreBackPreview(13852): Window{1764d0a u0 com.pinger.textfree/<long58>}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9b42fd6, mPriority=0} // 12-24 15:59:55.254 I/server  (16359):  INFO 2026-12-24T15:59:55.254+00:00||INFO| [main] Message Success (what / arg2 / obj): WHAT_DISMISS_LOADING_DIALOG / 0 / null // 12-24 15:59:55.254 I/server  (16359):  INFO 2026-12-24T15:59:55.254+00:00||INFO| [main] Dispatching [4009:WHAT_DISMISS_LOADING_DIALOG] to <long58>@75c5b5f // 12-24 15:59:55.323 D/CoreBackPreview(13852): Window{1764d0a u0 com.pinger.textfree/<long58>}: Setting back callback null // 12-24 15:59:55.323 W/InputManager-JNI(13852): Input channel object '1764d0a com.pinger.textfree/<long58> (client)' was disposed without first being removed with the input manager! // 12-24 15:59:55.381 I/server  (16359):  INFO 2026-12-24T15:59:55.381+00:00||INFO| [main] AreaCodesActivity.onWindowFocusChanged = false // 12-24 15:59:55.514 I/server  (16359):  INFO 2026-12-24T15:59:55.513+00:00||INFO| [main] AreaCodesActivity.onWindowFocusChanged = true // 12-24 15:59:58.047 I/server  (16359):  INFO 2026-12-24T15:59:58.046+00:00||INFO| [main] UserInteractionManager: Changing state from: FOREGROUND, to IDLE  @534s
+  e6_texts: Choose Your Number | Let's find a number you'll love | Enter your desired area code | 212 | CONTINUE  @536s
+  e6_top: topResumedActivity=ActivityRecord{d4ac7c u0 com.pinger.textfree/.call.activities.base.AreaCodesActivity} t15}  @536s
+  e6_ls: /data/data/com.pinger.textfree/databases:
+total 716
+drwxrwx--x  2 u0_a95 u0_a95   4096 2026-12-24 15:54 .
+drwx------ 11 u0_a95 u0_a95   4096 2026-12-24 15:52 ..
+-rw-rw----  1 u0_a95 u0_a95  20480 2026-12-24 15:52 appboy.db
+-rw-rw----  1 u0_a95 u0_a95      0 2026-12-24 15:52 appboy.db-journal
+-rw-rw----  1 u0_a95 u0_a95  32768 2026-12-24 15:52 bsm_db
+-rw-rw----  1 u0_a95 u0_a95      0 2026-12-24 15:52 bsm_db-journal
+-rw-rw----  1 u0_a95 u0_a95  40960 2026-12-24 15:52 com.google.android.datatransport.events
+-rw-rw----  1 u0_a95 u0_a95      0 2026-12-24 15:52 com.google.android.datatransport.events-journal
+-rw-rw----  1 u0_a95 u0_a95  16384 2026-12-24 15:59 google_app_measurement_local.db
+-rw-rw----  1 u0_a95 u0_a95      0 2026-12-24 15:59 google_app_measurement_local.db-journal
+-rw-rw----  1 u0_a95 u0_a95  45056 2026-12-24 15:59 logging_db
+-rw-------  1 u0_a95 u0_a95  32768 2026-12-24 15:59 logging_db-shm
+-rw-------  1 u0_a95 u0_a95 412032 2026-12-24 15:59 logging_db-wal
+-rw-rw----  1 u0_a95 u0_a95 122880 2026-12-24 15:54 tfa
+-rw-rw----  1 u0_a95 u0_a95      0 2026-12-24 15:54 tfa-journal
+
+/data/data/com.pinger.textfree/files:
+total 3344
+drwxrwx--x 12 u0_a95 u0_a95    4096 2026-12-24 15:59 .
+drwx------ 11 u0_a95 u0_a95    4096 2026-12-24 15:52 ..
+-rw-------  1 u0_a95 u0_a95     230 2026-12-24 15:58 .YFlurrySenderIndex.info.AnalyticsData_MTGR3ZMPGT8BW8XSWRBZ_320
+-rw-------  1 u0_a95 u0_a95      79 2026-12-24 15:52 .YFlurrySenderIndex.info.StreamingMain
+drwx------  5 u0_a95 u0_a9  @536s
+  e6_prefs_keys: parse_err:junk after document element: line 3, column 0, <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map />
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="com.flurry.sdk.ad_tracking_enabled" value="false" />
+  @536s
+  e6_ver: versionCode=230005 minSdk=23 targetSdk=29
+    versionName=8.89.1
+      firstInstallTime=2026-12-24 15:52:44  @536s
