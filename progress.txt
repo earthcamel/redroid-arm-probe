@@ -188,3 +188,11 @@ Failed to write while dumping service package: Broken pipe  @95s
   bc: 1  @173s
   pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
 rc=0  @173s
+  bp1:   @173s
+  rp: /system/xbin/resetprop
+rc=0  @173s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @173s
+=== 86b.4 spic verdict ===  @173s
+  install: Performing Streamed Install
+Success  @174s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @174s
