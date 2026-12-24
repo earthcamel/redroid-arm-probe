@@ -509,3 +509,5 @@ drwx------  5 u0_a95 u0_a9  @530s
   e6_ver: versionCode=230005 minSdk=23 targetSdk=29
     versionName=8.89.1
       firstInstallTime=2026-12-24 23:34:16  @530s
+  e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @536s
+  e6_spic_tap: (386, 634)  @536s
