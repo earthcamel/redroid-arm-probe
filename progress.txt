@@ -441,3 +441,7 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   tfok: tap (360, 1102)  @463s
   tfok_texts: Allow TextFree to access this device’s location? | WHILE USING THE APP | ONLY THIS TIME | DON’T ALLOW  @469s
   tfperm: tap (360, 451)  @469s
+  tfperm_texts: Allow TextFree to access this device’s location? | WHILE USING THE APP | ONLY THIS TIME | DON’T ALLOW  @474s
+  tfok_top: topResumedActivity=ActivityRecord{8d1f504 u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity} t15}  @474s
+  tfok_nodes: ||[18,245][702,986] ~~ ||[18,245][702,986] ~~ |android:id/content|[18,245][702,986] ~~ ||[18,245][702,986] ~~ |com.android.permissioncontroller:id/grant_singleton|[18,245][702,986] ~~ |com.android.permissioncontroller:id/grant_dialog|[18,245][702,986] ~~ |com.android.permissioncontroller:id/content_container|[50,277][670,550] ~~ ||[98,313][622,502] ~~ |com.android.permissioncontroller:id/permission_icon|[328,313][392,377] ~~ Allow TextFree to access this device’s location?|com.android.permissioncontroller:id/permission_message|[98,401][622,502] ~~ ||[50,550][670,954] ~~ WHILE USING THE APP|com.android.permissioncontroller:id/permission_allow_foreground_only_button|[98,554][622,666] ~~ ONLY THIS TIME|com.android.permissioncontroller:id/permission_allow_one_time_button|[98,674][622,786] ~~ DON’T ALLOW|com.android.permissioncontroller:id/permission_deny_button|[98,794][622,906]  @474s
+  tfpa: tap (360, 610)  @474s
