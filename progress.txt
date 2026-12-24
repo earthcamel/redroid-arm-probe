@@ -389,3 +389,47 @@ Do not build apps or unattended integrations against it.  @345s
   canary:   @445s
   resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.enflick.android.TextNow/authorization.ui.AuthorizationActivity  @447s
   am tf: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @449s
+  top2a: topResumedActivity=ActivityRecord{2d9fa25 u0 com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} t21}
+  ResumedActivity: ActivityRecord{2d9fa25 u0 com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} t  @451s
+  ui_tf_early: Installation failed | The app TextNow is missing required components and must be reinstalled from the Google Play Store. | CLOSE | REINSTALL  @453s
+  plog2: 12-24 11:14:51.867 16671 16671 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:14:51.868 16671 16671 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+12-24 11:14:52.539 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:14:52.540 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.  @453s
+  plog3: 12-24 11:14:51.867 16671 16671 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:14:51.868 16671 16671 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+12-24 11:14:52.539 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:14:52.540 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.  @453s
+  tfps:   @453s
+  tfstack: * Task{92a2b8f #21 type=standard A=10095:com.enflick.android.TextNow U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+      rootOfTask=true task=Task{92a2b8f #21 type=standard A=10095:com.enflick.android.TextNow}
+  * Task{90ee85a #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    * Task{49da4a2 #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        rootOfTask=true task=Task{49da4a2 #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{3ac7e24 #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{1e2c589 #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * T  @453s
+  atl: 12-24 11:14:51.442 13688 13726 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity} from uid 0
+12-24 11:14:51.587 13688 16282 W ActivityTaskManager: takeTaskSnapshot: taskId=19 not found or not visible
+12-24 11:14:52.078 13688 13726 I ActivityTaskManager: START u0 {flg=0x34c00000 cmp=com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} from uid 10095
+12-24 11:14:52.180 13688 13726 W ActivityTaskManager: takeTaskSnapshot: taskId=19 not found or not visible
+12-24 11:14:52.446 13688 13731 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{cd12bf u0 com.enflick.android.TextNow/authorization.ui.AuthorizationActivity} t20 f} isExiting}
+12-24 11:14:52.927 13688 13727 I ActivityTaskManager: Displayed com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity: +1s480ms  @453s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: com.enflick.android.TextNow
+    Historical Process Exit for uid=10095
+        ApplicationExitInfo #0:
+          timestamp=2026-12-24 11:14:52.099 pid=16671 realUid=10095 packageUid=10095 definingUid=10095 user=0
+          process=com.enflick.android.TextNow reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null  @453s
+  tflog: 12-24 11:14:52.082 16671 16671 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 11:14:53.579 16771 16771 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 11:14:53.582 16771 16771 I AndroidRuntime: Using default boot image
+12-24 11:14:53.582 16771 16771 I AndroidRuntime: Leaving lock profiling enabled
+12-24 11:14:53.662 16771 16771 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 11:14:54.678 16771 16771 D AndroidRuntime: Shutting down VM  @453s
+  tflic: 12-24 11:14:51.867 16671 16671 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:14:51.868 16671 16671 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,411f-1a2a7c2cf5b-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+12-24 11:14:52.539 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 11:14:52.540 16713 16713 I LSPosedFramework: (com.enflick.android.TextNow:playcore_missing_splits_activity)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,4149-1a2a7c2d1fb-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.  @453s
