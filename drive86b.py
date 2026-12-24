@@ -95,7 +95,8 @@ if dev:
         if k < 3: time.sleep(45)
 
     say("=== 86b.3 Talkatone ===")
-    say("  install: " + sh_cmd(ADB + ["install", "-i", "com.android.vending", "-r", "-d", "/tmp/ta.apk"], 300, "i1")[-200:])
+    say("  push: " + sh_cmd(ADB + ["push", "/tmp/ta.apk", "/data/local/tmp/ta.apk"], 300, "i0")[-200:])
+    say("  install: " + sh_cmd(ADB + ["shell", "pm install -i com.android.vending -r -d /data/local/tmp/ta.apk"], 600, "i1")[-400:])
     say("  vending enable: " + sh_cmd(ADB + ["shell", "pm enable --user 0 com.android.vending"], 30, "dv")[:200])
     time.sleep(2)
     for attempt in range(1, 7):
