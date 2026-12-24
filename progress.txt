@@ -419,3 +419,21 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 12-24 00:43:38.234 16212 16212 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
 12-24 00:43:39.249 16212 16212 D AndroidRuntime: Shutting down VM  @1042s
   tflic:   @1042s
+  top2b: topResumedActivity=ActivityRecord{d7ae4c1 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t12}  @1048s
+  ui_tf_mid: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @1050s
+  lspdmod: ----part 1 start----  @1050s
+  lspdverb: [ 2026-12-24T00:43:28.662     1002: 15996: 15996 F/DEBUG           ]       #09 pc 00000000000b63b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+208) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[ 2026-12-24T00:43:28.662     1002: 15996: 15996 F/DEBUG           ]       #10 pc 00000000000530b8  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[ 2026-12-24T00:43:28.672     1002: 15945: 15989 F/libc            ] failed to restore dumpable: Invalid argument
+[ 2026-12-24T00:43:29.776     1002: 15999: 15999 F/libc            ] Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x28 in tid 15999 (bluetooth@1.1-s), pid 15999 (bluetooth@1.1-s)
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] Build fingerprint: 'google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys'
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] Revision: '0'
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] ABI: 'arm64'
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] Timestamp: 2026-12-24 00:43:29.784441730+0000
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] Process uptime: 2s
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] Cmdline: /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] pid: 15999, tid: 15999, name: bluetooth@1.1-s  >>> /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim <<<
+[ 2026-12-24T00:43:29.795     1002: 16060: 16060 F/DEBUG           ] uid: 1  @1050s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @1051s
+=== ASSERT ===  @1051s
