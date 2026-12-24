@@ -78,7 +78,7 @@ def main():
         time.sleep(5)
 
     # login chooser: tap Anonymous (no Google account); retry if token dispenser says Access denied
-    for attempt in range(1, 6):
+    for attempt in range(1, 2):
         tag = f"l{attempt}"
         x = dump(tag); ns = show(tag, x)
         blob = ' '.join([n['text'] for n in ns])

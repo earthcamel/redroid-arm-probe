@@ -383,6 +383,7 @@ try:
     u2 = ui_dump("z12")
     say("  ui_tf_early: " + " | ".join(ui_texts(u2))[:700])
     say("  plog2: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'PairIPFix|pairip|LSPosed' | tail -25"], 30, "z12b")[:2500])
+    say("  plog3: " + sh_cmd(ADB + ["shell", "logcat -d | grep -iE 'PairIPFix|LSPosedFramework' | head -40"], 30, "z12c")[:2500])
     say("  tfps: " + sh_cmd(ADB + ["shell", "ps -A | grep -i pinger"], 30, "z12g")[:200])
     say("  tfstack: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep -iE 'pinger|Task\\{' | head -25"], 30, "z12h")[:900])
     say("  atl: " + sh_cmd(ADB + ["shell", "logcat -d | grep -E 'ActivityTaskManager|market://' | tail -30"], 30, "z12i")[:2500])
