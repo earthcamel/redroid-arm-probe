@@ -396,3 +396,4 @@ Do not build apps or unattended integrations against it.  @339s
   scope now: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.android.settings', 0)]  @339s
   push: /tmp/mc3.db: 1 file pushed, 0 skipped. 335.2 MB/s (61440 bytes in 0.000s)  @339s
   stop: LSPosed daemon stopped  @340s
+  framework stop/start ...  @407s
