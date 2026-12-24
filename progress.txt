@@ -207,3 +207,4 @@ Success  @174s
   install: Performing Streamed Install
 Success  @237s
   tg2: com.android.vending com.google.android.gms com.talkatone.android com.henrikherzig.playintegritychecker io.github.vvb2060.keyattestation  @237s
+  am: Starting: Intent { cmp=io.github.vvb2060.keyattestation/.home.HomeActivity }  @238s
