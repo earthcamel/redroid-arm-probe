@@ -401,3 +401,37 @@ Do not build apps or unattended integrations against it.  @340s
   stop: LSPosed daemon stopped  @342s
   framework stop/start ...  @409s
   sysui up at 3: 14238  @422s
+  canary:   @441s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash  @444s
+  am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @445s
+  top2a: topResumedActivity=ActivityRecord{c7ff7bc u0 com.pinger.textfree/.call.activities.TfWelcome} t15}
+  ResumedActivity: ActivityRecord{c7ff7bc u0 com.pinger.textfree/.call.activities.TfWelcome} t15}  @447s
+  ui_tf_early: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @449s
+  plog2:   @449s
+  plog3:   @449s
+  tfps: u0_a95       15936 13482 34055996 367136 ep_poll            0 S com.pinger.textfree  @449s
+  tfstack: * Task{92b2c1e #15 type=standard A=10095:com.pinger.textfree U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    mLastPausedActivity: ActivityRecord{6173acc u0 com.pinger.textfree/.call.activities.TFSplash} t-1 f}}
+    topResumedActivity=ActivityRecord{c7ff7bc u0 com.pinger.textfree/.call.activities.TfWelcome} t15}
+    * Hist  #0: ActivityRecord{c7ff7bc u0 com.pinger.textfree/.call.activities.TfWelcome} t15}
+      packageName=com.pinger.textfree processName=com.pinger.textfree
+      launchedFromUid=10095 launchedFromPackage=com.pinger.textfree launchedFromFeature=null userId=0
+      app=ProcessRecord{c49d26a 15936:com.pinger.textfree/u0a95}
+      Intent { flg=0x24000000 cmp=com.pinger.textfree/.call.activities.TfWelcome (has extras) }
+      rootOfTask=true task=Task{92b2c1e #15 type=standard A=10095:com.pinger.textfree}
+      taskAffinity=10095:com.pinger.t  @449s
+  atl: 12-24 13:34:02.142 13544 16450 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.pinger.textfree/.call.activities.TFSplash} from uid 0
+12-24 13:34:02.312 13544 13588 I ActivityTaskManager: Displayed com.pinger.textfree/.call.activities.TFSplash: +166ms
+12-24 13:34:02.371 13544 16356 I ActivityTaskManager: START u0 {flg=0x24000000 cmp=com.pinger.textfree/.call.activities.TfWelcome (has extras)} from uid 10095
+12-24 13:34:02.375 13544 15196 W ActivityTaskManager: takeTaskSnapshot: taskId=14 not found or not visible
+12-24 13:34:02.379 13544 16450 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (813530)
+12-24 13:34:02.501 13544 15196 W ActivityTaskManager: takeTaskSnapshot: taskId=14 not found or not visible
+12-24 13:34:02.643 13544 13588 I ActivityTaskManager: Displayed com.pinger.textfree/.call.activities.TfWelcome: +269ms  @449s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  @449s
+  tflog: 12-24 13:34:04.283 16827 16827 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 13:34:04.287 16827 16827 I AndroidRuntime: Using default boot image
+12-24 13:34:04.287 16827 16827 I AndroidRuntime: Leaving lock profiling enabled
+12-24 13:34:04.368 16827 16827 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 13:34:05.383 16827 16827 D AndroidRuntime: Shutting down VM  @449s
+  tflic:   @449s
