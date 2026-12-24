@@ -200,3 +200,13 @@ Success  @171s
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @171s
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @183s
   btn: (386, 634)  @183s
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @200s
+  spic logcat: 12-24 13:12:42.160  7733  7774 W ziparchive: Unable to open '/data/app/~~E0HlmFIM40yMVJ324Iy52g==/com.henrikherzig.playintegritychecker-7cO99OiL0CPdLpWOBf3RKg==/base.dm': No such file or directory
+12-24 13:12:42.160  7733  7774 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +796ms
+12-24 13:12:42.602  7733  8995 D CoreBackPreview: Window{ec46003 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-24 13:12:42.602  7733 10310 W InputManager-JNI: Input channel object 'ec46003 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-24 13:12:47.516 11963 12147 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-24 13:12:53.486 11963 12132 I PlayCore: UID: [10096]  PID: [11963] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=aG5WV2doYVVHVnJyZ3F5T2VKbTJ4eUlCMkxuRjRWRTY4dmwyM0t2TnU0U0tKbnFVcEQ=
+12-24 13:12:53.487 11963 12199 I PlayCore: UID: [10096]  PID: [11963] IntegrityService : Initiate binding to the service.
+12-24 13:12:53.493 10409 10409 D BoundBrokerSvc: onBind: Intent { act=co  @200s
+  tricky log: 12-24 13:09:13.770   271  7624 E ActivityManager:  +0% 7060/TrickyStore: 0% user + 0% kernel  @201s
