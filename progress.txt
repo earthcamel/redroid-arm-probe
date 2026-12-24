@@ -134,3 +134,9 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 742.8 MB/s (29722834 bytes in 0.038s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
