@@ -291,3 +291,4 @@ Do not build apps or unattended integrations against it.  @311s
   sad: developer commands are only allowed from an ADB root shell  @312s
   slist: developer commands are only allowed from an ADB root shell  @312s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @314s
+  top: topResumedActivity=ActivityRecord{fa4b7ad u0 com.pinger.textfree/.call.activities.TfWelcome} t12}  @324s
