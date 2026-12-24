@@ -404,3 +404,6 @@ Do not build apps or unattended integrations against it.  @341s
   sysui up at 3: 14147  @423s
   canary:   @442s
   resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.talkatone.android/com.talkatone.vedroid.Loading  @444s
+  am tf: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @445s
+  top2a: topResumedActivity=ActivityRecord{d5f1232 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}
+  ResumedActivity: ActivityRecord{d5f1232 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @447s
