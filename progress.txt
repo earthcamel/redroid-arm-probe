@@ -187,3 +187,6 @@ rc=0  @771s
 rc=0  @771s
   bp2: green ,1 ,locked ,green ,locked ,enforcing  @772s
 === 86b.4 spic verdict ===  @772s
+  install: Performing Streamed Install
+Success  @773s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @773s
