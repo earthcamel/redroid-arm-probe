@@ -401,6 +401,23 @@ try:
     say("  top2b: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11b")[:200])
     u3 = ui_dump("z12c")
     say("  ui_tf_mid: " + " | ".join(ui_texts(u3))[:700])
+    # --- tf sign-up probe (patch_lsp40) ---
+    try:
+        say("  tfsu: tap " + str(ui_tap(u3, 'Sign Up')))
+        time.sleep(5)
+        say("  tfsu_top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11e")[:200])
+        u5 = ui_dump("z12su")
+        say("  ui_tf_su1: " + " | ".join(ui_texts(u5))[:900])
+        nodes5 = re.findall(r'<node[^>]*>', u5)
+        summ5 = []
+        for n in nodes5[:60]:
+            t = re.search(r'text="([^"]*)"', n)
+            r = re.search(r'resource-id="([^"]*)"', n)
+            b = re.search(r'bounds="([^"]*)"', n)
+            summ5.append((t.group(1) if t else '') + '|' + (r.group(1) if r else '') + '|' + (b.group(1) if b else ''))
+        say("  tfsu_nodes: " + " ~~ ".join(summ5)[:1500])
+    except Exception as e:
+        say("  tfsu err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
