@@ -405,3 +405,10 @@ Commands:
 This CLI is intended for humans and AI agents debugging modules through ADB.
 It is not a stable control protocol. Everything may change without notice.
 Do not build apps or unattended integrations against it.  @432s
+  @432s
+=== 86b done ===  @432s
+=== 86b.12 scope fix + restart lspd + Talkatone ===  @432s
+  pkg: io.github.ahmedmani.pairipfix  @432s
+  scope now: [('io.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.pairipfix', 'com.talkatone.android', 0)]  @432s
+  push: /tmp/mc3.db: 1 file pushed, 0 skipped. 379.7 MB/s (61440 bytes in 0.000s)  @432s
+  stop: LSPosed daemon stopped  @433s
