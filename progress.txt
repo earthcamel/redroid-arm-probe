@@ -134,3 +134,29 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.50.31 (190400-1043742057)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.50.31 (190400-1043742057)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 700.8 MB/s (29722834 bytes in 0.040s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 12:53:47.243  9740  9863 I ModuleSetResolution: Pending container module APKs: [[MapsCoreDynamite.integ:264320701100400], [TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 12:53:47.243  9740  9863 I ModuleSetResolution: Pending non-container module APKs: []
+12-24 12:53:47.417  9740  9802 I ModuleSetResolution: Computing pending module set with APKs: [[MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:265031100400], [TfliteDynamiteDynamite.integ:264010405100400], [VisionOcr.optional:265031100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:265031190400], [Dynamiteloader:265031190000], [Dynamitemodulesa:265031190000], [Dynamitemodulesc:265031190000], [Googlecertificates:265031190000], [Mapsdynamite:265031190000], [Measurementdynamite:265031190000]]
+12-24 12:53:47.419  9740  9802 I ModuleSetResolution: Pending container module APKs: [[MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:265031100400], [TfliteDynamiteDynamite.integ:264010405100400], [VisionOcr.optional:265031100000]]
+12-24 12:53:47.419  9740  9802 I ModuleSetResolution: Pending non-container module APKs: []
+12-24 12:53:47.422  9740  9802 I ChimeraCfgMgr: APKs changed, regenerating config
+12-24 12:53:48.754 10181 10211 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-24 12:53:48.754 10181 10211 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:253)
+12-24 12:53:48.754 10181 10211 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-24 12:53:48.754 10181 10211 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:207)
+12-24 12:53:48.755 10181 10211 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.launcherx
+12-24 12:53:48.755 10181 10211 W A       : 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:253)
+12-24 12:53:48.755 10181 10211 W A       : 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-24 12:53:48.7  @96s
+  inst ps: root           195     1 10981968  7360 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   97G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @100s
