@@ -400,3 +400,4 @@ Do not build apps or unattended integrations against it.  @347s
   pkg: io.github.ahmedmani.pairipfix  @347s
   scope now: [('io.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.pairipfix', 'com.talkatone.android', 0)]  @347s
   push: /tmp/mc3.db: 1 file pushed, 0 skipped. 344.1 MB/s (61440 bytes in 0.000s)  @347s
+  stop: LSPosed daemon stopped  @348s
