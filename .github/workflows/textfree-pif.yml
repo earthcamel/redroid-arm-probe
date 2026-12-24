@@ -248,6 +248,20 @@ jobs:
           exit 0
 
 
+      - name: D5. callhash probe2
+        run: |
+          set +e
+          ADB="adb -s 127.0.0.1:5555"
+          APK=$(timeout 20 $ADB shell "pm path com.pinger.textfree 2>/dev/null | head -1" | tr -d '\r' | cut -d: -f2)
+          echo "APK=$APK"
+          LIBDIR=$(echo "$APK" | sed 's#/base.apk$#/lib/arm64#')
+          echo "LIBDIR=$LIBDIR"
+          timeout 30 $ADB shell "ls -la $LIBDIR 2>&1 | head -8"
+          timeout 60 $ADB push probe.dex /data/local/tmp/probe.dex | tail -1
+          echo "=== probe2 run ==="
+          timeout 90 $ADB shell "app_process64 -Djava.class.path=$APK:/data/local/tmp/probe.dex /system/bin --nice-name=chprobe2 Probe $LIBDIR" 2>&1 | tail -30
+          echo "=== probe2 done ==="
+
       - name: D4. aurora probe
         run: |
           set +e
