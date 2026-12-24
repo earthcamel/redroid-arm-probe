@@ -454,3 +454,25 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
 12-24 08:47:01.405 15971 15971 F DEBUG   :       #00 pc 0000000000034808  /data/app/~~6w_lWVzSUxkETBvT9N6DgA==/com.talkatone.android-tpe2Ap-ABCga-jmS2tuH7A==/lib/arm64/libpairipcore.so
 12-24 08:47:01.414 13010 15974 W ActivityTaskManager:   Force finishing activity com.talkatone.android/com.talkatone.vedroid.Load  @443s
   tflic: 12-24 08:47:01.405 15971 15971 F DEBUG   :       #00 pc 0000000000034808  /data/app/~~6w_lWVzSUxkETBvT9N6DgA==/com.talkatone.android-tpe2Ap-ABCga-jmS2tuH7A==/lib/arm64/libpairipcore.so  @444s
+  top2b: topResumedActivity=ActivityRecord{e20ab3 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @450s
+  ui_tf_mid: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @452s
+  lspdmod: ----part 1 start----  @452s
+  lspdverb: [ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]     x12 b400f053de212626  x13 b400f053de2126ce  x14 0000000000000000  x15 b400f053de21265e
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]     x16 0000f0558e5c3d58  x17 0000f0558e5a0c70  x18 0000f052fd350000  x19 0000000000003d7b
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]     x20 0000000000003daf  x21 00000000ffffffff  x22 0000b68a57f71ae8  x23 0000000000000000
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]     x24 0000b68a57f82618  x25 0000b68a57f828d0  x26 0000f052fe0fe000  x27 0000b68a57f82890
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]     x28 0000000000000000  x29 0000f052fe0fd510
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]     lr  0000f0558e550968  sp  0000f052fe0fd470  pc  0000f0558e550994  pst 0000000000001000
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ] backtrace:
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]       #01 pc 00000000000dacf8  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check_fail+36) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]       #02 pc 00000000000ee280  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (__cfi_check+37504) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T08:46:54.733     1002: 15795: 15795 F/DEBUG           ]       #03 pc 0000000000001174  /apex/com.android.runtime/lib64/bionic/libdl.so (__cfi_  @452s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @453s
+=== ASSERT ===  @453s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @454s
+  check connected=True enabled=True  @454s
+  db state: [('io.github.ahmedmani.pairipfix', 0, 1)]  @454s
+  db scope: [('io.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.pairipfix', 'com.talkatone.android', 0)]  @454s
+  flags: srv=True en=True db=True  @454s
+=== ASSERT PASS ===  @454s
