@@ -397,3 +397,8 @@ Do not build apps or unattended integrations against it.  @346s
   stop: LSPosed daemon stopped  @348s
   framework stop/start ...  @415s
   sysui up at 3: 13789  @428s
+  canary:   @447s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.talkatone.android/com.talkatone.vedroid.Loading  @449s
+  am tf: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @450s
+  top2a: topResumedActivity=ActivityRecord{b88b701 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}
+  ResumedActivity: ActivityRecord{b88b701 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @452s
