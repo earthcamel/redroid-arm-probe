@@ -303,3 +303,4 @@ Do not build apps or unattended integrations against it.  @316s
   men: developer commands are only allowed from an ADB root shell  @316s
   sad: developer commands are only allowed from an ADB root shell  @317s
   slist: developer commands are only allowed from an ADB root shell  @317s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @319s
