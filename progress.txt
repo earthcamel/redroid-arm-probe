@@ -474,3 +474,4 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 12-24 16:29:37.279 16393 16594 E server  :  ERROR 2026-12-24T16:29:37.279+00:00||SEVERE| [pool-22-thread-4] com.pinger.common.messaging.InvalidResponseException: Invalid response code: 403
 12-24 16:29:37.279 16393 16594 E server  : 	at com.pinger.common.net.requests.c.a.a(SourceFile:24)
 12-24 16:29:37.279 16393 16594 E server  : 	at com.pinger.common.net.requests.HttpRequest.n(SourceFile:131)  @519s
+  e6_btn: tap (600, 545)  @521s
