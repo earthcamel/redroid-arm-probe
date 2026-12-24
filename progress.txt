@@ -228,3 +228,9 @@ Success  @263s
   ui3: SPIC | Simple Play Integrity Checker | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | App licensing verdict | UNEVALUATED | Request Details | Nonce | 7ZrMkUwOBke0FxvP3F90xRN1xmlxUdOtntZL384U8uxaB9pQCd | Request Package Name | com.henrikherzig.playintegritychecker | Timestamp | December 24, 2026 at 12:53:36 AM GMT | Play Integ. | SafetyNet | Settings | About  @297s
 --- 86b.4b target 去 ! 再测 ---  @297s
   tg: com.android.vending com.google.android.gms com.talkatone.android com.henrikherzig.playintegritychecker  @297s
+  ui5: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @327s
+=== 86b.5 KeyAttestation ===  @327s
+  install: Performing Streamed Install
+Success  @327s
+  tg2: com.android.vending com.google.android.gms com.talkatone.android com.henrikherzig.playintegritychecker io.github.vvb2060.keyattestation  @327s
+  am: Starting: Intent { cmp=io.github.vvb2060.keyattestation/.home.HomeActivity }  @327s
