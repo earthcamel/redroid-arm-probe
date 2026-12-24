@@ -130,6 +130,21 @@ jobs:
           done
           timeout 20 adb -s 127.0.0.1:5555 shell ls -la /data/local/tmp/pif.zip
 
+      - name: D0. callhash probe
+        run: |
+          set +e
+          ADB="adb -s 127.0.0.1:5555"
+          unzip -o -q /tmp/tf891.apk lib/arm64-v8a/libPTAPI.so -d /tmp/tflib
+          ls -la /tmp/tflib/lib/arm64-v8a/libPTAPI.so
+          timeout 60 $ADB push /tmp/tflib/lib/arm64-v8a/libPTAPI.so /data/local/tmp/libPTAPI.so | tail -1
+          timeout 60 $ADB push callhash.dex /data/local/tmp/callhash.dex | tail -1
+          timeout 30 $ADB shell "chmod 644 /data/local/tmp/libPTAPI.so /data/local/tmp/callhash.dex"
+          echo "=== app_process64 ==="
+          timeout 60 $ADB shell "app_process64 -Djava.class.path=/data/local/tmp/callhash.dex /system/bin --nice-name=chprobe com.pinger.voice.library.Library" 2>&1 | tail -30
+          echo "=== dalvikvm ==="
+          timeout 60 $ADB shell "dalvikvm -cp /data/local/tmp/callhash.dex com.pinger.voice.library.Library" 2>&1 | tail -20
+          echo "=== callhash done ==="
+
       - name: P0. mirror probe from GHA
         run: |
           set +e
