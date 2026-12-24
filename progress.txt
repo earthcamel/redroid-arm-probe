@@ -59,3 +59,12 @@ tricky_store
 === 86a.4 LSPosed + pairipfix ===
   push lsp: /tmp/lsposed.zip: 1 file pushed, 0 skipped. 560.9 MB/s (6155062 bytes in 0.010s)
   push pfix: /tmp/pairipfix.apk: 1 file pushed, 0 skipped. 284.9 MB/s (5604804 bytes in 0.019s)
+  install lsp: extract bin/arm64-v8a/dex2oat -> /data/adb/modules_update/zygisk_lsposed/bin/dex2oat64
+- extract lib/armeabi-v7a/libframework.so -> /data/adb/modules_update/zygisk_lsposed/zygisk/armeabi-v7a.so
+- extract lib/armeabi-v7a/libpreload.so -> /data/adb/modules_update/zygisk_lsposed/lib/libpreload32.so
+- extract bin/armeabi-v7a/dex2oat -> /data/adb/modules_update/zygisk_lsposed/bin/dex2oat32
+- Sending telemetry
+- Welcome to LSPosed!
+- Installing custom sepolicy rules
+- Unable to find preinit dir
+- Done
