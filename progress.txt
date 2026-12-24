@@ -137,3 +137,5 @@ Failed to write while dumping service package: Broken pipe  @50s
   gms[3]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @95s
 === 86b.3 Talkatone ===  @95s
+  install:   @395s
+  vending enable: Package com.android.vending new state: enabled  @395s
