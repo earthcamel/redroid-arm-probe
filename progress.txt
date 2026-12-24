@@ -151,3 +151,6 @@ Failed to write while dumping service package: Broken pipe  @95s
   vending enable: Package com.android.vending new state: enabled  @96s
   --- try 1: force-stop vending ---  @98s
   am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @100s
+  top: topResumedActivity=ActivityRecord{e30347f u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t6}  @108s
+  文字: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @111s
+  --- try 2: force-stop vending ---  @111s
