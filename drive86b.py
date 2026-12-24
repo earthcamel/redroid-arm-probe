@@ -441,6 +441,23 @@ try:
         say("  tfok_nodes: " + " ~~ ".join(summ6)[:1600])
     except Exception as e:
         say("  tfok err: " + str(e)[:200])
+    # --- patch_lsp42: tap permission allow (foreground) and dump next screen ---
+    try:
+        say("  tfpa: tap " + str(ui_tap(u6, "permission_allow_foreground_only_button")))
+        time.sleep(4)
+        u7 = ui_dump("z12pa")
+        say("  tfpa_texts: " + " | ".join(ui_texts(u7))[:800])
+        say("  tfpa_top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11g")[:200])
+        nodes7 = re.findall(r'<node[^>]*>', u7)
+        summ7 = []
+        for n in nodes7[:80]:
+            t = re.search(r'text="([^"]*)"', n)
+            r = re.search(r'resource-id="([^"]*)"', n)
+            b = re.search(r'bounds="([^"]*)"', n)
+            summ7.append((t.group(1) if t else '') + '|' + (r.group(1) if r else '') + '|' + (b.group(1) if b else ''))
+        say("  tfpa_nodes: " + " ~~ ".join(summ7)[:1800])
+    except Exception as e:
+        say("  tfpa err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
