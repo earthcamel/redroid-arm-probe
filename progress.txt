@@ -437,3 +437,6 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 12-24 14:22:32.829 17413 17413 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
 12-24 14:22:33.844 17413 17413 D AndroidRuntime: Shutting down VM  @448s
   tflic:   @448s
+  top2b: topResumedActivity=ActivityRecord{f949e5e u0 com.pinger.textfree/.call.activities.TfWelcome} t15}  @454s
+  ui_tf_mid: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @456s
+  tfsu: tap (528, 1102)  @456s
