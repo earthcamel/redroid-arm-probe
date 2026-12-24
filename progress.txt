@@ -457,3 +457,5 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   tfc0: tap (600, 545)  @491s
   tfc1: top=topResumedActivity=ActivityRecord{2eaceb7 u0 com.pinger.textfree/.call.activities.base.AreaCodesActivity} t15}  @497s
   tfc1: tap (600, 545)  @497s
+  tfc2: top=topResumedActivity=ActivityRecord{2eaceb7 u0 com.pinger.textfree/.call.activities.base.AreaCodesActivity} t15}  @503s
+  tfc2: tap (600, 545)  @503s
