@@ -168,3 +168,8 @@ Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does
 Error type 3
 Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.  @448s
   top: topResumedActivity=ActivityRecord{8700672 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t6}  @456s
+  文字: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @458s
+  --- try 6: force-stop vending ---  @458s
+  am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
+Error type 3
+Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.  @460s
