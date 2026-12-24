@@ -240,3 +240,57 @@ Success  @235s
   ui4d: Module repository CDN | Default | Backup and restore | Backup | Backup module list and scope lists. | Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Prevent entering Safe Mode when system components keep stopping | Hook Debug | Settings | 2.2.3 (7982) | Overview | 1 | Modules | Repository | Settings  @304s
   devnode: <node index="0" text="Developer mode" resource-id="" class="android.widget.TextView" package="org.lsposed.manager" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[56,921][302,961]" />  @304s
   sw: <node NAF="true" index="2" text="" resource-id="" class="android.view.View" package="org.lsposed.manager" content-desc="" checkable="true" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false  @304s
+  ui6: Module repository CDN | Default | Backup and restore | Backup | Backup module list and scope lists. | Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Prevent entering Safe Mode when system components keep stopping | Hook Debug | Settings | 2.2.3 (7982) | Overview | 1 | Modules | Repository | Settings  @309s
+  checked: true,true  @309s
+  lspctl2: Usage: lspctl [-hV] [--json] COMMAND
+Interactively debug LSPosed modules from a computer. Enable developer mode for full function.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  status      Show LSPosed daemon status.
+  stop        Stop the LSPosed daemon.
+  module      Inspect or change Xposed modules.
+  scope       Inspect or change Xposed module scopes.
+  hook-debug  Inspect, configure, or dump hook debugging information.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.  @310s
+  modhelp: Usage: lspctl module [-hV] [--json] COMMAND
+Inspect or change Xposed modules.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  list         List installed Xposed modules.
+  show         Show details for an Xposed module.
+  enable       Enable an Xposed module for one user.
+  disable      Disable an Xposed module for one user.
+  disable-all  Disable all Xposed modules for one or all users.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.  @311s
+  scopehelp: Usage: lspctl scope [-hV] [--json] COMMAND
+Inspect or change Xposed module scopes.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  list    List a module's scope.
+  add     Add packages to a module's scope.
+  remove  Remove packages from a module's scope.
+  set     Replace a module's scope for one user.
+  clear   Clear a module's scope.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.  @312s
+=== 86b.9 pairipfix enable ===  @312s
+  ppkg: package:io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix  @312s
+  mlist: developer commands are only allowed from an ADB root shell  @312s
+  men: developer commands are only allowed from an ADB root shell  @313s
+  sad: developer commands are only allowed from an ADB root shell  @313s
+  slist: developer commands are only allowed from an ADB root shell  @313s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @315s
