@@ -134,3 +134,28 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 718.1 MB/s (29722834 bytes in 0.039s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 16:21:01.863 10615 10688 E CBDynamicConfigUpdater: android.content.pm.PackageManager$NameNotFoundException: com.google.android.cellbroadcast
+12-24 16:21:01.863 10615 10688 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:253)
+12-24 16:21:01.863 10615 10688 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-24 16:21:01.863 10615 10688 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:207)
+12-24 16:21:03.986  9673  9729 I Finsky  : [43] Component class com.google.android.finsky.wearsupport.WearSupportService disabled via PackageManager.
+12-24 16:21:03.986  9673  9729 I Finsky  : [43] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-24 16:21:09.195  7972  8463 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 16:21:09.195  7972  8463 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 16:21:09.195  7972  8463 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 16:21:09.355  7972  9604 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 16:21:09.355  7972  9604 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 16:21:09.355  7972  9604 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 16:21:54.417  7972 10132 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 16:21:54.417  7972 10132 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 16:21:54.417  7972 10132 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPac  @96s
+  inst ps: root           194     1 10972724  7504 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
