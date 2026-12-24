@@ -193,3 +193,5 @@ rc=0  @471s
   install: Performing Streamed Install
 Success  @472s
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @472s
+  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @485s
+  btn: (386, 634)  @485s
