@@ -216,3 +216,4 @@ Success  @234s
   install mgr: Success  @251s
   resolve: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false org.lsposed.manager/.ui.activity.MainActivity  @251s
   am: Starting: Intent { cmp=org.lsposed.manager/.ui.activity.MainActivity }  @251s
+  resumed: topResumedActivity=ActivityRecord{914e436 u0 org.lsposed.manager/.ui.activity.MainActivity} t11}   ResumedActivity: ActivityRecord{914e436 u0 org.lsposed.manager/.ui.activity.MainActivity} t11}  @259s
