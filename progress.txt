@@ -459,3 +459,23 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
 12-24 05:08:10.533 13596 16598 W ActivityTaskManager:   Force finishing activity com.talkatone.android/com.talkatone.vedroid.Load  @447s
   tflic: 12-24 05:08:10.526 16595 16595 F DEBUG   :       #00 pc 00000000000356b4  /data/app/~~bK777h-a51Sy8OV0POCaNQ==/com.talkatone.android-m3JKT3h5djUgUynW6ICJWQ==/lib/arm64/libpairipcore.so  @448s
   top2b: topResumedActivity=ActivityRecord{5cace8f u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @454s
+  ui_tf_mid: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @456s
+  lspdmod: ----part 1 start----  @456s
+  lspdverb: [ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]     x8  0000000000000005  x9  0000000000000000  x10 0000000000000008  x11 0000000000000009
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]     x12 0000000061c0ed40  x13 0000083400000780  x14 0000000000000000  x15 000000000000080a
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]     x16 0000000000000001  x17 0000fe81a1f538e0  x18 0000fe81a5dd2000  x19 b400fe8061c0c050
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]     x20 0000000000000000  x21 0000fe81a4c13000  x22 0000ffffe2fddec8  x23 b400fe8061c0a010
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]     x24 b400fe8061c0c030  x25 b400fe8061c0a030  x26 0000ffffe2fdded0  x27 0000000000000000
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]     x28 0000ffffe2fdde40  x29 0000ffffe2fddaa0
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]     lr  0000bef7554b45f8  sp  0000ffffe2fddaa0  pc  0000bef7554b46cc  pst 0000000020001000
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ] backtrace:
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]       #00 pc 00000000000e06cc  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (rootcanal::DualModeController::~DualModeController()+252) (BuildId: 88332645d4daa4a9f5da40adca992544)
+[ 2026-12-24T05:08:03.846     1002: 16430: 16430 F/DEBUG           ]       #01 pc 00000000000dd918  /vendor/bin/hw/android.hardware.bluetooth@1.1-service.sim (android::hardware::bluetooth::V1_1::sim::BluetoothHci::initialize_impl(android::sp<android::hardware::bluetooth::V1_0::IBluetoothHciCallbacks> const&, android::sp<android::hardware::bluetooth::V1_1::IBluetoothHciCallbacks> c  @456s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @457s
+=== ASSERT ===  @457s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @458s
+  check connected=True enabled=True  @458s
+  db state: [('io.github.ahmedmani.pairipfix', 0, 1)]  @458s
+  db scope: [('io.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.pairipfix', 'com.talkatone.android', 0)]  @458s
+  flags: srv=True en=True db=True  @458s
+=== ASSERT PASS ===  @458s
