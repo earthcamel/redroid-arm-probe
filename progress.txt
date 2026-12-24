@@ -134,3 +134,30 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 724.4 MB/s (29722834 bytes in 0.039s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @96s
+  inst logcat: 12-24 15:51:34.520  9908 10064 E CBDynamicConfigUpdater: android.content.pm.PackageManager$NameNotFoundException: com.google.android.cellbroadcast
+12-24 15:51:34.520  9908 10064 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:253)
+12-24 15:51:34.520  9908 10064 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-24 15:51:34.520  9908 10064 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:207)
+12-24 15:51:37.608 10036 10180 I Finsky  : [44] Component class com.google.android.finsky.wearsupport.WearSupportService disabled via PackageManager.
+12-24 15:51:37.608 10036 10180 I Finsky  : [44] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-24 15:51:59.094  6190  6740 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 15:51:59.094  6190  6740 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 15:51:59.094  6190  6740 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 15:52:09.400 10355 10663 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/arm64:/system/product/app/webview/webview.apk!/lib/arm64-v8a:/product/lib64:/system/product/lib64
+12-24 15:52:44.157  6190  6740 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 15:52:44.157  6190  6740 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 15:52:44.157  6190  6740 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 15:52:44.477  6190  6262 I PackageManager: Integrity check passed for file:///data/app/vmdl1082272097.tmp
+12-24 15:52:44.503  6190  62  @96s
+  inst ps: root           215     1 11003444  7488 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   97G  33% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @100s
