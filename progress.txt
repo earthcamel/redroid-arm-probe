@@ -399,3 +399,7 @@ Do not build apps or unattended integrations against it.  @345s
   @345s
 === 86b done ===  @345s
 === 86b.12 scope fix + restart lspd + Talkatone ===  @345s
+  pkg: io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix  @346s
+  scope now: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.talkatone.android', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairip  @346s
+  push: /tmp/mc3.db: 1 file pushed, 0 skipped. 398.4 MB/s (61440 bytes in 0.000s)  @346s
+  stop: LSPosed daemon stopped  @347s
