@@ -519,6 +519,51 @@ try:
         say("  d5_log: " + sh_cmd(ADB + ["shell", "logcat -d -t 300 | grep -iE 'pinger|textfree' | tail -25"], 30, "z12e1l")[:1500])
     except Exception as e:
         say("  d5 err: " + str(e)[:200])
+    # --- patch_lsp46: 403 归因 —— 全 logcat + AppCheck + prefs + SPIC ---
+    try:
+        def _mask(t):
+            return re.sub(r'[A-Za-z0-9_\-\.]{40,}', lambda m: '<long%d>' % len(m.group(0)), t)
+        sh_cmd(ADB + ["shell", "logcat -c"], 20, "z15lc0")
+        d6 = ui_dump("z15d6")
+        say("  e6_btn: tap " + str(ui_tap(d6, "continue_btn")))
+        time.sleep(8)
+        lc = sh_cmd(ADB + ["shell", "logcat -d -v time"], 90, "z15lc")
+        alln = lc.split("\n")
+        keep = [l for l in alln if re.search(r"server  :|\|\|INFO\||\|\|ERROR\||\|\|WARN|Invalid response|Dnx|okhttp|OkHttp|AppCheck|App Check|Firebase|firebase|Integrity|integrit|retry|Retry|403|com\.pinger", l)]
+        say("  e6_lc_n: total=%d keep=%d" % (len(alln), len(keep)))
+        kk = [_mask(x)[:240] for x in keep]
+        for i in range(0, min(len(kk), 120), 15):
+            say("  e6_lc%03d: " % i + " // ".join(kk[i:i+15])[:2200])
+        u11 = ui_dump("z15d7")
+        say("  e6_texts: " + " | ".join(ui_texts(u11))[:600])
+        say("  e6_top: " + sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z15t")[:200])
+        lsout = sh_cmd(ADB + ["shell", "ls -la /data/data/com.pinger.textfree/shared_prefs /data/data/com.pinger.textfree/files /data/data/com.pinger.textfree/databases 2>/dev/null"], 30, "z15ls")
+        say("  e6_ls: " + lsout[:1500])
+        # prefs: 只报 key 和值长度，不印值（公仓日志）
+        pr = sh_cmd(ADB + ["shell", "cat /data/data/com.pinger.textfree/shared_prefs/*.xml 2>/dev/null"], 30, "z15pr")
+        import xml.etree.ElementTree as ET
+        kk2 = []
+        try:
+            root = ET.fromstring(pr[pr.find("<?xml"):])
+            for el in root:
+                nm = el.attrib.get("name", "?")
+                val = el.text or el.attrib.get("value") or ""
+                kk2.append("%s(len=%d)" % (nm, len(val)))
+        except Exception as ex:
+            kk2 = ["parse_err:" + str(ex)[:80], _mask(pr)[:200]]
+        say("  e6_prefs_keys: " + ", ".join(kk2)[:1500])
+        say("  e6_ver: " + sh_cmd(ADB + ["shell", "dumpsys package com.pinger.textfree | grep -E 'versionName|versionCode|firstInstallTime' | head -3"], 20, "z15v")[:300])
+        # SPIC after reboot
+        sh_cmd(ADB + ["shell", "am start -n com.henrikherzig.playintegritychecker/.MainActivity"], 30, "z15sp0")
+        time.sleep(4)
+        u12 = ui_dump("z15sp1")
+        say("  e6_spic0: " + " | ".join(ui_texts(u12))[:500])
+        say("  e6_spic_tap: " + str(ui_tap(u12, "Make Play Integrity Request")))
+        time.sleep(7)
+        u13 = ui_dump("z15sp2")
+        say("  e6_spic1: " + " | ".join(ui_texts(u13))[:800])
+    except Exception as e:
+        say("  e6 err: " + str(e)[:200])
     tb = sh_cmd(ADB + ["shell", "dumpsys activity activities | grep topResumedActivity"], 30, "z11c")
     if "vending" in tb:
         sh_cmd(ADB + ["shell", "input keyevent 4"], 30, "z12e")
