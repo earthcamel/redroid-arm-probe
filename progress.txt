@@ -179,3 +179,23 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @159s
   --- try 6: force-stop vending ---  @159s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @161s
+  top: topResumedActivity=ActivityRecord{afda33d u0 com.pinger.textfree/.call.activities.TfWelcome} t7}  @169s
+  文字: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @171s
+  magisk logcat: 12-24 13:23:17.874    77    77 F DEBUG   :       #05 pc 0000000000020df0  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-24 13:23:17.874    77    77 F DEBUG   :       #06 pc 000000000004c15c  /system/etc/init/magisk/magiskpolicy (BuildId: db833dd9930843055e5b53f0037a4bf935ebe93d)
+12-24 13:23:17.951    82    82 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 82 (magiskpolicy), pid 82 (magiskpolicy)
+12-24 13:23:17.960    85    85 F DEBUG   : Cmdline: /system/etc/init/magisk/magiskpolicy --live --magisk
+12-24 13:23:17.960    85    85 F   @171s
+=== 86b.3b boot props ===  @171s
+  bp0:   @172s
+  bc: 1  @172s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @172s
+  bp1:   @172s
+  rp: /system/xbin/resetprop
+rc=0  @172s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @172s
+=== 86b.4 spic verdict ===  @172s
+  install: Performing Streamed Install
+Success  @172s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @172s
