@@ -301,3 +301,5 @@ Do not build apps or unattended integrations against it.  @318s
   sad: developer commands are only allowed from an ADB root shell  @319s
   slist: developer commands are only allowed from an ADB root shell  @319s
   am: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @321s
+  top: topResumedActivity=ActivityRecord{fe1254f u0 org.lsposed.manager/.ui.activity.MainActivity} t16}  @331s
+  ui: Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Disable Safe Mode | Prevent entering Safe Mode when system components keep stopping | Hook Debug | Allow dumping of hook debugging information of hooked processes, which may have a performance impact | Dump hook debug info to /data/adb/lspd/log | Settings | 2.2.3 (7982) | Overview | 1 | Mo  @333s
