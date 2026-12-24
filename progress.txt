@@ -187,3 +187,4 @@ Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does
   am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }
 Error type 3
 Error: Activity class {com.talkatone.android/com.talkatone.vedroid.Loading} does not exist.  @239s
+  top: topResumedActivity=ActivityRecord{f459ba5 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t6}  @247s
