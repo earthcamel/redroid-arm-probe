@@ -133,3 +133,29 @@ drwxrwxrwx 2 root root 4096 2026-12-24 14:30 key_db
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @96s
+=== 86b.3 Talkatone ===  @96s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 720.2 MB/s (29722834 bytes in 0.039s)  @96s
+  verifier: 0,0  @96s
+  install: Success  @96s
+  inst logcat: 12-24 14:32:32.179  9765 10118 I ModuleSetResolution: Pending container module APKs: []
+12-24 14:32:32.179  9765 10118 I ModuleSetResolution: Pending non-container module APKs: []
+12-24 14:32:32.365  9765  9831 I ModuleSetResolution: Computing pending module set with APKs: [[MlkitOcrCommon.optional:264934100400], [TfliteDynamiteDynamite.integ:264010405100400], [VisionOcr.optional:264934100000], [AdsFdrDynamite.integ:263500502100000], [Cronetdynamite:264934190400], [Dynamiteloader:264934190000], [Dynamitemodulesa:264934190000], [Dynamitemodulesc:264934190000], [Googlecertificates:264934190000], [Mapsdynamite:264934190000], [Measurementdynamite:264934190000]]
+12-24 14:32:32.367  9765  9831 I ModuleSetResolution: Pending container module APKs: [[MlkitOcrCommon.optional:264934100400], [VisionOcr.optional:264934100000]]
+12-24 14:32:32.367  9765  9831 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 14:32:32.370  9765  9831 I ChimeraCfgMgr: APKs changed, regenerating config
+12-24 14:32:36.218  6088  9174 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 14:32:36.218  6088  9174 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 14:32:36.218  6088  9174 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 14:32:44.999 10199 10461 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/arm64:/system/product/app/webview/webview.apk!/lib/arm64-v8a:/product/lib64:/system/product/lib64
+12-24 14:33:19.500  9765 10482 I GmsDebugLogger: [54] Appsearch.optional_264934100400_2.apk
+12-24 14:33:19.504  9765 10482 I GmsDebugLogger: [54] MapsCoreDynamite.integ_264320701100400_2.apk
+12-24 14:33:19.505  9765 10482 I GmsDebugLogger: [54] IdentityCredentialsPlatform.optional_264934100400_2.apk
+12-24 14:33:19.515  9765 10482 I ModuleSetResolution: Computing pending module set with APKs: [[MlkitOcrCommon.optional:264934100400], [TfliteDynamiteDy  @96s
+  inst ps: root           193     1 10966580  7468 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   97G  33% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @101s
