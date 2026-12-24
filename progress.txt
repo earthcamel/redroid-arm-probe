@@ -134,3 +134,28 @@ Failed to write while dumping service package: Broken pipe  @4s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/ta.apk: 1 file pushed, 0 skipped. 279.7 MB/s (64210198 bytes in 0.219s)  @95s
+  verifier: 0,0  @95s
+  install: Success  @95s
+  inst logcat: 12-24 10:01:38.237 10084 10222 I ModuleSetResolution: Pending container module APKs: [[Appsearch.optional:264934100400], [IdentityCredentialsPlatform.optional:264934100400], [MapsCoreDynamite.integ:264320701100400], [MlkitOcrCommon.optional:264934100400], [VisionOcr.optional:264934100000]]
+12-24 10:01:38.237 10084 10222 I ModuleSetResolution: Pending non-container module APKs: [[TfliteDynamiteDynamite.integ:264010405100400]]
+12-24 10:01:38.324  9815  9859 W Finsky  : [48] PSR is not cached, using PackageManager instead.
+12-24 10:01:38.790  7929 10697 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle
+12-24 10:01:39.084  7929  7929 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-24 10:01:39.084  7929  7929 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-24 10:01:42.075  7929  7929 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0$android-app-LoadedApk$ReceiverDispatcher$Args(LoadedApk.java:1790)
+12-24 10:01:42.075  7929  7929 E BluetoothAdapter: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-24 10:01:45.761  9815  9858 I Finsky  : [47] Component class com.google.android.finsky.wearsupport.WearSupportService disabled via PackageManager.
+12-24 10:01:45.761  9815  9858 I Finsky  : [47] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-24 10:01:51.960  7929 10884 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-24 10:01:51.960  7929 10884 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-24 10:01:51.960  7929 10884 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-24 10:01:52.054  7929  8953 W FastPrintWriter: 	at com.android.server.pm.PackageMana  @96s
+  inst ps: root           198     1 10907188  7644 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
