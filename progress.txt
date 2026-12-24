@@ -471,3 +471,15 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   d5_btn: <node index="3" text="CONTINUE" resource-id="com.pinger.textfree:id/continue_btn" class="android.widget.TextView" package="com.pinger.textfree" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[512,514][688,577]" />  @517s
   d5_et: <node index="0" text="212" resource-id="com.pinger.textfree:id/et_code_area" class="android.widget.EditText" package="com.pinger.textfree" content-desc="" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="true" scrollable="false" long-clickable="true" password="false" selected="false" bounds="[275,325][396,434]" />  @517s
   d5: tap et (335, 379)  @517s
+  d5_texts: Choose Your Number | Let's find a number you'll love | Enter your desired area code | 212 | CONTINUE  @524s
+  d5_top: topResumedActivity=ActivityRecord{d4ac7c u0 com.pinger.textfree/.call.activities.base.AreaCodesActivity} t15}  @524s
+  d5_log: 12-24 15:59:46.869 16359 16461 I server  :  INFO 2026-12-24T15:59:46.869+00:00||INFO| [pool-25-thread-4] List Available Dnx	Authorization:OAuth realm="https://api.pinger.com", oauth_consumer_key="textfree-android", oauth_signature_method="HMAC-SHA1", oauth_timestamp="1798127986", oauth_nonce="dfgdfdyjwnpawwll", oauth_signature="L20uOjHrpy5o4MBHptIvdXA4%2BJY%3D"
+12-24 15:59:46.869 16359 16461 I server  :  INFO 2026-12-24T15:59:46.869+00:00||INFO| [pool-25-thread-4] List Available Dnx	x-client: textfree-android,8.89.1,149_RC_v.89.1_STORE_CONFIG
+12-24 15:59:46.876 13852 15834 D CoreBackPreview: Window{f4613e1 u0 com.pinger.textfree/com.pinger.textfree.call.activities.base.AreaCodesActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f0671f4, mPriority=0}
+12-24 15:59:46.970 16359 16461 E server  :  ERROR 2026-12-24T15:59:46.970+00:00||SEVERE| [pool-25-thread-4] com.pinger.common.messaging.InvalidResponseException: Invalid response code: 403
+12-24 15:59:46.970 16359 16461 E server  : 	at com.pinger.common.net.requests.c.a.a(SourceFile:24)
+12-24 15:59:46.970 16359 16461 E server  : 	at com.pinger.common.net.requests.HttpRequest.n(SourceFile:131)
+12-24 15:59:46.970 16359 16461 E server  : 	at com.pinger.common.net.requests.HttpRequest.a(SourceFile:146)
+12-24 15:59:46.970 16359 16461 E server  : 	at com.pinger.common.net.requests.Request.H(SourceFile:211)
+12-24 15:59:46.970 16359 16461 E server  : 	at com.pinger.common.  @524s
+  e6_btn: tap (600, 545)  @526s
