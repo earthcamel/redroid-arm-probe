@@ -77,6 +77,14 @@ def main():
         tap(tgt['cx'], tgt['cy'])
         time.sleep(5)
 
+    # login chooser: tap Anonymous (no Google account)
+    x = dump("l0"); ns = show("l0", x)
+    for n in ns:
+        if n['text'] == 'Anonymous' or n['desc'] == 'Anonymous':
+            print('tap Anonymous', n['cx'], n['cy'], flush=True)
+            tap(n['cx'], n['cy']); time.sleep(12)
+            break
+
     # main screen: try tap search field
     x = dump("s0"); ns = show("s0", x)
     sfield = None
