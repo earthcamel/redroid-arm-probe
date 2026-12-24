@@ -134,3 +134,6 @@ Failed to write while dumping service package: Broken pipe  @50s
 Failed to write while dumping service package: Broken pipe  @95s
 === 86b.3 Talkatone ===  @95s
   push: /tmp/ta.apk: 1 file pushed, 0 skipped. 277.3 MB/s (63911114 bytes in 0.220s)  @96s
+  install:   @696s
+  vending enable: Package com.android.vending new state: enabled  @696s
+  --- try 1: force-stop vending ---  @698s
