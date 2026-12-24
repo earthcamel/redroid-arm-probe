@@ -404,3 +404,100 @@ Do not build apps or unattended integrations against it.  @346s
   am tf: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @450s
   top2a: topResumedActivity=ActivityRecord{6dfdb3b u0 com.enflick.android.TextNow/authorization.ui.AuthorizationActivity} t20}
   ResumedActivity: ActivityRecord{6dfdb3b u0 com.enflick.android.TextNow/authorization.ui.AuthorizationActivity} t20}  @452s
+  ui_tf_early: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @455s
+  plog2: 12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.crashlytics.android.ndk.JniNativeApi.<clinit>(Unknown Source:24)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.crashlytics.android.ndk.CrashlyticsNdk.onPreExecute(SourceFile:50)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.InitializationTask.onPreExecute(SourceFile:44)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.services.concurrency.AsyncTask.executeOnExecutor(SourceFile:611)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.services.concurrency.PriorityAsyncTask.executeOnExecutor(SourceFile:43)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.Kit.initialize(SourceFile:69)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.Fabric.initializeKits(SourceFile:467)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.Fabric.init(SourceFile:411)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.Fabric.setFabric(SourceFile:369)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.Fabric.with(SourceFile:360)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.enflick.android.TextNow.TextNowApp.safedk_Fabric_with_193c7e94d1e562e6348b3beae444d673(Unknown Source:25)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.enflick.android.TextNow.TextNowApp.initializeFabricAndCrashlytics(SourceFile:415)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.enflick.android.TextNow.TextNowApp.safedk_TextNowApp_onCreate_bd5f99a9cf901e080e37eb8057f96dbe(SourceFile:171)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.enflick.android.TextNow.TextNowApp.onCreate(Unknown Source:8)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1277)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:6805)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2132)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at android.os.Loo  @455s
+  plog3: 12-24 12:25:52.171 16866 16866 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 12:25:52.172 16866 16866 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+12-24 12:25:52.271 16866 16904 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-32-3,0,1] [PairIPFix] Module loaded for package: com.google.android.gms
+12-24 12:25:52.272 16866 16904 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-32-4,0,1] [PairIPFix] App with package name com.google.android.gms does not have Pairip protection, or protection is not recognized, exiting.
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: (com.enflick.android.TextNow)[framework,Hookers,41e2-1a2a803d12b-2-5,0,1] Crash unexpectedly: pkg=com.enflick.android.TextNow, prc=com.enflick.android.TextNow
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: java.lang.UnsatisfiedLinkError: dlopen failed: library "libcrashlytics.so" not found
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1077)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at java.lang.Runtime.loadLibrary0(Runtime.java:998)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at java.lang.System.loadLibrary(System.java:1661)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.crashlytics.android.ndk.JniNativeApi.safedk_JniNativeApi_clinit_e647b76278f6f0bc0e48096f535f2344(SourceFile:13)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.crashlytics.android.ndk.JniNativeApi.<clinit>(Unknown Source:24)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at com.crashlytics.android.ndk.CrashlyticsNdk.onPreExecute(SourceFile:50)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.InitializationTask.onPreExecute(SourceFile:44)
+12-24 12:25:52.319 16866 16866 E LSPosedFramework: 	at io.fabric.sdk.android.services.concurrency.Asyn  @455s
+  tfps:   @455s
+  tfstack: * Task{8d13333 #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{85b336d #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        rootOfTask=true task=Task{85b336d #18 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{61c805c #3 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{46b0ce1 #5 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{45a78eb #4 type=undefined U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+  topDisplayFocusedRootTask=Task{8d13333 #1 type=home}
+      mPreferredTopFocusableRootTask=Task{8d13333 #1 type=home}
+     @455s
+  atl: 12-24 12:25:51.755 13725 13816 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity} from uid 0
+12-24 12:25:51.911 13725 14489 W ActivityTaskManager: takeTaskSnapshot: taskId=19 not found or not visible
+12-24 12:25:54.325 13725 14490 W ActivityTaskManager:   Force finishing activity com.enflick.android.TextNow/authorization.ui.AuthorizationActivity
+12-24 12:25:54.454 13725 13770 W system_server: Long monitor contention with owner binder:13725_A (14490) at int com.android.server.wm.ActivityTaskManagerService$LocalService.finishTopCrashedActivities(com.android.server.wm.WindowProcessController, java.lang.String)(ActivityTaskManagerService.java:6569) waiters=0 in void com.android.server.wm.RootWindowContainer$RankTaskLayersRunnable.run() for 128ms
+12-24 12:25:54.826 13725 13770 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{6dfdb3b u0 com.enflick.android.TextNow/authorization.ui.AuthorizationActivity} t-1 f}}  @455s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: com.enflick.android.TextNow
+    Historical Process Exit for uid=10095
+        ApplicationExitInfo #0:
+          timestamp=2026-12-24 12:25:54.325 pid=16866 realUid=10095 packageUid=10095 definingUid=10095 user=0
+          process=com.enflick.android.TextNow reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-12-24 12:25:30.109 pid=15400 realUid=10095 packageUid=10095 definingUid=10095 user=0
+          process=com.enflick.android.TextNow reason=4 (APP CRASH(EXCEPTION)) subreason=0 (UNKNOWN) status=0
+          importance=300 pss=0.00 rss=0.00 description=crash state=empty trace=null  @455s
+  tflog: 12-24 12:25:52.317 16866 16866 D AndroidRuntime: Shutting down VM
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: FATAL EXCEPTION: main
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: Process: com.enflick.android.TextNow, PID: 16866
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: java.lang.UnsatisfiedLinkError: dlopen failed: library "libcrashlytics.so" not found
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1077)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at java.lang.Runtime.loadLibrary0(Runtime.java:998)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at java.lang.System.loadLibrary(System.java:1661)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at com.crashlytics.android.ndk.JniNativeApi.safedk_JniNativeApi_clinit_e647b76278f6f0bc0e48096f535f2344(SourceFile:13)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at com.crashlytics.android.ndk.JniNativeApi.<clinit>(Unknown Source:24)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at com.crashlytics.android.ndk.CrashlyticsNdk.onPreExecute(SourceFile:50)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at io.fabric.sdk.android.InitializationTask.onPreExecute(SourceFile:44)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at io.fabric.sdk.android.services.concurrency.AsyncTask.executeOnExecutor(SourceFile:611)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at io.fabric.sdk.android.services.concurrency.PriorityAsyncTask.executeOnExecutor(SourceFile:43)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at io.fabric.sdk.android.Kit.initialize(SourceFile:69)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at io.fabric.sdk.android.Fabric.initializeKits(SourceFile:467)
+12-24 12:25:52.320 16866 16866 E AndroidRuntime: 	at io.fabric.sdk.android.Fabric.in  @455s
+  tflic: 12-24 12:25:52.171 16866 16866 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+12-24 12:25:52.172 16866 16866 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+12-24 12:25:52.271 16866 16904 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-32-3,0,1] [PairIPFix] Module loaded for package: com.google.android.gms
+12-24 12:25:52.272 16866 16904 I LSPosedFramework: (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41e2-1a2a803d12b-32-4,0,1] [PairIPFix] App with package name com.google.android.gms does not have Pairip protection, or protection is not recognized, exiting.  @455s
+  top2b: topResumedActivity=ActivityRecord{32dc033 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t18}  @461s
+  ui_tf_mid: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @463s
+  lspdmod: ----part 1 start----
+[ 2026-12-24T12:25:24.823     1000: 14391: 14391 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3837-1a2a8036656-2-1,0,1] [PairIPFix] Module loaded for package: com.android.settings
+[ 2026-12-24T12:25:24.824     1000: 14391: 14391 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3837-1a2a8036656-2-2,0,1] [PairIPFix] App with package name com.android.settings does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-24T12:25:27.957    10095: 15400: 15400 I/LSPosedFramework ] (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3c28-1a2a8037295-2-1,0,1] [PairIPFix] Module loaded for package: com.enflick.android.TextNow
+[ 2026-12-24T12:25:27.958    10095: 15400: 15400 I/LSPosedFramework ] (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3c28-1a2a8037295-2-2,0,1] [PairIPFix] App with package name com.enflick.android.TextNow does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-24T12:25:28.061    10095: 15400: 15508 I/LSPosedFramework ] (com.enflick.android.TextNow)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3c28-1a2a8037295-32-3,0,1] [PairIPF  @463s
+  lspdverb: [ 2026-12-24T12:25:36.235     1002: 16642: 16642 F/DEBUG           ]       #00 pc 0000000000051994  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: 4e07915368c859b1910c68c84a8de75f)
+[ 2026-12-24T12:25:36.235     1002: 16642: 16642 F/DEBUG           ]       #01 pc 0000000000a488c4  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hal::(anonymous namespace)::HciDeathRecipient::serviceDied(unsigned long, android::wp<android::hidl::base::V1_0::IBase> const&)+60) (BuildId: d6906fc1f60cf4a6059bfc0ca0887e26)
+[ 2026-12-24T12:25:36.235     1002: 16642: 16642 F/DEBUG           ]       #02 pc 0000000000047834  /system/lib64/libhidlbase.so (android::hardware::hidl_binder_death_recipient::binderDied(android::wp<android::hardware::IBinder> const&)+112) (BuildId: b41df4268600dfb1759257dbc57af890)
+[ 2026-12-24T12:25:36.235     1002: 16642: 16642 F/DEBUG           ]       #03 pc 0000000000090354  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::reportOneDeath(android::hardware::BpHwBinder::Obituary const&)+136) (BuildId: b41df4268600dfb1759257dbc57af890)
+[ 2026-12-24T12:25:36.235     1002: 16642: 16642 F/DEBUG           ]       #04 pc 000000000009027c  /system/lib64/libhidlbase.so (android::hardware::BpHwBinder::sendObituary()+240) (BuildId: b41df4268600dfb1759257dbc57af890)
+[ 2026-12-24T12:25:36.235     1002: 16642: 16642 F/DEBUG           ]       #05 pc 000000000009365c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::executeCommand(int)+960) (BuildId: b41df4268600dfb1759257dbc57af890)
+[ 2026-12-24T12:25:36.235     1002: 16642: 16642 F/DEBUG           ]       #06 pc 000000000009313c  /system/lib64/libhidlbase.so (android::hardware::IPCThreadState::getAndExecuteCommand()+224) (BuildId: b41df4268600dfb1759257dbc57af890)  @463s
