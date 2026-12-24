@@ -157,3 +157,5 @@ Failed to write while dumping service package: Broken pipe  @95s
   --- try 4: force-stop vending ---  @134s
   am: Starting: Intent { cmp=com.enflick.android.TextNow/authorization.ui.AuthorizationActivity }  @136s
   top: topResumedActivity=ActivityRecord{c8de8b8 u0 com.enflick.android.TextNow/com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity} t8}  @145s
+  文字: Installation failed | The app TextNow is missing required components and must be reinstalled from the Google Play Store. | CLOSE | REINSTALL  @147s
+  --- try 5: force-stop vending ---  @147s
