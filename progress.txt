@@ -170,3 +170,4 @@ Failed to write while dumping service package: Broken pipe  @95s
   top: topResumedActivity=ActivityRecord{e30347f u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t6}  @158s
   文字: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @160s
   --- try 6: force-stop vending ---  @160s
+  am: Starting: Intent { cmp=com.talkatone.android/com.talkatone.vedroid.Loading }  @163s
