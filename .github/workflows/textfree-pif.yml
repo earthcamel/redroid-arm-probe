@@ -106,9 +106,16 @@ jobs:
             echo "  pairipfix retry $i"; sleep 5
           done
           ls -la /tmp/lsposed.zip /tmp/pairipfix.apk
-          timeout 30 adb connect 127.0.0.1:5555 | head -2
-          sleep 8
-          timeout 60 adb -s 127.0.0.1:5555 wait-for-device
+          ok=0
+          for i in $(seq 1 12); do
+            timeout 20 adb connect 127.0.0.1:5555 >/dev/null 2>&1
+            sleep 5
+            bc=$(timeout 20 adb -s 127.0.0.1:5555 shell getprop sys.boot_completed 2>/dev/null | tr -d "\r\n")
+            echo "  devwait $i bc=$bc"
+            if [ "$bc" = "1" ]; then ok=1; break; fi
+          done
+          echo "  devwait ok=$ok"
+          [ "$ok" = "1" ] || { echo "device not up after wait"; exit 1; }
           for i in 1 2 3; do timeout 30 adb -s 127.0.0.1:5555 root; sleep 6; [ "$(timeout 15 adb -s 127.0.0.1:5555 shell id 2>/dev/null | grep -c uid=0)" = "1" ] && break; done
           for i in 1 2 3; do
             timeout 60 adb -s 127.0.0.1:5555 push /tmp/pif.zip /data/local/tmp/pif.zip 2>&1 | tail -1
