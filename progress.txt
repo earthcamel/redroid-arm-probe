@@ -406,3 +406,51 @@ Do not build apps or unattended integrations against it.  @344s
   am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @448s
   top2a: topResumedActivity=ActivityRecord{b02218e u0 com.pinger.textfree/.call.activities.TFSplash} t31}
   ResumedActivity: ActivityRecord{b02218e u0 com.pinger.textfree/.call.activities.TFSplash} t31}  @450s
+  ui_tf_early: Something went wrong | Check that Google Play is enabled on your device and that you're using an up-to-date version before opening the app. If the problem persists try reinstalling the app. | CLOSE  @453s
+  plog2: 12-25 09:35:53.131 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-25 09:35:53.135 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-25 09:35:53.139 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-25 09:35:53.145 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-4,0,1] [PairIPFix] LicenseActivityBypass applied successfully
+12-25 09:35:53.149 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-5,0,1] [PairIPFix] LicenseResponseBypass applied successfully
+12-25 09:35:53.149 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-6,0,1] [PairIPFix] 4/4 hooks applied
+12-25 09:35:53.180 16841 16841 E KeyImport.Activity: com.pairip.vmencryption.KeyImportException: Failed to bind to encryption key transfer service.
+12-25 09:35:53.180 16841 16841 E KeyImport.Activity: 	at com.pairip.vmencryption.KeyImportActiveClient.importEncryptionKey(KeyImportActiveClient.java:66)
+12-25 09:35:53.180 16841 16841 E KeyImport.Activity: 	at com.pairip.vmencryption.KeyImportActivity.onCreate(KeyImportActivity.java:67)  @453s
+  plog3: 12-25 09:35:53.131 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-25 09:35:53.135 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-25 09:35:53.139 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-25 09:35:53.145 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-4,0,1] [PairIPFix] LicenseActivityBypass applied successfully
+12-25 09:35:53.149 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-5,0,1] [PairIPFix] LicenseResponseBypass applied successfully
+12-25 09:35:53.149 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-6,0,1] [PairIPFix] 4/4 hooks applied  @453s
+  tfps: u0_a95       16841 13843 15176944 278288 ep_poll            0 S com.pinger.textfree  @453s
+  tfstack: * Task{e6fb090 #31 type=standard A=10095:com.pinger.textfree U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    topResumedActivity=ActivityRecord{b02218e u0 com.pinger.textfree/.call.activities.TFSplash} t31}
+    * Hist  #0: ActivityRecord{b02218e u0 com.pinger.textfree/.call.activities.TFSplash} t31}
+      packageName=com.pinger.textfree processName=com.pinger.textfree
+      app=ProcessRecord{917709f 16841:com.pinger.textfree/u0a95}
+      Intent { flg=0x10000000 cmp=com.pinger.textfree/.call.activities.TFSplash }
+      rootOfTask=true task=Task{e6fb090 #31 type=standard A=10095:com.pinger.textfree}
+      taskAffinity=10095:com.pinger.textfree
+      mActivityComponent=com.pinger.textfree/.call.activities.TFSplash
+      baseDir=/data/app/~~SxyymdI5M5WSAZgX_BOj6A==/com.pinger.textfree-dWghxfG0exjNIKc6akSI1Q==/base.apk
+      dataDir=/data/user/0/com.pinger.te  @453s
+  atl: 12-25 09:35:52.879 13905 14459 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.pinger.textfree/.call.activities.TFSplash} from uid 0
+12-25 09:35:53.054 13905 16828 W ActivityTaskManager: takeTaskSnapshot: taskId=30 not found or not visible  @453s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  @453s
+  tflog: 12-25 09:35:54.988 16890 16890 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 09:35:54.991 16890 16890 I AndroidRuntime: Using default boot image
+12-25 09:35:54.991 16890 16890 I AndroidRuntime: Leaving lock profiling enabled
+12-25 09:35:55.070 16890 16890 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 09:35:56.125 16890 16890 D AndroidRuntime: Shutting down VM  @453s
+  tflic: 12-25 09:35:53.131 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-25 09:35:53.135 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-25 09:35:53.139 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-25 09:35:53.145 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-4,0,1] [PairIPFix] LicenseActivityBypass applied successfully
+12-25 09:35:53.149 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-5,0,1] [PairIPFix] LicenseResponseBypass applied successfully
+12-25 09:35:53.149 16841 16841 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,41c9-1a2ac8e8d2b-2-6,0,1] [PairIPFix] 4/4 hooks applied
+12-25 09:35:53.180 16841 16841 E KeyImport.Activity: com.pairip.vmencryption.KeyImportException: Failed to bind to encryption key transfer service.
+12-25 09:35:53.180 16841 16841 E KeyImport.Activity: 	at com.pairip.vmencryption.KeyImportActiveClient.importEncryptionKey(KeyImportActiveClient.java:66)
+12-25 09:35:53.180 16841 16841 E KeyImport.Activity: 	at com.pairip.vmencryption.KeyImportActivity.onCreate(KeyImportActivity.java:67)  @453s
+  tfnet: 12-25 09:35:53.432 15664 16141 W A       : (REDACTED) [%s] response code: %d  @453s
+  top2b: topResumedActivity=ActivityRecord{b02218e u0 com.pinger.textfree/.call.activities.TFSplash} t31}  @459s
