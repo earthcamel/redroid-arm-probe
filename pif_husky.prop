@@ -23,7 +23,7 @@ ro.product.first_api_level=34
 
 spoofBuild=true
 spoofProps=true
-spoofProvider=false
+spoofProvider=true
 spoofSignature=false
 spoofVendingFinger=false
 spoofVendingSdk=false
