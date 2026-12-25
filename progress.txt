@@ -176,3 +176,19 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @159s
   --- try 6: force-stop vending ---  @159s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @161s
+  top: topResumedActivity=ActivityRecord{da9cc35 u0 com.pinger.textfree/.call.activities.TfWelcome} t7}  @169s
+  文字: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @171s
+  magisk logcat:   @172s
+=== 86b.3b boot props ===  @172s
+  bp0:   @172s
+  bc: 1  @172s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @172s
+  bp1:   @172s
+  rp: /system/xbin/resetprop
+rc=0  @172s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @172s
+=== 86b.4 spic verdict ===  @172s
+  install: Performing Streamed Install
+Success  @172s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @172s
