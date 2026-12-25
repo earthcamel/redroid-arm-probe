@@ -70,3 +70,9 @@ tricky_store
 - Installing custom sepolicy rules
 - Unable to find preinit dir
 - Done
+  install pfix: Performing Streamed Install
+Success
+  modules3: playintegrityfix
+tricky_store
+zygisk_lsposed
+=== 86a done ===
