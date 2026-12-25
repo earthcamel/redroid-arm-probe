@@ -400,3 +400,69 @@ Do not build apps or unattended integrations against it.  @340s
   stop: LSPosed daemon stopped  @341s
   framework stop/start ...  @408s
   sysui up at 3: 14879  @421s
+  canary:   @440s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash  @442s
+  am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @444s
+  top2a: topResumedActivity=ActivityRecord{6ab8a86 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t33}
+  ResumedActivity: ActivityRecord{6ab8a86 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t33}  @446s
+  ui_tf_early: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @448s
+  plog2: 12-25 04:56:27.489 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-25 04:56:27.493 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-25 04:56:27.498 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-25 04:56:27.504 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-4,0,1] [PairIPFix] LicenseActivityBypass applied successfully
+12-25 04:56:27.508 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-5,0,1] [PairIPFix] LicenseResponseBypass applied successfully
+12-25 04:56:27.508 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-6,0,1] [PairIPFix] 4/4 hooks applied  @448s
+  plog3: 12-25 04:56:27.489 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-25 04:56:27.493 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-25 04:56:27.498 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-25 04:56:27.504 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-4,0,1] [PairIPFix] LicenseActivityBypass applied successfully
+12-25 04:56:27.508 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-5,0,1] [PairIPFix] LicenseResponseBypass applied successfully
+12-25 04:56:27.508 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-6,0,1] [PairIPFix] 4/4 hooks applied  @448s
+  tfps:   @448s
+  tfstack: * Task{3c202c8 #33 type=standard A=10050:com.android.vending U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+      rootOfTask=true task=Task{3c202c8 #33 type=standard A=10050:com.android.vending}
+  * Task{348cbfa #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    * Task{9d03883 #29 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        rootOfTask=true task=Task{9d03883 #29 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{85b5d38 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{c6a3077 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{69df111 #3 t  @448s
+  atl: 12-25 04:56:27.226 14310 16694 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.pinger.textfree/.call.activities.TFSplash} from uid 0
+12-25 04:56:27.394 14310 17006 W ActivityTaskManager: takeTaskSnapshot: taskId=24 not found or not visible
+12-25 04:56:27.401 14310 17006 W ActivityTaskManager: takeTaskSnapshot: taskId=30 not found or not visible
+12-25 04:56:27.794 14310 17006 I ActivityTaskManager: START u0 {act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE dat=playPassPaywall:/... pkg=com.android.vending cmp=com.android.vending/com.google.android.finsky.activities.MainActivityPrivate (has extras)} from uid 10050
+12-25 04:56:27.797 14310 17006 W ActivityTaskManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE dat=playPassPaywall:/... pkg=com.android.vending cmp=com.android.vending/com.google.android.finsky.activities.MainActivityPrivate (has extras) }
+12-25 04:56:27.800 14310 17006 W ActivityTaskManager: Finishing task with all activities already finished
+12-25 04:56:27.800 14310 17006 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{49c4487 u0 com.pinger.textfree/.call.activities.TFSplash} t31 f}}
+12-25 04:56:28.016 14310 16936 W system_server: Long monitor contention with owner android.anim (14356) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=0 in android.app.ActivityTaskManager$RootTaskInfo com.android.server.wm.ActivityTaskManagerService.getFocusedRootTaskInfo() for 138ms
+12-25 04:56:28.018 14310 17006 W ActivityTaskManager: takeTaskSnapshot: taskId=30 not found or not visible
+12-25 04:56:28.050 14310 16936 I ActivityTaskManager: START u0 {act=com.google.android.finsky.LAUNCH_PLAY_PASS_PAYWALL_PAGE cmp=com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity (has extras)} from uid 10050
+12-25 04:56:28.053 14310 16936 I ActivityTaskManager: Add Task{dc5a4a2 #32 type=standard A=10050:com.android.vending} to hidden list because adding Task{3c202c8 #33 type=standard A=10050:com.android.vending}
+12-25 04:56:28.083 14310 16694 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (1448004)
+12-25 04:56:28.216 14310 14352 I ActivityTaskManager: Displayed com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity: +988ms
+12-25 04:56:28.298 14310 14355  @448s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: com.pinger.textfree
+    Historical Process Exit for uid=10095
+        ApplicationExitInfo #0:
+          timestamp=2026-12-25 04:56:27.821 pid=17226 realUid=10095 packageUid=10095 definingUid=10095 user=0
+          process=com.pinger.textfree reason=1 (EXIT_SELF) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null  @448s
+  tflog: 12-25 04:56:27.801 17226 17226 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 04:56:29.368 17459 17459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 04:56:29.372 17459 17459 I AndroidRuntime: Using default boot image
+12-25 04:56:29.372 17459 17459 I AndroidRuntime: Leaving lock profiling enabled
+12-25 04:56:29.454 17459 17459 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 04:56:30.469 17459 17459 D AndroidRuntime: Shutting down VM  @448s
+  tflic: 12-25 04:56:27.489 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+12-25 04:56:27.493 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+12-25 04:56:27.498 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+12-25 04:56:27.504 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-4,0,1] [PairIPFix] LicenseActivityBypass applied successfully
+12-25 04:56:27.508 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-5,0,1] [PairIPFix] LicenseResponseBypass applied successfully
+12-25 04:56:27.508 17226 17226 I LSPosedFramework: (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,434a-1a2ab8eba61-2-6,0,1] [PairIPFix] 4/4 hooks applied
+12-25 04:56:27.748 17250 17289 I Finsky:background: [41] SDT:SDR: No account present, returning NOT_LICENSED for com.pinger.textfree:260183
+12-25 04:56:27.748 17250 17289 I Finsky:background: [41] SDT:SDR: Saving import result code NOT_LICENSED for com.pinger.textfree:260183
+12-25 04:56:27.751 17250 17287 I Finsky:background: [39] SDT:TS: Received NOT_LICENSED result for com.pinger.textfree:260183.
+12-25 04:56:27.751 17250 17287 I Finsky:background: [39] SDT:TS: Sending response with status NOT_LICENSED to com.pinger.textfree:260183
+12-25 04:56:27.753 17250 17284 I Finsky:background: [36] SDT:TS: Resetting existing key import status NOT_LICENSED for com.pinger.textfree:260183 as its export was successful  @448s
