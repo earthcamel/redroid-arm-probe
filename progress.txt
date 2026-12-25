@@ -84,3 +84,53 @@ Success
 tricky_store
 zygisk_lsposed
 === 86a done ===
+=== 86b.1 等设备 ===  @0s
+  [1] 0s state=device  @0s
+  root[1]: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca  @4s
+=== 86b.2 验证 ===  @4s
+  settings: key=zygisk|value=1
+key=bootloop|value=0  @4s
+  modules: playintegrityfix
+tricky_store
+zygisk_lsposed  @4s
+  fp: google/oriole_beta/oriole:Baklava/BP41.250725.006/13939570:user/release-keys  @4s
+  brand: google  @4s
+  zygisk log:   @4s
+  diag props: 0
+1
+user  @4s
+  diag ps: root          5411     1 10878048  5344 __skb_wait_for_more_packets 0 S magiskd
+root          6111     1 10883280  5504 poll_schedule_timeout.constprop.0 0 S zygiskd64  @4s
+  diag pif dir: action.sh
+autopif.sh
+autopif_ota.sh
+classes.dex
+common_func.sh
+module.prop
+pif.prop
+post-fs-data.sh
+security_patch.sh
+service.sh
+uninstall.sh
+webroot
+zygisk  @4s
+  diag zygote maps: fb9b1370a000-fb9b13768000 r-xp 00000000 00:4a 2                          /system/lib64/libzygisk.so
+fb9b1376b000-fb9b1376e000 r--p 0005d000 00:4a 2                          /system/lib64/libzygisk.so
+fb9b13771000-fb9b13772000 rw-p 0005f000 00:4a 2                          /system/lib64/libzygisk.so  @4s
+  diag logcat: 12-25 09:28:17.634  7826  8418 W PIF     : DroidGuard invoke engineGetCertificateChain! Throwing exception...
+12-25 09:28:18.042  7826  7847 W PIF     : DroidGuard invoke engineGetCertificateChain! Throwing exception...
+12-25 09:28:22.694  8742  8945 I Finsky:background: [56] xrt.E(22): Open stream from https://play.googleapis.com/download/by-token/download?token=AOTCm0SPK3V2h2PrQ1sNE2ixG6NonqPgqYellk7UqEnR8fuwqgHvusXJ-gLpNox4ALiY3MNz1ZDGT_V0-uRV9e4YoBLxxv_xtaNhwj8tsUbO8J8-dfK6nzZvNpyBu6f17-sO0p2BqF2nDRK_CiNabiKzsxRSVvYYMiTRiVA12CjCpyg0tP4L54kzHhM-VxK-I7yFOxKGDHoR6UFBFLX-Dd6XuRzurlwsZW-Avvg4MqBFEs3LN_1Z8buxyDIPtQ2nEQNMhOS9NAI3rt4p6VSkbXLIMSqYdfWRTtzaE08YgnM-RkLNga4ODIxnnz-HKVEm-ABMaNQ8CxrfT16iznFQuWz5pIF6of6tiJ2fORbhjKjk5d9Afr2sa0I3kSFSisbZEEQ0q33gVMyGTPQGPa9nw6GkfohKJI1beWH8B_FKpPmW-BPlwU  @5s
+  ver gms: versionName=22.21.16 (140400-454906765)
+Failed to write while dumping service package: Broken pipe  @5s
+  tricky ps: root          5489  5488 13634404 164856 ep_poll            0 S TrickyStore  @5s
+  tricky dir: total 32
+drwxrwxrwx 3 root root 4096 2026-12-25 09:26 .
+drwx------ 8 root root 4096 2026-12-25 09:28 ..
+drwxrwxrwx 2 root root 4096 2026-12-25 09:26 key_db
+-rw-r--r-- 1 root root 5946 2026-12-25 09:26 keybox.xml
+-rw-rw-rw- 1 root root   15 2026-12-25 09:26 security_patch.txt
+-rw-r--r-- 1 root root    @5s
+  ver vending: versionName=55.1.15-31 [0] [PR] 1047245551
+Failed to write while dumping service package: Broken pipe  @5s
+  gms[1]: versionName=22.21.16 (140400-454906765)
+Failed to write while dumping service package: Broken pipe  @5s
