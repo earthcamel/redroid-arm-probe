@@ -152,27 +152,26 @@ jobs:
           timeout 60 $ADB shell "dalvikvm -cp /data/local/tmp/callhash.dex com.pinger.voice.library.Library" 2>&1 | tail -20
           echo "=== callhash done ==="
 
-      - name: P0. mirror probe from GHA
+      - name: P0. TextFree version list probe from GHA
         run: |
           set +e
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
           for u in \
-            "https://apkcombo.com/talkatone/com.talkatone.android/" \
-            "https://apkfab.com/talkatone/com.talkatone.android" \
-            "https://apk.support/app/com.talkatone.android" \
-            "https://apksos.com/app/com.talkatone.android" \
-            "https://apkmonk.com/app/com.talkatone.android/" \
-            "https://apkgk.com/com.talkatone.android" \
-            "https://apkdl.in/app/com.talkatone.android" \
-            "https://apkpure.net/talkatone/com.talkatone.android" \
-            "https://m.apkpure.com/talkatone/com.talkatone.android" \
-            "https://www.apkmirror.com/uploads/?q=talkatone" \
-            "https://talkatone.en.uptodown.com/android" \
-            "https://talkatone.softonic.com/android" \
-            "https://apkdone.com/talkatone/" \
-            "https://moddroid.com/?s=talkatone" \
-            "https://apktada.com/app/com.talkatone.android"; do
-            code=$(curl -sS -L --max-time 25 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" -o /tmp/p0.out -w "%{http_code} %{size_download}" "$u" 2>/dev/null)
+            "https://apkcombo.com/text-free/com.pinger.textfree/old-versions/" \
+            "https://apkpure.com/text-free/com.pinger.textfree/versions" \
+            "https://apkpure.net/text-free/com.pinger.textfree/versions" \
+            "https://m.apkpure.com/text-free/com.pinger.textfree/versions" \
+            "https://apkfab.com/text-free/com.pinger.textfree/versions" \
+            "https://apk.support/app/com.pinger.textfree" \
+            "https://apksos.com/app/com.pinger.textfree" \
+            "https://apkmonk.com/app/com.pinger.textfree/" \
+            "https://apkgk.com/com.pinger.textfree" \
+            "https://apkdl.in/app/com.pinger.textfree" \
+            "https://www.apkmirror.com/uploads/?q=text-free" \
+            "https://apktada.com/app/com.pinger.textfree"; do
+            code=$(curl -sS -L --max-time 25 -A "$UA" -o /tmp/p0.out -w "%{http_code} %{size_download}" "$u" 2>/dev/null)
             echo "$code  $u"
+            [ -s /tmp/p0.out ] && grep -oE '1[2-3]\.[0-9]{1,2}(\.[0-9]+)?|versionCode=[0-9]+|version=[0-9]{6}' /tmp/p0.out | sort -u | head -12
           done
           exit 0
 
