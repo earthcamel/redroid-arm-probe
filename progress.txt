@@ -190,3 +190,19 @@ Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.T
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
 Error type 3
 Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.TFSplash} does not exist.  @160s
+  top: topResumedActivity=ActivityRecord{25d1ed9 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t6}  @168s
+  文字: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @170s
+  magisk logcat:   @170s
+=== 86b.3b boot props ===  @170s
+  bp0:   @170s
+  bc: 1  @170s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @170s
+  bp1:   @171s
+  rp: /system/xbin/resetprop
+rc=0  @171s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @171s
+=== 86b.4 spic verdict ===  @171s
+  install: Performing Streamed Install
+Success  @171s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @171s
