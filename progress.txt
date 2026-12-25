@@ -504,3 +504,5 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   e6_ver: versionCode=260183 minSdk=32 targetSdk=37
     versionName=13.33
       firstInstallTime=2026-12-25 04:50:38  @510s
+  e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @516s
+  e6_spic_tap: (386, 634)  @516s
