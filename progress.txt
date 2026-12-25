@@ -176,3 +176,19 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @159s
   --- try 6: force-stop vending ---  @159s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @162s
+  top: topResumedActivity=ActivityRecord{147dbbb u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}  @170s
+  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @172s
+  magisk logcat:   @172s
+=== 86b.3b boot props ===  @172s
+  bp0:   @172s
+  bc: 1  @172s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @172s
+  bp1:   @172s
+  rp: /system/xbin/resetprop
+rc=0  @172s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @172s
+=== 86b.4 spic verdict ===  @172s
+  install: Performing Streamed Install
+Success  @172s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @172s
