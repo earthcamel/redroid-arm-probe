@@ -466,3 +466,6 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
 12-25 04:56:27.751 17250 17287 I Finsky:background: [39] SDT:TS: Received NOT_LICENSED result for com.pinger.textfree:260183.
 12-25 04:56:27.751 17250 17287 I Finsky:background: [39] SDT:TS: Sending response with status NOT_LICENSED to com.pinger.textfree:260183
 12-25 04:56:27.753 17250 17284 I Finsky:background: [36] SDT:TS: Resetting existing key import status NOT_LICENSED for com.pinger.textfree:260183 as its export was successful  @448s
+  top2b: topResumedActivity=ActivityRecord{6ab8a86 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t33}  @454s
+  ui_tf_mid: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @456s
+  tfsu: tap None  @456s
