@@ -392,3 +392,5 @@ Do not build apps or unattended integrations against it.  @343s
   stop: LSPosed daemon stopped  @344s
   framework stop/start ...  @411s
   sysui up at 3: 14681  @425s
+  canary:   @444s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash  @446s
