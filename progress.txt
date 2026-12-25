@@ -300,3 +300,48 @@ Do not build apps or unattended integrations against it.  @313s
   sad: developer commands are only allowed from an ADB root shell  @314s
   slist: developer commands are only allowed from an ADB root shell  @314s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @316s
+  top: topResumedActivity=ActivityRecord{f229ff8 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}  @326s
+  ui: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @328s
+  plog: 12-25 07:17:16.334  6121  6193 I AppsFilter: interaction: PackageSetting{239b33c io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{2e97aa1 com.henrikherzig.playintegritychecker/10096} BLOCKED
+12-25 07:17:16.359  6121  6121 I AppsFilter: interaction: PackageSetting{239b33c io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{1dd5d43 com.henrikherzig.playintegritychecker/10096} BLOCKED
+12-25 07:18:19.835  6121  6193 I AppsFilter: interaction: PackageSetting{239b33c io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{c9ac59e io.github.vvb2060.keyattestation/10097} BLOCKED
+12-25 07:18:19.845  6121  6121 I AppsFilter: interaction: PackageSetting{239b33c io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{546ba0 io.github.vvb2060.keyattestation/10097} BLOCKED
+12-25 07:18:37.176  6121  6  @328s
+=== 86b.10 root shell check ===  @328s
+  id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) unconfined  @328s
+  ls mod: /data/adb/modules/zygisk_lsposed: total 12192 drwxr-xr-x 6 root root     4096 2026-12-25 07:12 . drwxr-xr-x 5 root root     4096 2026-12-25 07:12 .. -rw-r--r-- 1 root root      265 2026-12-25 07:12 action.sh drwxr-xr-x 2 root shell    4096 2026-12-25 07:12 bin -rwxr--r-- 1 root root     1529 2026-12-25 07:12 daemon -rw-r--r-- 1 root root  4579369 2026-12-25 07:12 daemon.apk -rw-r--r-- 1 root root       61 2026-12-25 07:12 emulated-soft-reboot.sh -rw-r--r-- 1 root root   243660 2026-12-25 07:12 framework.dex -rw-r--r-- 1 root root    15267 2026-12-25 07:12 launcher.png drwxr-xr-x 2 root root     4096 2026-12-25 07:12 lib -rwxr-xr-x 1 root root      353 2026-12-25 07:12 lspctl -rwxr--r-- 1 roo  @328s
+  st: LSPosed 2.2.3 (7982) API: 102 Developer mode: yes Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @329s
+  str:   @329s
+  ldlog: 12-25 07:19:00.795 12978 12978 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9f81; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 0 - 720, 188); packageName: org.lsposed.manager; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null]; isTextSelectable: false
+12-25 07:19:00.795 12978 12978 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9fde; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(286, 56 - 433, 152); package  @329s
+  cat lspctl: #!/system/bin/sh |  | script=$(realpath "$0") | dir=${script%/*} |  | if [ -z "$BOOTCLASSPATH" ]; then |   echo "lspctl: Android runtime environment is unavailable; use su instead of tsu" >&2 |   exit 1 | fi |  | exec /system/bin/app_process \ |   -Djava.class.path="$dir/daemon.apk" \ |   -Xnoimage-dex2oat \ |   /system/bin --nice-name=lspctl org.lsposed.lspd.cli.CliMain "$@"  @329s
+  dstr:   @329s
+  dbg: developer commands are only allowed from an ADB root shell | 12-25 07:19:53.672 13432 13432 D AndroidRuntime: Calling main entry org.lsposed.lspd.cli.CliMain | 12-25 07:19:53.714  5971  5997 E LSPosed-CliOriginVerifier: no su process found  @330s
+=== 86b.11 lspd db inspect ===  @330s
+  pull: /data/adb/lspd/config/modules_config.db: 1 file pulled, 0 skipped. 96.7 MB/s (61440 bytes in 0.001s)  @330s
+  schema: ('table', 'android_metadata', 'CREATE TABLE android_metadata (locale TEXT)')  @330s
+  schema: ('table', 'modules', 'CREATE TABLE modules (module_pkg_name text PRIMARY KEY NOT NULL,apk_path text)')  @330s
+  schema: ('index', 'sqlite_autoindex_modules_1', None)  @330s
+  schema: ('table', 'modules_state', 'CREATE TABLE modules_state(module_pkg_name text NOT NULL, user_id integer NOT NULL, enabled BOOLEAN DEFAULT 0,scope_request_blocked BOOLEAN DEFAULT 0,CHECK (enabled IN (0, 1)),CHECK (scope_request_blocked IN (0, 1)),PRIMARY KEY (module_pkg_name, user_id),CONSTRAINT modules_state_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @330s
+  schema: ('index', 'sqlite_autoindex_modules_state_1', None)  @330s
+  schema: ('table', 'scope', 'CREATE TABLE scope (module_pkg_name text NOT NULL,app_pkg_name text NOT NULL,user_id integer NOT NULL,PRIMARY KEY (module_pkg_name, app_pkg_name, user_id),CONSTRAINT scope_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @330s
+  schema: ('index', 'sqlite_autoindex_scope_1', None)  @330s
+  schema: ('table', 'module_configs', 'CREATE TABLE module_configs (module_pkg_name text NOT NULL,user_id integer NOT NULL,group_name text NOT NULL,key_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (module_pkg_name, user_id, group_name, key_name),CONSTRAINT config_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @330s
+  schema: ('index', 'sqlite_autoindex_module_configs_1', None)  @330s
+  schema: ('table', 'app_configs', 'CREATE TABLE app_configs (app_pkg_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (app_pkg_name))')  @330s
+  schema: ('index', 'sqlite_autoindex_app_configs_1', None)  @330s
+  schema: ('table', 'lspd_configs', 'CREATE TABLE lspd_configs (key_name text NOT NULL PRIMARY KEY,data blob NOT NULL)')  @330s
+  schema: ('index', 'sqlite_autoindex_lspd_configs_1', None)  @330s
+  rows android_metadata: [('en_US',)]  @330s
+  rows modules: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', '/data/app/~~ahCKs4ZjuF8MlFGpVmO9nA==/io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix-7kXAUXS3_AdFp8-OnE7lcw==/base.apk')]  @330s
+  rows modules_state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1, 0)]  @330s
+  rows scope: []  @330s
+  rows module_configs: []  @330s
+  rows app_configs: []  @330s
+  rows lspd_configs: [('misc_path', b'\xac\xed\x00\x05t\x008/data/misc/apexdata/b008a9d6-d87f-4ffd-9fd9-f3ae4ac9b39a'), ('enable_developer_mode', b'\xac\xed\x00\x05sr\x00\x11java.lang.Boolean\xcd r\x80\xd5\x9c\xfa\xee\x02\x00\x01Z\x00\x05valuexp\x01')]  @330s
+=== 86b.8 lspd files ===  @330s
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-25T07:12:57.311627.log props.txt verbose_2026-12-25T07:12:57.30709.log  /data/adb/lspd/log.old: kmsg.log modules_2026-12-25T07:12:50.414792.log props.txt verbose_2026-12-25T07:12:50.413985.log  @330s
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json  @330s
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="checked" value="true" />     <boolean name="never_show_welcome" value="true" /> </map>  @330s
