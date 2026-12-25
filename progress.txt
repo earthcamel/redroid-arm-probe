@@ -192,3 +192,13 @@ Success  @171s
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @171s
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @183s
   btn: (386, 634)  @183s
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @201s
+  spic logcat: 12-25 04:35:45.332  6059  6099 W ziparchive: Unable to open '/data/app/~~aZpe01y8nO_o7x9vMP6qUQ==/com.henrikherzig.playintegritychecker-hugrygvw7EyYFTMbO8_48Q==/base.dm': No such file or directory
+12-25 04:35:45.332  6059  6099 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +796ms
+12-25 04:35:45.755  6059  8378 D CoreBackPreview: Window{b5c4d8e u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-25 04:35:45.755  6059  8636 W InputManager-JNI: Input channel object 'b5c4d8e Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-25 04:35:49.858 12429 12493 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-25 04:35:56.669 12429 12489 I PlayCore: UID: [10096]  PID: [12429] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=VzhxNUJLcjhZRXRTN0h0bGR4aE5CQkRoUGR4MGFPaWF0cVRRdkhsSTZHbms3dE5nN0M=
+12-25 04:35:56.670 12429 12526 I PlayCore: UID: [10096]  PID: [12429] IntegrityService : Initiate binding to the service.
+12-25 04:35:56.689 10527 10527 D BoundBrokerSvc: onBind: Intent { act=co  @201s
+  tricky log:   @201s
