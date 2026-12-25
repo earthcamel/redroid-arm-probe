@@ -169,3 +169,17 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @159s
   --- try 6: force-stop vending ---  @159s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @161s
+  top: topResumedActivity=ActivityRecord{6655f45 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}  @169s
+  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @171s
+  magisk logcat:   @171s
+=== 86b.3b boot props ===  @171s
+  bp0:   @171s
+  bc: 1  @171s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @171s
+  bp1:   @171s
+  rp: /system/xbin/resetprop
+rc=0  @171s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @172s
+=== 86b.3c pifork autopif4 --strong ===  @172s
+  pifdir: action.sh app_replace_list.txt autopif4.sh classes.dex common_func.sh common_setup.sh example.pif.prop killpi.sh migrate.sh module.prop post-fs-data.sh service.sh zygisk  @172s
