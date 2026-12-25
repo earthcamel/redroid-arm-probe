@@ -411,3 +411,4 @@ Do not build apps or unattended integrations against it.  @344s
   push: /tmp/mc3.db: 1 file pushed, 0 skipped. 371.6 MB/s (61440 bytes in 0.000s)  @344s
   stop: LSPosed daemon stopped  @345s
   framework stop/start ...  @412s
+  sysui up at 3: 14913  @425s
