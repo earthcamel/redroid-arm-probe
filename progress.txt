@@ -401,3 +401,8 @@ Do not build apps or unattended integrations against it.  @344s
   framework stop/start ...  @412s
   sysui up at 3: 14584  @426s
   vend off: Package com.android.vending new state: disabled-user  @439s
+  canary:   @445s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash  @447s
+  am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @448s
+  top2a: topResumedActivity=ActivityRecord{b02218e u0 com.pinger.textfree/.call.activities.TFSplash} t31}
+  ResumedActivity: ActivityRecord{b02218e u0 com.pinger.textfree/.call.activities.TFSplash} t31}  @450s
