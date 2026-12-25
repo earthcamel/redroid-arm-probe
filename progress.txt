@@ -480,3 +480,4 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   top2b: topResumedActivity=ActivityRecord{eed82a9 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t33}  @458s
   ui_tf_mid: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @460s
   tfsu: tap None  @460s
+  tfsu_top: topResumedActivity=ActivityRecord{eed82a9 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t33}  @465s
