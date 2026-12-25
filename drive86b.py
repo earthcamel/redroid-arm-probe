@@ -143,6 +143,7 @@ if dev:
     say("=== 86b.3c pifork autopif4 --strong ===")
     say("  pifdir: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules/playintegrityfix/ 2>&1 | tr '\\n' ' '"], 30, "po0")[:400])
     say("  autopif4: " + sh_cmd(ADB + ["shell", "su -c 'sh /data/adb/modules/playintegrityfix/autopif4.sh --strong'"], 240, "po1")[-1500:])
+    say("  vlog: " + sh_cmd(ADB + ["shell", "su -c \"sed -i 's/^verboseLogs=0/verboseLogs=1/' /data/adb/modules/playintegrityfix/custom.pif.prop; grep verboseLogs /data/adb/modules/playintegrityfix/custom.pif.prop\""], 30, "po1b")[:200])
     say("  custompif: " + sh_cmd(ADB + ["shell", "cat /data/adb/modules/playintegrityfix/custom.pif.prop 2>&1 | tr '\\n' ' '"], 30, "po2")[:900])
     say("  secpatch: " + sh_cmd(ADB + ["shell", "cat /data/adb/tricky_store/security_patch.txt 2>&1 | tr '\\n' ' '"], 30, "po3")[:300])
     say("=== 86b.4 spic verdict ===")

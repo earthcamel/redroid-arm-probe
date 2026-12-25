@@ -233,6 +233,8 @@ jobs:
           timeout -k 5 1500 python3 -u drive86b.py > /tmp/d3.out 2>&1
           rc=$?
           tail -300 /tmp/d3.out
+          echo "---- key lines ----"
+          grep -nE "ka ui|ui5:|ui2:|e6_spic|NO_INTEGRITY|MEETS" /tmp/d3.out | head -30
           echo "---- head 80 ----"
           head -80 /tmp/d3.out
           echo "---- install lines ----"
