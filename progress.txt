@@ -485,3 +485,7 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   d5_btn: none  @495s
   d5_et: none  @495s
   d5: tap et None  @495s
+  d5_texts: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @502s
+  d5_top: topResumedActivity=ActivityRecord{6670ea3 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t33}  @502s
+  d5_log:   @502s
+  e6_btn: tap None  @504s
