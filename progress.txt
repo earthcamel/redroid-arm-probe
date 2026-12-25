@@ -165,3 +165,7 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @110s
   --- try 2: force-stop vending ---  @110s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @112s
+  top: topResumedActivity=ActivityRecord{34ea590 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t12}  @120s
+  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @122s
+  --- try 3: force-stop vending ---  @122s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @124s
