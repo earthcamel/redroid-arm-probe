@@ -179,3 +179,22 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @159s
   --- try 6: force-stop vending ---  @159s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @161s
+  top: topResumedActivity=ActivityRecord{616f219 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t24}  @169s
+  文字: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @171s
+  magisk logcat:   @171s
+=== 86b.3b boot props ===  @171s
+  bp0:   @171s
+  bc: 1  @171s
+  pif svc: cat: /sys/fs/selinux/enforce: No such file or directory
+rc=0  @171s
+  bp1:   @172s
+  rp: /system/xbin/resetprop
+rc=0  @172s
+  bp2: green ,1 ,locked ,green ,locked ,enforcing  @172s
+=== 86b.3c pif.prop check ===  @172s
+  pifprop: # KOWX712 PIF pif.prop — husky CANARY (autopif4 --strong 产出, 2026-12-25) MANUFACTURER=Google MODEL=Pixel 8 Pro FINGERPRINT=google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys BRAND=google PRODUCT=husky_beta DEVICE=husky RELEASE=CANARY ID=ZP11.261120.006 INCREMENTAL=17159518 TYPE=user TAGS=release-keys SECURITY_PATCH=2026-12-05 DEVICE_INITIAL_SDK_INT=34  ro.build.fingerprint=google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys ro.build.id=ZP11.261120.006 ro.product.device=husky ro.product.name=husky_beta ro.build.version.security_patch=2026-12-05 ro.board.first_api_level=32 ro.product.first_api_level=34  spoofBuild=true spoofProps=true spoofProvider=true spoofSignature=false spoofVendingFinger=false spoofVendingSdk=false verboseLogs=true  @172s
+  secpatch: all=2026-12-05  @172s
+=== 86b.4 spic verdict ===  @172s
+  install: Performing Streamed Install
+Success  @172s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @172s
