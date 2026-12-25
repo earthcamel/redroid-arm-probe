@@ -292,3 +292,7 @@ Do not build apps or unattended integrations against it.  @317s
 === 86b.9 pairipfix enable ===  @317s
   ppkg: package:io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix  @317s
   mlist: developer commands are only allowed from an ADB root shell  @317s
+  men: developer commands are only allowed from an ADB root shell  @317s
+  sad: developer commands are only allowed from an ADB root shell  @318s
+  slist: developer commands are only allowed from an ADB root shell  @318s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @320s
