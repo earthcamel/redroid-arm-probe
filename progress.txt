@@ -242,3 +242,16 @@ Success  @412s
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @412s
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @424s
   btn: (386, 634)  @424s
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @441s
+  spic logcat: 12-25 07:01:30.191  7686  7727 W ziparchive: Unable to open '/data/app/~~rHSa5aU6MYiNPzfmozjXSg==/com.henrikherzig.playintegritychecker-sCPoy-njARPt3pTL-cyTJg==/base.dm': No such file or directory
+12-25 07:01:30.191  7686  7727 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +794ms
+12-25 07:01:30.639  7686  9839 D CoreBackPreview: Window{23acb17 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-25 07:01:30.639  7686  8181 W InputManager-JNI: Input channel object '23acb17 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-25 07:01:35.517 13235 13280 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-25 07:01:41.460 13235 13275 I PlayCore: UID: [10096]  PID: [13235] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=ZXBCSTdZdjk3VXhGMFFEaVJ5WjlrNThNVlRNeHMxTmJnWUpKdDVnYnlkYWpHOVVjMXQ=
+12-25 07:01:41.461 13235 13307 I PlayCore: UID: [10096]  PID: [13235] IntegrityService : Initiate binding to the service.
+12-25 07:01:41.467 10277 10277 D BoundBrokerSvc: onBind: Intent { act=co  @441s
+  tricky log: 12-25 06:57:43.328  7021  7167 E TrickyStore: invalid security patch at line 0: 
+12-25 06:57:43.328  7021  7167 I TrickyStore: use securityPatchLevel=-2 vendorSecurityPatchLevel=-2 bootSecurityPatchLevel=-2
+12-25 06:57:43.339  7021  7167 I TrickyStore: use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205
+12-25 06:57:43.348  7021  7167 I TrickyStore: use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205  @441s
