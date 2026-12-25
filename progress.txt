@@ -185,3 +185,59 @@ rc=0  @171s
   bp2: green ,1 ,locked ,green ,locked ,enforcing  @171s
 === 86b.3c pifork autopif4 --strong ===  @171s
   pifdir: action.sh app_replace_list.txt autopif4.sh classes.dex common_func.sh common_setup.sh example.pif.prop killpi.sh migrate.sh module.prop post-fs-data.sh service.sh zygisk  @171s
+  autopif4: g to PRODUCT field and "ro.product.name" property ...
+- Simple entry SECURITY_PATCH found, changing to SECURITY_PATCH field and "ro.build.version.security_patch" property ...
+- Simple entry DEVICE_INITIAL_SDK_INT found, changing to DEVICE_INITIAL_SDK_INT field and "ro.product.first_api_level" property ...
+- Missing default fields found, deriving from FINGERPRINT ...
+- Adding Advanced Settings entries ...
+# Build Fields
+MANUFACTURER=Google
+MODEL=Pixel 8 Pro
+FINGERPRINT=google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys
+BRAND=google
+PRODUCT=husky_beta
+DEVICE=husky
+RELEASE=CANARY
+ID=ZP11.261120.006
+INCREMENTAL=17159518
+TYPE=user
+TAGS=release-keys
+SECURITY_PATCH=2026-12-05
+DEVICE_INITIAL_SDK_INT=34
+
+# System Properties
+ro.build.fingerprint=google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys
+ro.build.id=ZP11.261120.006
+ro.product.device=husky
+ro.product.name=husky_beta
+ro.build.version.security_patch=2026-12-05
+ro.board.first_api_level=32
+ro.product.first_api_level=34
+
+# Advanced Settings
+spoofBuild=1
+spoofProps=1
+spoofProvider=0
+spoofSignature=0
+spoofVendingFinger=0
+spoofVendingSdk=0
+verboseLogs=0
+
+# Canary Released: 2026-12-15
+# Estimated Expiry: 2027-01-26
+
+- Installing new prop ...
+cp 'custom.pif.prop'
+
+- Updating Tricky Store security_patch.txt ...
+all=2026-12-05
+
+- Killing any running GMS DroidGuard/Play Store processes ...
+Killed com.google.android.gms.unstable(9684) with signal 15
+Killed com.android.vending(12447) with signal 15  @411s
+  custompif: # Build Fields MANUFACTURER=Google MODEL=Pixel 8 Pro FINGERPRINT=google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys BRAND=google PRODUCT=husky_beta DEVICE=husky RELEASE=CANARY ID=ZP11.261120.006 INCREMENTAL=17159518 TYPE=user TAGS=release-keys SECURITY_PATCH=2026-12-05 DEVICE_INITIAL_SDK_INT=34  # System Properties ro.build.fingerprint=google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys ro.build.id=ZP11.261120.006 ro.product.device=husky ro.product.name=husky_beta ro.build.version.security_patch=2026-12-05 ro.board.first_api_level=32 ro.product.first_api_level=34  # Advanced Settings spoofBuild=1 spoofProps=1 spoofProvider=0 spoofSignature=0 spoofVendingFinger=0 spoofVendingSdk=0 verboseLogs=0  # Canary Released: 2026-12-15 # Estimated Expiry: 2027-01-26  @411s
+  secpatch: all=2026-12-05  @411s
+=== 86b.4 spic verdict ===  @411s
+  install: Performing Streamed Install
+Success  @411s
+  am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @411s
