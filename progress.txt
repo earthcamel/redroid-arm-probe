@@ -241,3 +241,5 @@ Killed com.android.vending(12447) with signal 15  @411s
   install: Performing Streamed Install
 Success  @411s
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @411s
+  ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @423s
+  btn: (386, 634)  @423s
