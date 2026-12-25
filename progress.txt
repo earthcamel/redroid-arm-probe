@@ -438,3 +438,4 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
 12-25 00:37:13.229 16136 16136 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
 12-25 00:37:15.325 16136 16136 D AndroidRuntime: Shutting down VM  @447s
   tflic:   @447s
+  top2b: topResumedActivity=ActivityRecord{7e3f52c u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t11}  @453s
