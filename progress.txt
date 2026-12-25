@@ -356,3 +356,54 @@ Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.T
 /data/data/org.lsposed.manager/files/repo.json
 /data/user/0/org.lsposed.manager/files/repo.json  @327s
   sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>  @327s
+  mgr strings: ules and provide feedback to the module developers. ddAllow dumping of hook debugging information of hooked p
+ect all Deselect all selected apps? Developer mode Device Dex Optimizer Wrapper Dialog Disable Sa
+nd LSPosed, or submit a full log to the developers. ffThis module cannot be loaded because it's installed on 
+ay impact performance Tips for module developer 55Tonal algorithm used to derive the Material 3 palette T  @337s
+  db tables: total 124 drwxrwxrwx 2 root root  4096 2026-12-25 00:28 . drwxrwxrwx 5 root root  4096 2026-12-25 00:28 .. -rw------- 1 root root 61440 2026-12-25 00:28 modules_config.db -rw------- 1 root root 32768 2026-12-25 00:34 modules_config.db-shm -rw------- 1 root root 20632 2026-12-25 00:34 modules_config.  @337s
+=== 86b.6 lspctl ===  @337s
+  ls lsp: action.sh
+bin
+daemon
+daemon.apk
+emulated-soft-reboot.sh
+framework.dex
+launcher.png
+lib
+lspctl
+lspd
+machikado
+manager.apk
+mazoku
+module.prop
+oat
+package.pb
+sepolicy.rule
+service.sh
+uninstall.sh
+zn_modules.txt
+zygisk  @337s
+  ps lsp: root          7719  7713 14004760 167364 ep_poll            0 S lspd
+u0_a97       12224  7971 15347016 323292 ep_poll            0 S org.lsposed.manager  @337s
+  help: Usage: lspctl [-hV] [--json] COMMAND
+Interactively debug LSPosed modules from a computer. Enable developer mode for full function.
+  -h, --help      Show this help message and exit.
+      --json      Print JSON for the current interactive session.
+  -V, --version   Print version information and exit.
+Commands:
+  status      Show LSPosed daemon status.
+  stop        Stop the LSPosed daemon.
+  module      Inspect or change Xposed modules.
+  scope       Inspect or change Xposed module scopes.
+  hook-debug  Inspect, configure, or dump hook debugging information.
+
+This CLI is intended for humans and AI agents debugging modules through ADB.
+It is not a stable control protocol. Everything may change without notice.
+Do not build apps or unattended integrations against it.  @338s
+  @338s
+=== 86b done ===  @338s
+=== 86b.12 scope fix + restart lspd + Talkatone ===  @338s
+  pkg: io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix  @338s
+  scope now: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.android.settings', 0)]  @338s
+  push: /tmp/mc3.db: 1 file pushed, 0 skipped. 452.0 MB/s (61440 bytes in 0.000s)  @338s
+  stop: LSPosed daemon stopped  @339s
