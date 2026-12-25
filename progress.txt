@@ -494,3 +494,12 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   d5_log:   @499s
   e6_btn: tap None  @501s
   e6_lc_n: total=127 keep=0  @509s
+  e6_texts: Sign in - Google Accounts | Google | Sign in | Use your Google Account. The account will be added to this device and available to other Google apps. | &#10; | Learn more about using your account | Forgot email? | Create account | NEXT  @511s
+  e6_top: topResumedActivity=ActivityRecord{a932d29 u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity} t33}  @511s
+  e6_ls:   @511s
+  e6_prefs_keys: parse_err:no element found: line 1, column 0,   @511s
+  e6_ver: versionCode=260183 minSdk=32 targetSdk=37
+    versionName=13.33
+      firstInstallTime=2026-12-25 07:15:59  @511s
+  e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @517s
+  e6_spic_tap: (386, 634)  @517s
