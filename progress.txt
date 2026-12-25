@@ -474,3 +474,5 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   e6_ls:   @509s
   e6_prefs_keys: parse_err:no element found: line 1, column 0,   @509s
   e6_ver:   @509s
+  e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @515s
+  e6_spic_tap: (386, 634)  @515s
