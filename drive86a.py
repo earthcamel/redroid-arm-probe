@@ -36,7 +36,7 @@ say("  " + sh_cmd(ADB + ["shell", "magisk --sqlite \"INSERT OR REPLACE INTO sett
 say("  settings: " + sh_cmd(ADB + ["shell", "magisk --sqlite \"SELECT key,value FROM settings\""], 60, "z2")[:200])
 
 say("=== 86a.2 PIF 安装 ===")
-say("  " + sh_cmd(ADB + ["shell", "magisk --install-module /data/local/tmp/pif.zip"], 120, "p1")[-300:])
+say("  " + sh_cmd(ADB + ["shell", "magisk --install-module /data/local/tmp/pifork.zip"], 120, "p1")[-300:])
 say("  modules: " + sh_cmd(ADB + ["shell", "ls /data/adb/modules"], 60, "p2")[:200])
 say("  pif.prop: " + sh_cmd(ADB + ["shell", "for d in /data/adb/modules_update/playintegrityfix /data/adb/modules/playintegrityfix; do [ -f $d/pif.prop ] && sed -i -e 's/^spoofProvider=.*/spoofProvider=true/' -e 's/^spoofVendingSdk=.*/spoofVendingSdk=true/' -e 's/^DEVICE_INITIAL_SDK_INT=.*/DEVICE_INITIAL_SDK_INT=25/' $d/pif.prop && echo patched $d; done; grep -h -E 'spoofProvider|spoofVendingSdk|DEVICE_INITIAL_SDK_INT' /data/adb/modules_update/playintegrityfix/pif.prop /data/adb/modules/playintegrityfix/pif.prop 2>/dev/null"], 30, "p3")[:300])
 say("=== 86a.3 TrickyStore ===")
