@@ -272,3 +272,5 @@ Success  @475s
   install mgr: Success  @492s
   resolve: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false org.lsposed.manager/.ui.activity.MainActivity  @492s
   am: Starting: Intent { cmp=org.lsposed.manager/.ui.activity.MainActivity }  @492s
+  resumed: topResumedActivity=ActivityRecord{ba47829 u0 org.lsposed.manager/.ui.activity.MainActivity} t28}   ResumedActivity: ActivityRecord{ba47829 u0 org.lsposed.manager/.ui.activity.MainActivity} t28} Failed to write while dumping service activity: Broken pipe  @500s
+  ui: System ABI | arm64-v8a (4K) | Parasitic Manager Recommended | LSPosed now supports system parasitization to avoid detection. You can open the parasitic manager from the notification. It is recommended to uninstall the current application. | Never show | OK  @502s
