@@ -134,3 +134,29 @@ Failed to write while dumping service package: Broken pipe  @5s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 TextFree 13.33 (xapk base+splits) ===  @95s
+  tfx apks: com.pinger.textfree.apk,config.arm64_v8a.apk,config.en.apk,config.xxhdpi.apk  @95s
+  verifier: 0,0  @95s
+  install-multiple: Success  @95s
+  inst logcat: 12-25 00:47:32.191  8047  9502 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 00:47:32.191  8047  9502 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 00:47:32.240  8047  9502 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 00:47:32.240  8047  9502 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 00:47:32.240  8047  9502 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 00:48:17.305  8047 10175 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 00:48:17.305  8047 10175 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 00:48:17.305  8047 10175 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 00:48:37.391  9656 11205 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/arm64:/system/product/app/webview/webview.apk!/lib/arm64-v8a:/product/lib64:/system/product/lib64
+12-25 00:49:02.371  8047 10175 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 00:49:02.371  8047 10175 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 00:49:02.371  8047 10175 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 00:49:02.862  8047  8162 W PackageParsing: No actions in intent-filter at /data/app/vmdl765881976.tmp/base.apk Binary XML file line #1559
+12-25 00:49:02.862  8047  8162 W PackageParsing: No actions in intent-filter at /data/app/vmdl765881976.tmp/base.apk Binary XML file line #1567
+12-25 00:49:02.862  @96s
+  inst ps: root           182     1 10985012  7436 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
