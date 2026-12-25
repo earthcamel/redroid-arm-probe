@@ -160,3 +160,7 @@ Failed to write while dumping service package: Broken pipe  @95s
   文字: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @111s
   --- try 2: force-stop vending ---  @111s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @113s
+  top: topResumedActivity=ActivityRecord{d5c0019 u0 com.pinger.textfree/.call.activities.TfWelcome} t7}  @121s
+  文字: Welcome to TextFree | Text or call anyone with a free personal phone number! | Log In | Sign Up  @123s
+  --- try 3: force-stop vending ---  @123s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @125s
