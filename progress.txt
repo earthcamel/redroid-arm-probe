@@ -154,3 +154,5 @@ Failed to write while dumping service package: Broken pipe  @95s
 /dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @97s
   vending enable: Package com.android.vending new state: enabled  @97s
   --- try 1: force-stop vending ---  @99s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @101s
+  top: topResumedActivity=ActivityRecord{bf17595 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t9}  @109s
