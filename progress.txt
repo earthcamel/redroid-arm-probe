@@ -475,3 +475,7 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   d5_btn: none  @496s
   d5_et: none  @496s
   d5: tap et None  @496s
+  d5_texts: WebView Browser Tester 125.0.6422.113 | https://www.google.com/  @503s
+  d5_top: topResumedActivity=ActivityRecord{37d5564 u0 org.chromium.webview_shell/.WebViewBrowserActivity} t33}  @503s
+  d5_log:   @503s
+  e6_btn: tap None  @505s
