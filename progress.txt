@@ -492,3 +492,5 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   d5_texts: NEXT  @499s
   d5_top: topResumedActivity=ActivityRecord{a932d29 u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity} t33}  @499s
   d5_log:   @499s
+  e6_btn: tap None  @501s
+  e6_lc_n: total=127 keep=0  @509s
