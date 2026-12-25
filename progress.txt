@@ -345,3 +345,32 @@ Do not build apps or unattended integrations against it.  @316s
 /data/data/org.lsposed.manager/files/repo.json
 /data/user/0/org.lsposed.manager/files/repo.json  @333s
   sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>  @333s
+  mgr strings: ules and provide feedback to the module developers. ddAllow dumping of hook debugging information of hooked p
+ect all Deselect all selected apps? Developer mode Device Dex Optimizer Wrapper Dialog Disable Sa
+nd LSPosed, or submit a full log to the developers. ffThis module cannot be loaded because it's installed on 
+ay impact performance Tips for module developer 55Tonal algorithm used to derive the Material 3 palette T  @342s
+  db tables: total 124 drwxrwxrwx 2 root root  4096 2026-12-25 00:46 . drwxrwxrwx 5 root root  4096 2026-12-25 00:46 .. -rw------- 1 root root 61440 2026-12-25 00:45 modules_config.db -rw------- 1 root root 32768 2026-12-25 00:52 modules_config.db-shm -rw------- 1 root root 20632 2026-12-25 00:52 modules_config.  @343s
+=== 86b.6 lspctl ===  @343s
+  ls lsp: action.sh
+bin
+daemon
+daemon.apk
+emulated-soft-reboot.sh
+framework.dex
+launcher.png
+lib
+lspctl
+lspd
+machikado
+manager.apk
+mazoku
+module.prop
+oat
+package.pb
+sepolicy.rule
+service.sh
+uninstall.sh
+zn_modules.txt
+zygisk  @343s
+  ps lsp: root          7679  7673 14307864 166156 ep_poll            0 S lspd
+u0_a98       13496  7986 15052916 271376 ep_poll            0 S org.lsposed.manager  @343s
