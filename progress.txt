@@ -396,3 +396,5 @@ Do not build apps or unattended integrations against it.  @339s
   stop: LSPosed daemon stopped  @341s
   framework stop/start ...  @408s
   sysui up at 3: 14457  @421s
+  vend off: Package com.android.vending new state: disabled-user  @434s
+  canary:   @440s
