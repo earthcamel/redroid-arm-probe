@@ -225,3 +225,10 @@ Success  @236s
   install mgr: Success  @253s
   resolve: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false org.lsposed.manager/.ui.activity.MainActivity  @253s
   am: Starting: Intent { cmp=org.lsposed.manager/.ui.activity.MainActivity }  @253s
+  resumed: topResumedActivity=ActivityRecord{972cbd2 u0 org.lsposed.manager/.ui.activity.MainActivity} t28}   ResumedActivity: ActivityRecord{972cbd2 u0 org.lsposed.manager/.ui.activity.MainActivity} t28} Failed to write while dumping service activity: Broken pipe  @261s
+  ui: System ABI | arm64-v8a (4K) | Parasitic Manager Recommended | LSPosed now supports system parasitization to avoid detection. You can open the parasitic manager from the notification. It is recommended to uninstall the current application. | Never show | OK  @263s
+  lsp log: 12-25 07:18:37.370 12816 12816 W lsposed.manager: Core platform API violation: Ljava/lang/ClassLoader;->classTable:J from Lcom/android/internal/os/Zygote; using JNI
+12-25 07:18:37.371 12816 12816 W lsposed.manager: Core platform API violation: Ldalvik/system/BaseDexClassLoader;->pathList:Ldalvik/system/DexPathList; from Lcom/android/internal/os/Zygote; using JNI
+12-25 07:18:37.371 12816 12816 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList;->dexElements:[Ldalvik/system/DexPathList$Element; from Lcom/android/internal/os/Zygote; using JNI
+12-25 07:18:37.371 12816 12816 W lsposed.manager: Core platform API violation: Ldalvik/system/DexPathList$Element;->dexFile:Ldalvik/system/DexFile; from Lcom/android/internal/os/Zygote; using JNI
+12-25 07:18:37.410 12816 12816 I LSPosedFramework: (org.lsposed.manager)[framework,Main,3210-1a2ac10e262-2-1,0,1] Loaded manager, skip  @263s
