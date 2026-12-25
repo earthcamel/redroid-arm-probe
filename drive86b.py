@@ -187,7 +187,13 @@ if dev:
     say("=== 86b.5 KeyAttestation ===")
     say("  install: " + sh_cmd(ADB + ["install", "-r", "/tmp/keyatt.apk"], 120, "ka1")[-200:])
     say("  tg2: " + sh_cmd(ADB + ["shell", "grep -q keyattestation /data/adb/tricky_store/target.txt || echo io.github.vvb2060.keyattestation >> /data/adb/tricky_store/target.txt; cat /data/adb/tricky_store/target.txt"], 30, "ka2")[:300].replace("\n", " "))
-    say("  am: " + sh_cmd(ADB + ["shell", "am start -n io.github.vvb2060.keyattestation/.home.HomeActivity"], 60, "ka3")[:200])
+    rs = sh_cmd(ADB + ["shell", "cmd package resolve-activity --brief io.github.vvb2060.keyattestation"], 30, "ka3")
+    say("  resolve: " + rs.replace("\n", " ")[:200])
+    comp = ""
+    mm = re.search(r'([A-Za-z0-9_.]+/[A-Za-z0-9_.$]+)', rs)
+    if mm:
+        comp = mm.group(1)
+    say("  am: " + sh_cmd(ADB + ["shell", f"am start -n {comp}" if comp else "am start -a android.intent.action.MAIN -p io.github.vvb2060.keyattestation"], 60, "ka3b")[:200])
     time.sleep(10)
     k1 = sh_cmd(ADB + ["shell", "uiautomator dump /sdcard/ka.xml && cat /sdcard/ka.xml"], 60, "ka4")
     say("  ka ui1: " + " | ".join(re.findall(r'text="([^"]+)"', k1))[:900])

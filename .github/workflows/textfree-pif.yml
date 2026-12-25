@@ -234,7 +234,7 @@ jobs:
           rc=$?
           tail -300 /tmp/d3.out
           echo "---- key lines ----"
-          grep -nE "ka ui|ui5:|ui2:|e6_spic|NO_INTEGRITY|MEETS" /tmp/d3.out | head -30
+          grep -a -nE "86b\.5|ka ui|ka resolve|ui5:|e6_spic|NO_INTEGRITY|MEETS|spic logcat|tricky log" /tmp/d3.out | head -40
           echo "---- head 80 ----"
           head -80 /tmp/d3.out
           echo "---- install lines ----"
