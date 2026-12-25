@@ -243,3 +243,19 @@ Success  @411s
   am: Starting: Intent { cmp=com.henrikherzig.playintegritychecker/.MainActivity }  @411s
   ui1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @423s
   btn: (386, 634)  @423s
+  ui2: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @441s
+  spic logcat: 12-25 06:39:35.621  7930  7973 W ziparchive: Unable to open '/data/app/~~iGskp7Vu3XtJusCJT9MyPQ==/com.henrikherzig.playintegritychecker-q8DQWjft8S1MiE0U0BJMoQ==/base.dm': No such file or directory
+12-25 06:39:35.621  7930  7973 I ActivityTaskManager: Displayed com.henrikherzig.playintegritychecker/.MainActivity: +839ms
+12-25 06:39:36.033  7930  7969 D CoreBackPreview: Window{97308d5 u0 Splash Screen com.henrikherzig.playintegritychecker EXITING}: Setting back callback null
+12-25 06:39:36.033  7930 10363 W InputManager-JNI: Input channel object '97308d5 Splash Screen com.henrikherzig.playintegritychecker (client)' was disposed without first being removed with the input manager!
+12-25 06:39:40.674 13341 13390 D ProfileInstaller: Installing profile for com.henrikherzig.playintegritychecker
+12-25 06:39:46.932 13341 13386 I PlayCore: UID: [10096]  PID: [13341] IntegrityService : requestIntegrityToken(IntegrityTokenRequest{nonce=YTdiSWVuZ0g2MnhmQWZJY1lzQkhxMzU5b3hJdTJBM1hvMzdPTkdwck5vR2ZoM2xuSlQ=
+12-25 06:39:46.933 13341 13417 I PlayCore: UID: [10096]  PID: [13341] IntegrityService : Initiate binding to the service.
+12-25 06:39:46.940 10473 10473 D BoundBrokerSvc: onBind: Intent { act=co  @441s
+  tricky log: 12-25 06:35:48.435  7309  7427 E TrickyStore: invalid security patch at line 0: 
+12-25 06:35:48.435  7309  7427 I TrickyStore: use securityPatchLevel=-2 vendorSecurityPatchLevel=-2 bootSecurityPatchLevel=-2
+12-25 06:35:48.448  7309  7427 I TrickyStore: use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205
+12-25 06:35:48.458  7309  7427 I TrickyStore: use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205  @441s
+  ui3: SPIC | Simple Play Integrity Checker | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | App licensing verdict | UNEVALUATED | Request Details | Nonce | a7bIengH62xfAfIcYsBHq359oxIu2A3Xo37ONGprNoGfh3lnJT | Request Package Name | com.henrikherzig.playintegritychecker | Timestamp | December 25, 2026 at 6:39:47 AM GMT | Raw JSON | Play Integ. | SafetyNet | Settings | About  @445s
+--- 86b.4b target 去 ! 再测 ---  @445s
+  tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker  @445s
