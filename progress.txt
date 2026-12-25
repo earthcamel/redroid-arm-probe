@@ -468,3 +468,9 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   d5_top: topResumedActivity=ActivityRecord{32e2bff u0 org.chromium.webview_shell/.WebViewBrowserActivity} t14}  @497s
   d5_log:   @497s
   e6_btn: tap None  @499s
+  e6_lc_n: total=141 keep=0  @507s
+  e6_texts: WebView Browser Tester 125.0.6422.113 | https://www.google.com/ | Google | Main menu | ALL | IMAGES | Google apps | Sign in | Merry Christmas 2026 | Share | Add files, tools, or select a model | Santa's on his way!  | Follow his journey | Trending searches | More options | grocery stores open on christmas eve | norad santa norad santa tracker | apple tv shows cancelled | full moon supermoon | weather forecast snow storm | microsoft windows 11 native nvme | tesla | Dark theme: off | Settings | Privacy | Terms | How Search works | About | Advertising | Business  @509s
+  e6_top: topResumedActivity=ActivityRecord{32e2bff u0 org.chromium.webview_shell/.WebViewBrowserActivity} t14}  @509s
+  e6_ls:   @509s
+  e6_prefs_keys: parse_err:no element found: line 1, column 0,   @509s
+  e6_ver:   @509s
