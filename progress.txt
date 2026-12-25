@@ -413,3 +413,5 @@ Do not build apps or unattended integrations against it.  @344s
   framework stop/start ...  @412s
   sysui up at 3: 14913  @425s
   canary:   @444s
+  resolve tf: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false com.pinger.textfree/.call.activities.TFSplash  @446s
+  am tf: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @448s
