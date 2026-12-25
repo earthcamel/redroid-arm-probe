@@ -271,3 +271,4 @@ Success  @475s
   install mgr: Success  @492s
   resolve: priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false org.lsposed.manager/.ui.activity.MainActivity  @492s
   am: Starting: Intent { cmp=org.lsposed.manager/.ui.activity.MainActivity }  @493s
+  resumed: topResumedActivity=ActivityRecord{a1f5ff5 u0 org.lsposed.manager/.ui.activity.MainActivity} t28}   ResumedActivity: ActivityRecord{a1f5ff5 u0 org.lsposed.manager/.ui.activity.MainActivity} t28} Failed to write while dumping service activity: Broken pipe  @501s
