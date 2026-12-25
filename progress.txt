@@ -133,3 +133,28 @@ drwxrwxrwx 2 root root 4096 2026-12-25 08:54 key_db
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.50.31 (190400-1043742057)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.50.31 (190400-1043742057)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 TextFree 13.33 (xapk base+splits) ===  @95s
+  tfx apks: com.pinger.textfree.apk,config.arm64_v8a.apk,config.en.apk,config.xxhdpi.apk  @95s
+  verifier: 0,0  @95s
+  install-multiple: Success  @96s
+  inst logcat: 12-25 08:56:11.918 10120 10243 I Finsky  : [48] Component class com.google.android.finsky.wearsupport.WearChangeListenerService disabled via PackageManager.
+12-25 08:56:13.124 10000 10589 E CBDynamicConfigUpdater: android.content.pm.PackageManager$NameNotFoundException: com.google.android.cellbroadcast
+12-25 08:56:13.124 10000 10589 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:253)
+12-25 08:56:13.124 10000 10589 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:213)
+12-25 08:56:13.124 10000 10589 E CBDynamicConfigUpdater: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:207)
+12-25 08:56:38.161  6312  7000 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 08:56:38.161  6312  7000 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 08:56:38.161  6312  7000 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 08:56:46.884 10449 10646 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/arm64:/system/product/app/webview/webview.apk!/lib/arm64-v8a:/product/lib64:/system/product/lib64
+12-25 08:57:23.222  6312  9105 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 08:57:23.222  6312  9105 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 08:57:23.222  6312  9105 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 08:57:23.596  6312  6391 E PackageInstallerSession: com.android.vending drops manifest attribute android:installLocation in base.apk for com.pinger.textfree
+12-25 08:57:23.686  6312  6427 W PackageParsing: No actions in intent-filter at /data/app/vmdl1836969744.tmp/base.apk Binary XM  @96s
+  inst ps: root           200     1 10969680  7540 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   97G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
