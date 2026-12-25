@@ -312,3 +312,47 @@ Do not build apps or unattended integrations against it.  @311s
 Error type 3
 Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.TFSplash} does not exist.  @314s
   top: topResumedActivity=ActivityRecord{cc8c68f u0 org.lsposed.manager/.ui.activity.MainActivity} t10}  @324s
+  ui: Module repository CDN | Default | Backup and restore | Backup | Backup module list and scope lists. | Restore | Restore module list and scope lists. | System | Force apps to show launcher icons | After Android 10, apps are not allowed to hide their launcher icons. Turn off the toggle to disable this system feature. | Debugging | Developer mode | Allow managing LSPosed settings and scopes using the CLI tool | Prevent entering Safe Mode when system components keep stopping | Settings | 2.2.3 (7982) | Overview | 1 | Modules | Repository | Settings  @326s
+  plog: 12-25 00:32:40.170  8033  8103 I AppsFilter: interaction: PackageSetting{bda5ece io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{63151ef com.henrikherzig.playintegritychecker/10095} BLOCKED
+12-25 00:32:40.184  8033  8033 I AppsFilter: interaction: PackageSetting{bda5ece io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{89bfb42 com.henrikherzig.playintegritychecker/10095} BLOCKED
+12-25 00:33:43.133  8033  8103 I AppsFilter: interaction: PackageSetting{bda5ece io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{afc6e25 io.github.vvb2060.keyattestation/10096} BLOCKED
+12-25 00:33:43.148  8033  8033 I AppsFilter: interaction: PackageSetting{bda5ece io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix/10094} -> PackageSetting{ef77e15 io.github.vvb2060.keyattestation/10096} BLOCKED
+12-25 00:34:00.376  8033    @326s
+=== 86b.10 root shell check ===  @326s
+  id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) unconfined  @326s
+  ls mod: /data/adb/modules/zygisk_lsposed: total 12192 drwxr-xr-x 6 root root     4096 2026-12-25 00:28 . drwxr-xr-x 5 root root     4096 2026-12-25 00:28 .. -rw-r--r-- 1 root root      265 2026-12-25 00:28 action.sh drwxr-xr-x 2 root shell    4096 2026-12-25 00:28 bin -rwxr--r-- 1 root root     1529 2026-12-25 00:28 daemon -rw-r--r-- 1 root root  4579369 2026-12-25 00:28 daemon.apk -rw-r--r-- 1 root root       61 2026-12-25 00:28 emulated-soft-reboot.sh -rw-r--r-- 1 root root   243660 2026-12-25 00:28 framework.dex -rw-r--r-- 1 root root    15267 2026-12-25 00:28 launcher.png drwxr-xr-x 2 root root     4096 2026-12-25 00:28 lib -rwxr-xr-x 1 root root      353 2026-12-25 00:28 lspctl -rwxr--r-- 1 roo  @326s
+  st: LSPosed 2.2.3 (7982) API: 102 Developer mode: yes Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @327s
+  str:   @327s
+  ldlog: 12-25 00:34:46.544 12527 12527 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c229; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(56, -48 - 339, -31); packageName: org.lsposed.manager; className: android.widget.TextView; text: Status Notification; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SET_SELECTION - null]; isTextSelectable: false
+12-25 00:34:46.548 1  @327s
+  cat lspctl: #!/system/bin/sh |  | script=$(realpath "$0") | dir=${script%/*} |  | if [ -z "$BOOTCLASSPATH" ]; then |   echo "lspctl: Android runtime environment is unavailable; use su instead of tsu" >&2 |   exit 1 | fi |  | exec /system/bin/app_process \ |   -Djava.class.path="$dir/daemon.apk" \ |   -Xnoimage-dex2oat \ |   /system/bin --nice-name=lspctl org.lsposed.lspd.cli.CliMain "$@"  @327s
+  dstr:   @327s
+  dbg: developer commands are only allowed from an ADB root shell | 12-25 00:35:16.539 12817 12817 D AndroidRuntime: Calling main entry org.lsposed.lspd.cli.CliMain | 12-25 00:35:16.577  7719  7745 E LSPosed-CliOriginVerifier: no su process found  @327s
+=== 86b.11 lspd db inspect ===  @327s
+  pull: /data/adb/lspd/config/modules_config.db: 1 file pulled, 0 skipped. 95.8 MB/s (61440 bytes in 0.001s)  @327s
+  schema: ('table', 'android_metadata', 'CREATE TABLE android_metadata (locale TEXT)')  @327s
+  schema: ('table', 'modules', 'CREATE TABLE modules (module_pkg_name text PRIMARY KEY NOT NULL,apk_path text)')  @327s
+  schema: ('index', 'sqlite_autoindex_modules_1', None)  @327s
+  schema: ('table', 'modules_state', 'CREATE TABLE modules_state(module_pkg_name text NOT NULL, user_id integer NOT NULL, enabled BOOLEAN DEFAULT 0,scope_request_blocked BOOLEAN DEFAULT 0,CHECK (enabled IN (0, 1)),CHECK (scope_request_blocked IN (0, 1)),PRIMARY KEY (module_pkg_name, user_id),CONSTRAINT modules_state_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @327s
+  schema: ('index', 'sqlite_autoindex_modules_state_1', None)  @327s
+  schema: ('table', 'scope', 'CREATE TABLE scope (module_pkg_name text NOT NULL,app_pkg_name text NOT NULL,user_id integer NOT NULL,PRIMARY KEY (module_pkg_name, app_pkg_name, user_id),CONSTRAINT scope_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @327s
+  schema: ('index', 'sqlite_autoindex_scope_1', None)  @327s
+  schema: ('table', 'module_configs', 'CREATE TABLE module_configs (module_pkg_name text NOT NULL,user_id integer NOT NULL,group_name text NOT NULL,key_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (module_pkg_name, user_id, group_name, key_name),CONSTRAINT config_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @327s
+  schema: ('index', 'sqlite_autoindex_module_configs_1', None)  @327s
+  schema: ('table', 'app_configs', 'CREATE TABLE app_configs (app_pkg_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (app_pkg_name))')  @327s
+  schema: ('index', 'sqlite_autoindex_app_configs_1', None)  @327s
+  schema: ('table', 'lspd_configs', 'CREATE TABLE lspd_configs (key_name text NOT NULL PRIMARY KEY,data blob NOT NULL)')  @327s
+  schema: ('index', 'sqlite_autoindex_lspd_configs_1', None)  @327s
+  rows android_metadata: [('en_US',)]  @327s
+  rows modules: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', '/data/app/~~nHpj-uXyEUSqQaY-N5Pa2Q==/io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix-49B92CRu3G60t5Ho_nzEKQ==/base.apk')]  @327s
+  rows modules_state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1, 0)]  @327s
+  rows scope: []  @327s
+  rows module_configs: []  @327s
+  rows app_configs: []  @327s
+  rows lspd_configs: [('misc_path', b'\xac\xed\x00\x05t\x008/data/misc/apexdata/33a95cce-7ae8-46e1-a942-5ac699ea1528'), ('enable_developer_mode', b'\xac\xed\x00\x05sr\x00\x11java.lang.Boolean\xcd r\x80\xd5\x9c\xfa\xee\x02\x00\x01Z\x00\x05valuexp\x01')]  @327s
+=== 86b.8 lspd files ===  @327s
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-25T00:28:22.749798.log props.txt verbose_2026-12-25T00:28:22.745872.log  /data/adb/lspd/log.old: kmsg.log modules_2026-12-25T00:28:15.858699.log props.txt verbose_2026-12-25T00:28:15.858385.log  @327s
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json  @327s
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>  @327s
