@@ -481,3 +481,12 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  
   e6_btn: tap None  @505s
   e6_lc_n: total=115 keep=2  @513s
   e6_lc000: 12-25 14:47:54.403 W/app_process(17617): ART APEX data files are untrusted. // 12-25 14:47:54.403 I/app_process(17617): Core platform API reporting enabled, enforcing=false  @513s
+  e6_texts: WebView Browser Tester 125.0.6422.113 | https://www.google.com/ | Google | Main menu | ALL | IMAGES | Google apps | Sign in | Merry Christmas 2026 | Share | Add files, tools, or select a model | Trending searches | More options | plastic warhound titan | hbo max harry potter series review | norad santa claus santa tracker 2026 | nyc flooding | full moon supermoon | star wars old republic remake | Video game | nfl football | NFL — League | Dark theme: off | Settings | Privacy | Terms | How Search works | About | Advertising | Business  @515s
+  e6_top: topResumedActivity=ActivityRecord{37d5564 u0 org.chromium.webview_shell/.WebViewBrowserActivity} t33}  @516s
+  e6_ls:   @516s
+  e6_prefs_keys: parse_err:no element found: line 1, column 0,   @516s
+  e6_ver: versionCode=260183 minSdk=32 targetSdk=37
+    versionName=13.33
+      firstInstallTime=2026-12-25 14:41:06  @516s
+  e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @522s
+  e6_spic_tap: (386, 634)  @522s
