@@ -490,3 +490,12 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   d5_log:   @502s
   e6_btn: tap None  @504s
   e6_lc_n: total=131 keep=0  @512s
+  e6_texts: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @514s
+  e6_top: topResumedActivity=ActivityRecord{6670ea3 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t33}  @514s
+  e6_ls:   @514s
+  e6_prefs_keys: parse_err:no element found: line 1, column 0,   @514s
+  e6_ver: versionCode=260183 minSdk=32 targetSdk=37
+    versionName=13.33
+      firstInstallTime=2026-12-25 01:36:06  @514s
+  e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @520s
+  e6_spic_tap: (386, 634)  @521s
