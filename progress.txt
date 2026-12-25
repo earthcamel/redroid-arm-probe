@@ -312,3 +312,32 @@ Do not build apps or unattended integrations against it.  @317s
 12-25 00:07:32.404 12469 12469 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@a0cf; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(283, 96 - 436, 192); pack  @334s
   cat lspctl: #!/system/bin/sh |  | script=$(realpath "$0") | dir=${script%/*} |  | if [ -z "$BOOTCLASSPATH" ]; then |   echo "lspctl: Android runtime environment is unavailable; use su instead of tsu" >&2 |   exit 1 | fi |  | exec /system/bin/app_process \ |   -Djava.class.path="$dir/daemon.apk" \ |   -Xnoimage-dex2oat \ |   /system/bin --nice-name=lspctl org.lsposed.lspd.cli.CliMain "$@"  @334s
   dstr:   @334s
+  dbg: developer commands are only allowed from an ADB root shell | 12-25 00:08:29.683 13200 13200 D AndroidRuntime: Calling main entry org.lsposed.lspd.cli.CliMain | 12-25 00:08:29.724  5914  5940 E LSPosed-CliOriginVerifier: no su process found  @334s
+=== 86b.11 lspd db inspect ===  @334s
+  pull: /data/adb/lspd/config/modules_config.db: 1 file pulled, 0 skipped. 99.0 MB/s (61440 bytes in 0.001s)  @334s
+  schema: ('table', 'android_metadata', 'CREATE TABLE android_metadata (locale TEXT)')  @334s
+  schema: ('table', 'modules', 'CREATE TABLE modules (module_pkg_name text PRIMARY KEY NOT NULL,apk_path text)')  @334s
+  schema: ('index', 'sqlite_autoindex_modules_1', None)  @334s
+  schema: ('table', 'modules_state', 'CREATE TABLE modules_state(module_pkg_name text NOT NULL, user_id integer NOT NULL, enabled BOOLEAN DEFAULT 0,scope_request_blocked BOOLEAN DEFAULT 0,CHECK (enabled IN (0, 1)),CHECK (scope_request_blocked IN (0, 1)),PRIMARY KEY (module_pkg_name, user_id),CONSTRAINT modules_state_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @334s
+  schema: ('index', 'sqlite_autoindex_modules_state_1', None)  @334s
+  schema: ('table', 'scope', 'CREATE TABLE scope (module_pkg_name text NOT NULL,app_pkg_name text NOT NULL,user_id integer NOT NULL,PRIMARY KEY (module_pkg_name, app_pkg_name, user_id),CONSTRAINT scope_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @334s
+  schema: ('index', 'sqlite_autoindex_scope_1', None)  @334s
+  schema: ('table', 'module_configs', 'CREATE TABLE module_configs (module_pkg_name text NOT NULL,user_id integer NOT NULL,group_name text NOT NULL,key_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (module_pkg_name, user_id, group_name, key_name),CONSTRAINT config_module_constraint  FOREIGN KEY (module_pkg_name)  REFERENCES modules (module_pkg_name)  ON DELETE CASCADE)')  @334s
+  schema: ('index', 'sqlite_autoindex_module_configs_1', None)  @334s
+  schema: ('table', 'app_configs', 'CREATE TABLE app_configs (app_pkg_name text NOT NULL,data blob NOT NULL,PRIMARY KEY (app_pkg_name))')  @334s
+  schema: ('index', 'sqlite_autoindex_app_configs_1', None)  @334s
+  schema: ('table', 'lspd_configs', 'CREATE TABLE lspd_configs (key_name text NOT NULL PRIMARY KEY,data blob NOT NULL)')  @334s
+  schema: ('index', 'sqlite_autoindex_lspd_configs_1', None)  @334s
+  rows android_metadata: [('en_US',)]  @334s
+  rows modules: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', '/data/app/~~Jgh0Frh3vBb2O_zG9WExZg==/io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix-v208KCDzvr5to0KzhingWg==/base.apk')]  @334s
+  rows modules_state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1, 0)]  @334s
+  rows scope: []  @334s
+  rows module_configs: []  @334s
+  rows app_configs: []  @334s
+  rows lspd_configs: [('misc_path', b'\xac\xed\x00\x05t\x008/data/misc/apexdata/b268a569-7a47-447b-bd55-154148bfa591'), ('enable_developer_mode', b'\xac\xed\x00\x05sr\x00\x11java.lang.Boolean\xcd r\x80\xd5\x9c\xfa\xee\x02\x00\x01Z\x00\x05valuexp\x01')]  @334s
+=== 86b.8 lspd files ===  @334s
+  ls lspd: /data/adb/lspd: config lock log log.old monitor  /data/adb/lspd/config: modules_config.db modules_config.db-shm modules_config.db-wal  /data/adb/lspd/log: kmsg.log modules_2026-12-25T00:01:29.215912.log props.txt verbose_2026-12-25T00:01:29.208812.log  /data/adb/lspd/log.old: kmsg.log modules_2026-12-25T00:01:22.288146.log props.txt verbose_2026-12-25T00:01:22.287795.log  @334s
+  grep dev: /data/adb/lspd/config/modules_config.db-wal
+/data/data/org.lsposed.manager/files/repo.json
+/data/user/0/org.lsposed.manager/files/repo.json  @334s
+  sp: org.lsposed.manager_preferences.xml <?xml version='1.0' encoding='utf-8' standalone='yes' ?> <map>     <boolean name="never_show_welcome" value="true" /> </map>  @334s
