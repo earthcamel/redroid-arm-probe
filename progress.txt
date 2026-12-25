@@ -532,3 +532,9 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   tfc_texts: Sign in to find the latest Android apps, games, movies, music, &amp; more | Sign in  @733s
   tfc_top: topResumedActivity=ActivityRecord{915e4b8 u0 com.android.vending/com.google.android.finsky.unauthenticated.activity.UnauthenticatedMainActivity} t36}  @733s
   tfc_nodes: ||[0,0][720,1280] ~~ ||[0,0][720,1184] ~~ ||[0,48][720,1184] ~~ |com.android.vending:id/0_resource_name_obfuscated|[0,48][720,1184] ~~ |android:id/content|[0,48][720,1184] ~~ |com.android.vending:id/0_resource_name_obfuscated|[0,48][720,1184] ~~ |com.android.vending:id/0_resource_name_obfuscated|[0,48][720,1184] ~~ ||[0,48][720,1184] ~~ |com.android.vending:id/0_resource_name_obfuscated|[648,76][720,172] ~~ |com.android.vending:id/0_resource_name_obfuscated|[72,278][648,955] ~~ |com.android.vending:id/0_resource_name_obfuscated|[264,278][456,470] ~~ ||[190,538][530,602] ~~ Sign in to find the latest Android apps, games, movies, music, &amp; more|com.android.vending:id/0_resource_name_obfuscated|[72,726][648,795] ~~ Sign in|com.android.vending:id/0_resource_name_obfuscated|[240,871][480,943] ~~ |android:id/statusBarBackground|[0,0][720,48] ~~ |android:id/navigationBarBackground|[0,1184][720,1280]  @733s
+  d5_btn: none  @735s
+  d5_et: none  @735s
+  d5: tap et None  @735s
+  d5_texts: NEXT  @742s
+  d5_top: topResumedActivity=ActivityRecord{9d89a60 u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity} t36}  @742s
+  d5_log:   @742s
