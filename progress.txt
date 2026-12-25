@@ -503,3 +503,52 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
       firstInstallTime=2026-12-25 07:15:59  @511s
   e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @517s
   e6_spic_tap: (386, 634)  @517s
+  e6_spic1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @526s
+  e7_srv_n: 46  @526s
+  e7_srv000: --------- beginning of main // 12-25 07:17:50.569 I/TrickyStore( 5503): update 4 config(s) // 12-25 07:18:19.901 I/TrickyStore( 5503): update 5 config(s) // 12-25 07:21:12.806 I/TrickyStore( 5503): system server died, restarting ... // 12-25 07:21:12.811 I/TrickyStore( 5503): System.exit called, status: 0 // 12-25 07:21:14.967 W/TrickyStore(13588): ART APEX data files are untrusted. // 12-25 07:21:14.967 I/TrickyStore(13588): Core platform API reporting enabled, enforcing=false // 12-25 07:21:15.030 D/TrickyStore(13588): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat // 12-25 07:21:15.030 D/TrickyStore(13588): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat // 12-25 07:21:15.290 I/TrickyStore(13588): Welcome to TrickyStore! // 12-25 07:21:15.290 I/TrickyStore(13588): Trying to register keystore interceptor ... // 12-25 07:21:15.290 I/TrickyStore(13588): waiting for service package // 12-25 07:21:18.293 I/TrickyStore(13588): waiting for service <long41>/default // 12-25 07:21:18.299 E/TrickyStore(   38): handleInterceptinterceptor->transact(PRE_TRANSACT, tmpData, &tmpReply) = -32 // 12-25 07:21:18.316 E/TrickyStore(   38): handleInterceptinterceptor->transact(PRE_TRANSACT, tmpData, &tmpReply) = -32 // 12-25 07:21:18.318 I/TrickyStore(13588): teeBroken=false // 12-25 07:21:18.322 I/TrickyStore(13588): register for TEE SecurityLevel <long47>$Stub$Proxy@89b5a3a! // 12-25 07:21:18.323 I/TrickyStore(13588): no StrongBox SecurityLevel found! // 12-25 07:21:18.323 I/TrickyStore(13588): Registered for Keystore2! // 12-25 07:21:18.323 I/TrickyStore(13588): update 5 config(s)  @526s
+  e7_srv020: 12-25 07:21:18.348 I/TrickyStore(13588): use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205 // 12-25 07:21:18.349 I/TrickyStore(13588): waiting for service android.security.maintenance // 12-25 07:21:18.350 E/TrickyStore(13588): extractRawPublicKey: // 12-25 07:21:18.350 E/TrickyStore(13588): java.lang.NullPointerException: file == null // 12-25 07:21:18.350 E/TrickyStore(13588): 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:280) // 12-25 07:21:18.350 E/TrickyStore(13588): 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:152) // 12-25 07:21:18.350 E/TrickyStore(13588): 	at s9.j0(Unknown Source:12) // 12-25 07:21:18.350 E/TrickyStore(13588): 	at pb.a(Unknown Source:244) // 12-25 07:21:18.350 E/TrickyStore(13588): 	at Kh.a(Unknown Source:20) // 12-25 07:21:18.350 E/TrickyStore(13588): 	at <long42>(Unknown Source:1807) // 12-25 07:21:18.350 E/TrickyStore(13588): 	at <long52>(Native Method) // 12-25 07:21:18.350 E/TrickyStore(13588): 	at <long40>(RuntimeInit.java:355) // 12-25 07:21:18.350 E/TrickyStore(13588): Public key not found in vbmeta // 12-25 07:21:26.092 D/PIF     (15766): Set 'MANUFACTURER' to 'Google' // 12-25 07:21:26.092 D/PIF     (15766): Set 'TAGS' to 'release-keys' // 12-25 07:21:26.092 D/PIF     (15766): Set 'SECURITY_PATCH' to '2026-12-05' // 12-25 07:21:26.092 D/PIF     (15766): Set 'FINGERPRINT' to 'google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys' // 12-25 07:21:26.092 D/PIF     (15766): Set 'BRAND' to 'google' // 12-25 07:21:26.092 D/PIF     (15766): Set 'PRODUCT' to 'husky_beta' // 12-25 07:21:26.092 D/PIF     (15766): Set 'MODEL' to 'Pixel 8 Pro'  @526s
+  e7_srv040: 12-25 07:21:26.092 D/PIF     (15766): Set 'DEVICE' to 'husky' // 12-25 07:21:26.092 D/PIF     (15766): Set 'TYPE' to 'user' // 12-25 07:21:26.092 D/PIF     (15766): Set 'RELEASE' to 'CANARY' // 12-25 07:21:26.092 D/PIF     (15766): Set 'INCREMENTAL' to '17159518' // 12-25 07:21:26.092 D/PIF     (15766): Set 'ID' to 'ZP11.261120.006' // 12-25 07:21:26.092 D/PIF     (15766): [INJECT] Dex payload skipped because spoofProvider and spoofSignature are false  @526s
+  e7_prefs: lst_err [Errno 2] No such file or directory: '/tmp/tf_prefs'  @526s
+  e7_tfa: {}  @526s
+  lspdmod: ----part 1 start----
+[ 2026-12-25T07:21:21.563     1000: 14359: 14359 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3817-1a2ac13639a-2-1,0,1] [PairIPFix] Module loaded for package: com.android.settings
+[ 2026-12-25T07:21:21.564     1000: 14359: 14359 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3817-1a2ac13639a-2-2,0,1] [PairIPFix] App with package name com.android.settings does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-25T07:21:48.630    10095: 16639: 16639 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,40ff-1a2ac13cd56-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+[ 2026-12-25T07:21:48.634    10095: 16639: 16639 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,40ff-1a2ac13cd56-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+[ 2026-12-25T07:21:48.639    10095: 16639: 16639 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,40ff-1a2ac13cd56-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+[ 2026-12-25T07:21:48.645    10095: 16639: 16639 I/LSPosedFramework ] (com.p  @526s
+  lspdverb: at android.os.Handler.handleCallback(Handler.java:942)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wifi.WifiServiceImpl.getCurrentNetwork(WifiServiceImpl.java:5071)
+	at android.net.wifi.IWifiManager$Stub.onTransact(IWifiManager.java:1414)
+	at android.os.Binder.execTransactInternal(Binder.java:1280)
+	at android.os.Binder.execTransact(Binder.java:1244)
+
+[ 2026-12-25T07:22:40.023    10078: 17599: 17599 E/AndroidRuntime  ] FATAL EXCEPTION: main
+Process: com.google.android.setupwizard, PID: 17599
+java.lang.SecurityException: WifiService: Permission denied
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+	at android.os.Parcel.createException(Parcel.java:2995)
+	at android.os.Parcel.readException(Parcel.java:2978)
+	at android.os.Parcel.readException(Parcel.java:2920)
+	at android.net.wifi.IWifiManager$Stub$Proxy.getCurrentNetwork(IWifiManager.java:3599)
+	at android.net.wifi.WifiManager.getCurrentNetwork(WifiManager.java:6967)
+	at com.android.settingslib.compat.WifiManagerImpl.getCurrentNetwork(PG:1)
+	at ws.a(PG:1)
+	at com.android.settingslib.wifi.WifiTracker.c(PG:3)
+	at bua.f(PG:1)
+	at blh.run(PG:21)
+	at android.os.Handler.handleCallback(Handler.java:942)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.Activity  @526s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @527s
+=== ASSERT ===  @527s
