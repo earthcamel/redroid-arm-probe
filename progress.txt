@@ -550,3 +550,56 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
       firstInstallTime=2026-12-25 06:13:32  @754s
   e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @760s
   e6_spic_tap: (386, 634)  @760s
+  e6_spic1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @769s
+  e7_srv_n: 37  @769s
+  e7_srv000: --------- beginning of main // 12-25 06:15:02.001 E/TrickyStore( 5418): invalid security patch at line 0:  // 12-25 06:15:02.001 I/TrickyStore( 5418): use securityPatchLevel=-2 vendorSecurityPatchLevel=-2 bootSecurityPatchLevel=-2 // 12-25 06:15:02.011 I/TrickyStore( 5418): use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205 // 12-25 06:15:02.019 I/TrickyStore( 5418): use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205 // 12-25 06:19:22.609 I/TrickyStore( 5418): update 4 config(s) // 12-25 06:19:51.869 I/TrickyStore( 5418): update 5 config(s) // 12-25 06:22:49.113 I/TrickyStore( 5418): system server died, restarting ... // 12-25 06:22:49.122 I/TrickyStore( 5418): System.exit called, status: 0 // 12-25 06:22:51.185 W/TrickyStore(14197): ART APEX data files are untrusted. // 12-25 06:22:51.185 I/TrickyStore(14197): Core platform API reporting enabled, enforcing=false // 12-25 06:22:51.244 D/TrickyStore(14197): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat // 12-25 06:22:51.244 D/TrickyStore(14197): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat // 12-25 06:22:51.496 I/TrickyStore(14197): Welcome to TrickyStore! // 12-25 06:22:51.496 I/TrickyStore(14197): Trying to register keystore interceptor ... // 12-25 06:22:51.496 I/TrickyStore(14197): waiting for service package // 12-25 06:22:54.504 I/TrickyStore(14197): waiting for service <long41>/default // 12-25 06:22:54.509 E/TrickyStore(   38): handleInterceptinterceptor->transact(PRE_TRANSACT, tmpData, &tmpReply) = -32 // 12-25 06:22:54.525 E/TrickyStore(   38): handleInterceptinterceptor->transact(PRE_TRANSACT, tmpData, &tmpReply) = -32 // 12-25 06:22:54.526 I/TrickyStore(14197): teeBroken=false  @769s
+  e7_srv020: 12-25 06:22:54.529 I/TrickyStore(14197): register for TEE SecurityLevel <long47>$Stub$Proxy@a6c28ef! // 12-25 06:22:54.530 I/TrickyStore(14197): no StrongBox SecurityLevel found! // 12-25 06:22:54.530 I/TrickyStore(14197): Registered for Keystore2! // 12-25 06:22:54.531 I/TrickyStore(14197): update 5 config(s) // 12-25 06:22:54.553 I/TrickyStore(14197): use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205 // 12-25 06:22:54.553 I/TrickyStore(14197): waiting for service android.security.maintenance // 12-25 06:22:54.554 E/TrickyStore(14197): extractRawPublicKey: // 12-25 06:22:54.554 E/TrickyStore(14197): java.lang.NullPointerException: file == null // 12-25 06:22:54.554 E/TrickyStore(14197): 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:280) // 12-25 06:22:54.554 E/TrickyStore(14197): 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:152) // 12-25 06:22:54.554 E/TrickyStore(14197): 	at s9.j0(Unknown Source:12) // 12-25 06:22:54.554 E/TrickyStore(14197): 	at pb.a(Unknown Source:244) // 12-25 06:22:54.554 E/TrickyStore(14197): 	at Kh.a(Unknown Source:20) // 12-25 06:22:54.554 E/TrickyStore(14197): 	at <long42>(Unknown Source:1807) // 12-25 06:22:54.554 E/TrickyStore(14197): 	at <long52>(Native Method) // 12-25 06:22:54.554 E/TrickyStore(14197): 	at <long40>(RuntimeInit.java:355) // 12-25 06:22:54.554 E/TrickyStore(14197): Public key not found in vbmeta  @769s
+  e7_prefs: lst_err [Errno 2] No such file or directory: '/tmp/tf_prefs'  @769s
+  e7_tfa: {}  @769s
+  lspdmod: ----part 1 start----
+[ 2026-12-25T06:22:57.690     1000: 15010: 15010 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3aa2-1a2abddec9a-2-1,0,1] [PairIPFix] Module loaded for package: com.android.settings
+[ 2026-12-25T06:22:57.691     1000: 15010: 15010 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3aa2-1a2abddec9a-2-2,0,1] [PairIPFix] App with package name com.android.settings does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-25T06:23:24.949    10095: 17319: 17319 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,43a7-1a2abde5715-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+[ 2026-12-25T06:23:24.953    10095: 17319: 17319 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,43a7-1a2abde5715-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+[ 2026-12-25T06:23:24.957    10095: 17319: 17319 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,43a7-1a2abde5715-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+[ 2026-12-25T06:23:24.962    10095: 17319: 17319 I/LSPosedFramework ] (com.p  @769s
+  lspdverb: at android.os.Handler.handleCallback(Handler.java:942)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+[ 2026-12-25T06:24:15.498    10078: 18247: 18247 E/AndroidRuntime  ] FATAL EXCEPTION: main
+Process: com.google.android.setupwizard, PID: 18247
+java.lang.SecurityException: WifiService: Permission denied
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+	at android.os.Parcel.createException(Parcel.java:2995)
+	at android.os.Parcel.readException(Parcel.java:2978)
+	at android.os.Parcel.readException(Parcel.java:2920)
+	at android.net.wifi.IWifiManager$Stub$Proxy.getCurrentNetwork(IWifiManager.java:3599)
+	at android.net.wifi.WifiManager.getCurrentNetwork(WifiManager.java:6967)
+	at com.android.settingslib.compat.WifiManagerImpl.getCurrentNetwork(PG:1)
+	at ws.a(PG:1)
+	at com.android.settingslib.wifi.WifiTracker.c(PG:3)
+	at bua.f(PG:1)
+	at blh.run(PG:21)
+	at android.os.Handler.handleCallback(Handler.java:942)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+[ 2026-12-25T06:24:15.635    10078: 18273: 18273 E/AndroidRuntime  ] FATAL EXCEPTION: main
+Proces  @769s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @770s
+=== ASSERT ===  @770s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @771s
+  check connected=True enabled=True  @771s
+  db state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1)]  @771s
+  db scope: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.android.settings', 0)]  @771s
+  flags: srv=True en=True db=True  @771s
+=== ASSERT PASS ===  @771s
