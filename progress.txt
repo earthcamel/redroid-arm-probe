@@ -169,3 +169,6 @@ Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.T
   top: topResumedActivity=ActivityRecord{25d1ed9 u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t6}  @120s
   文字: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @122s
   --- try 3: force-stop vending ---  @122s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+Error type 3
+Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.TFSplash} does not exist.  @124s
