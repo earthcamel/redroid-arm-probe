@@ -563,3 +563,11 @@ java.lang.SecurityException: WifiService: Permission denied
 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
 Caused by: android.os.RemoteException: Remote stack trace:
 	at com.android.server.wifi.WifiServic  @529s
+  st2: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @530s
+=== ASSERT ===  @530s
+  lspctl status: LSPosed 2.2.3 (7982) API: 102 Developer mode: no Safe mode: no System server: connected Hook debug: disabled Modules: 1 installed, 1 enabled user states  @531s
+  check connected=True enabled=True  @531s
+  db state: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 0, 1)]  @531s
+  db scope: [('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.pinger.textfree', 0), ('io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix', 'com.android.settings', 0)]  @531s
+  flags: srv=True en=True db=True  @531s
+=== ASSERT PASS ===  @531s
