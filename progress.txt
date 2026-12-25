@@ -157,3 +157,6 @@ Failed to write while dumping service package: Broken pipe  @95s
 /dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @95s
   vending enable: Package com.android.vending new state: enabled  @95s
   --- try 1: force-stop vending ---  @98s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+Error type 3
+Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.TFSplash} does not exist.  @100s
