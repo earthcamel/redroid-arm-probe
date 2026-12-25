@@ -258,6 +258,13 @@ jobs:
         run: |
           set +e
           ADB="adb -s 127.0.0.1:5555"
+          echo "=== pif diag ==="
+          timeout 30 $ADB shell "su -c 'cat /data/adb/modules/playintegrityfix/custom.pif.prop 2>&1' | tr '\n' ' '" | cut -c1-1200
+          echo ""
+          timeout 30 $ADB shell "cat /data/adb/tricky_store/security_patch.txt 2>&1 | tr '\n' ' '" | cut -c1-300
+          echo ""
+          echo "--- pif logs ---"
+          timeout 40 $ADB shell "logcat -d | grep -iE 'PIF|autopif|zygisk.*playintegrity' | tail -25" | cut -c1-400
           APK=$(timeout 20 $ADB shell "pm path com.pinger.textfree 2>/dev/null | head -1" | tr -d '\r' | cut -d: -f2)
           echo "APK=$APK"
           LIBDIR=$(echo "$APK" | sed 's#/base.apk$#/lib/arm64#')
