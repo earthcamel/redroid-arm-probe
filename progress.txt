@@ -416,3 +416,25 @@ Error type 3
 Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.TFSplash} does not exist.  @442s
   top2a: topResumedActivity=ActivityRecord{7e3f52c u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t11}
   ResumedActivity: ActivityRecord{7e3f52c u0 com.android.launcher3/.uioverrides.QuickstepLauncher} t11}  @444s
+  ui_tf_early: Gallery | Play Store | Contacts | WebView Browser Tester | Camera  @447s
+  plog2:   @447s
+  plog3:   @447s
+  tfps:   @447s
+  tfstack: * Task{4d5033b #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    * Task{8af077e #11 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        rootOfTask=true task=Task{8af077e #11 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}
+  * Task{f4f83e6 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+    * Task{1d129be #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{667517d #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+  topDisplayFocusedRootTask=Task{4d5033b #1 type=home}
+      mLastFocusedRootTask=Task{4d5033b #1 type=home}
+      * Task{  @447s
+  atl: 12-25 00:37:11.042 13062 16069 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.pinger.textfree/.call.activities.TFSplash} from uid 0  @447s
+  exinfo: ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000  @447s
+  tflog: 12-25 00:37:13.148 16136 16136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-25 00:37:13.151 16136 16136 I AndroidRuntime: Using default boot image
+12-25 00:37:13.151 16136 16136 I AndroidRuntime: Leaving lock profiling enabled
+12-25 00:37:13.229 16136 16136 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 00:37:15.325 16136 16136 D AndroidRuntime: Shutting down VM  @447s
+  tflic:   @447s
