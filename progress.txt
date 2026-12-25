@@ -124,3 +124,30 @@ Failed to write while dumping service package: Broken pipe  @4s
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 TextFree 13.33 (xapk base+splits) ===  @95s
+  tfx apks: com.pinger.textfree.apk,config.arm64_v8a.apk,config.en.apk,config.xxhdpi.apk  @95s
+  verifier: 0,0  @95s
+  install-multiple: Success  @95s
+  inst logcat: 12-25 06:32:47.846  7930 10358 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 06:32:47.846  7930 10358 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 06:32:47.846  7930 10358 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 06:32:47.891  7930 10358 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 06:32:47.891  7930 10358 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 06:32:47.891  7930 10358 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 06:33:32.964  7930 10358 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 06:33:32.964  7930 10358 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 06:33:32.964  7930 10358 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 06:34:18.025  7930 10695 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 06:34:18.025  7930 10695 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 06:34:18.025  7930 10695 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 06:34:18.365  7930  8012 E PackageInstallerSession: com.android.vending drops manifest attribute android:installLocation in base.apk for com.pinger.textfree
+12-25 06:34:18.456  7930  8046 W PackageParsing: No actions in intent-filter at /data/app/vmdl1376841334.tmp/base.apk Binary XML file line #1559
+12-25 06:34:18.456  7930  8046 W PackageParsing: No actions in intent-filter at /data/app/vm  @96s
+  inst ps: root           198     1 11012632  7572 binder_wait_for_work 0 S installd  @96s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   96G  34% /storage/emulated/0/Android/obb  @96s
+  vending enable: Package com.android.vending new state: enabled  @96s
+  --- try 1: force-stop vending ---  @98s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }  @100s
