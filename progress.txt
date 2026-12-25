@@ -254,3 +254,6 @@ Success  @412s
 12-25 06:15:02.001  5418  5537 I TrickyStore: use securityPatchLevel=-2 vendorSecurityPatchLevel=-2 bootSecurityPatchLevel=-2
 12-25 06:15:02.011  5418  5537 I TrickyStore: use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205
 12-25 06:15:02.019  5418  5537 I TrickyStore: use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205  @441s
+  ui3: SPIC | Simple Play Integrity Checker | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | App licensing verdict | UNEVALUATED | Request Details | Nonce | voItCBt5XIrnrI5bDWcm5cqNf2avjPUmrdTyZPL4qeuGaoLkYb | Request Package Name | com.henrikherzig.playintegritychecker | Timestamp | December 25, 2026 at 6:19:01 AM GMT | Raw JSON | Play Integ. | SafetyNet | Settings | About  @446s
+--- 86b.4b target 去 ! 再测 ---  @446s
+  tg: com.android.vending com.google.android.gms com.pinger.textfree com.henrikherzig.playintegritychecker  @446s
