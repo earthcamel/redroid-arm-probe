@@ -296,3 +296,6 @@ Do not build apps or unattended integrations against it.  @313s
 === 86b.9 pairipfix enable ===  @313s
   ppkg: package:io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix  @313s
   mlist: developer commands are only allowed from an ADB root shell  @313s
+  men: developer commands are only allowed from an ADB root shell  @313s
+  sad: developer commands are only allowed from an ADB root shell  @314s
+  slist: developer commands are only allowed from an ADB root shell  @314s
