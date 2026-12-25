@@ -311,3 +311,4 @@ Do not build apps or unattended integrations against it.  @311s
   am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
 Error type 3
 Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.TFSplash} does not exist.  @314s
+  top: topResumedActivity=ActivityRecord{cc8c68f u0 org.lsposed.manager/.ui.activity.MainActivity} t10}  @324s
