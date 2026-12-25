@@ -133,3 +133,25 @@ drwxrwxrwx 2 root root 4096 2026-12-25 00:01 key_db
 Failed to write while dumping service package: Broken pipe  @5s
   gms[2]: versionName=26.49.34 (190400-1044288524)
 Failed to write while dumping service package: Broken pipe  @50s
+  gms[3]: versionName=26.49.34 (190400-1044288524)
+Failed to write while dumping service package: Broken pipe  @95s
+=== 86b.3 Talkatone ===  @95s
+  push: /tmp/tf891.apk: 1 file pushed, 0 skipped. 761.2 MB/s (29722834 bytes in 0.037s)  @95s
+  verifier: 0,0  @96s
+  install: Success  @96s
+  inst logcat: 12-25 00:03:46.145  6054  7171 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 00:03:46.145  6054  7171 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 00:03:46.145  6054  7171 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 00:03:53.015 10167 10411 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/system/product/app/webview/lib/arm64:/system/product/app/webview/webview.apk!/lib/arm64-v8a:/product/lib64:/system/product/lib64
+12-25 00:04:31.211  6054  7743 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.dump(PackageManagerService.java:6033)
+12-25 00:04:31.211  6054  7743 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4313)
+12-25 00:04:31.211  6054  7743 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-25 00:04:31.530  6054  6126 I PackageManager: Integrity check passed for file:///data/app/vmdl59202734.tmp
+12-25 00:04:31.556  6054  6126 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~2lS2SihYn61eGzlkx2dRbg==/com.pinger.textfree-7_Pusc1hHZgsGbUatjXvHQ==/base.apk pkg=com.pinger.textfree isa=arm64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~2lS2SihYn61eGzlkx2dRbg==/com.pinger.textfree-7_Pusc1hHZgsGbUatjXvHQ==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]}#PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]#PCL[/system/framework/org.apache.http.legacy.jar]}
+12-25 00:04:31.556   197   408 V installd: DexInv: --- BEGIN '/data/app/~~2lS2SihYn61eGzlkx2dRbg==/com.pinger.textfree-7_Pusc1hHZgsGbUatjXvHQ==/base.apk' ---
+12-25 00:04:31.556   197   408 V installd: Running /apex/com.android.a  @97s
+  inst ps: root           197     1 10988112  7408 binder_wait_for_work 0 S installd  @97s
+  df data: Filesystem      Size Used Avail Use% Mounted on
+/dev/root       144G  48G   97G  34% /storage/emulated/0/Android/obb  @97s
+  vending enable: Package com.android.vending new state: enabled  @97s
+  --- try 1: force-stop vending ---  @99s
