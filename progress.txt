@@ -517,3 +517,49 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
       firstInstallTime=2026-12-25 07:31:20  @514s
   e6_spic0: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integ. | SafetyNet | Settings | About  @520s
   e6_spic_tap: (386, 634)  @520s
+  e6_spic1: SPIC | Simple Play Integrity Checker | Request Settings | Nonce Creation | local | server | Check Verdict | local | server | google | Make Play Integrity Request | Play Integrity Result: | Device Integrity | Device recognition verdict | NO_INTEGRITY | App Integrity | App recognition verdict | UNEVALUATED | Account Details | Play Integ. | SafetyNet | Settings | About  @529s
+  e7_srv_n: 50  @529s
+  e7_srv000: --------- beginning of main // 12-25 07:33:10.776 I/TrickyStore( 7257): update 4 config(s) // 12-25 07:33:40.199 I/TrickyStore( 7257): update 5 config(s) // 12-25 07:36:37.515 I/TrickyStore( 7257): system server died, restarting ... // 12-25 07:36:37.517 I/TrickyStore( 7257): System.exit called, status: 0 // 12-25 07:36:39.589 W/TrickyStore(14255): ART APEX data files are untrusted. // 12-25 07:36:39.589 I/TrickyStore(14255): Core platform API reporting enabled, enforcing=false // 12-25 07:36:39.653 D/TrickyStore(14255): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat // 12-25 07:36:39.653 D/TrickyStore(14255): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat // 12-25 07:36:39.912 I/TrickyStore(14255): Welcome to TrickyStore! // 12-25 07:36:39.912 I/TrickyStore(14255): Trying to register keystore interceptor ... // 12-25 07:36:39.913 I/TrickyStore(14255): waiting for service package // 12-25 07:36:42.919 I/TrickyStore(14255): waiting for service <long41>/default // 12-25 07:36:42.923 E/TrickyStore(   38): handleInterceptinterceptor->transact(PRE_TRANSACT, tmpData, &tmpReply) = -32 // 12-25 07:36:42.940 E/TrickyStore(   38): handleInterceptinterceptor->transact(PRE_TRANSACT, tmpData, &tmpReply) = -32 // 12-25 07:36:42.942 I/TrickyStore(14255): teeBroken=false // 12-25 07:36:42.945 I/TrickyStore(14255): register for TEE SecurityLevel <long47>$Stub$Proxy@bd994eb! // 12-25 07:36:42.946 I/TrickyStore(14255): no StrongBox SecurityLevel found! // 12-25 07:36:42.946 I/TrickyStore(14255): Registered for Keystore2! // 12-25 07:36:42.947 I/TrickyStore(14255): update 5 config(s)  @529s
+  e7_srv020: 12-25 07:36:42.970 I/TrickyStore(14255): use securityPatchLevel=202612 vendorSecurityPatchLevel=20261205 bootSecurityPatchLevel=20261205 // 12-25 07:36:42.971 I/TrickyStore(14255): waiting for service android.security.maintenance // 12-25 07:36:42.972 E/TrickyStore(14255): extractRawPublicKey: // 12-25 07:36:42.972 E/TrickyStore(14255): java.lang.NullPointerException: file == null // 12-25 07:36:42.972 E/TrickyStore(14255): 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:280) // 12-25 07:36:42.972 E/TrickyStore(14255): 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:152) // 12-25 07:36:42.972 E/TrickyStore(14255): 	at s9.j0(Unknown Source:12) // 12-25 07:36:42.972 E/TrickyStore(14255): 	at pb.a(Unknown Source:244) // 12-25 07:36:42.972 E/TrickyStore(14255): 	at Kh.a(Unknown Source:20) // 12-25 07:36:42.972 E/TrickyStore(14255): 	at <long42>(Unknown Source:1807) // 12-25 07:36:42.972 E/TrickyStore(14255): 	at <long52>(Native Method) // 12-25 07:36:42.972 E/TrickyStore(14255): 	at <long40>(RuntimeInit.java:355) // 12-25 07:36:42.972 E/TrickyStore(14255): Public key not found in vbmeta // 12-25 07:36:49.926 D/PIF     (16411): Set 'MANUFACTURER' to 'Google' // 12-25 07:36:49.926 D/PIF     (16411): Set 'TAGS' to 'release-keys' // 12-25 07:36:49.926 D/PIF     (16411): Set 'SECURITY_PATCH' to '2026-12-05' // 12-25 07:36:49.926 D/PIF     (16411): Set 'FINGERPRINT' to 'google/husky_beta/husky:CANARY/ZP11.261120.006/17159518:user/release-keys' // 12-25 07:36:49.926 D/PIF     (16411): Set 'BRAND' to 'google' // 12-25 07:36:49.926 D/PIF     (16411): Set 'PRODUCT' to 'husky_beta' // 12-25 07:36:49.926 D/PIF     (16411): Set 'MODEL' to 'Pixel 8 Pro'  @529s
+  e7_srv040: 12-25 07:36:49.926 D/PIF     (16411): Set 'DEVICE' to 'husky' // 12-25 07:36:49.926 D/PIF     (16411): Set 'TYPE' to 'user' // 12-25 07:36:49.926 D/PIF     (16411): Set 'RELEASE' to 'CANARY' // 12-25 07:36:49.926 D/PIF     (16411): Set 'INCREMENTAL' to '17159518' // 12-25 07:36:49.926 D/PIF     (16411): Set 'ID' to 'ZP11.261120.006' // 12-25 07:36:49.928 I/PIF     (16411): Don't spoof signature // 12-25 07:36:49.929 I/PIF     (16411): Parsed 12 fields from JSON // 12-25 07:36:50.832 W/PIF     (16411): DroidGuard invoke engineGetCertificateChain! Throwing exception... // 12-25 07:36:50.923 W/PIF     (16411): DroidGuard invoke engineGetCertificateChain! Throwing exception... // 12-25 07:36:51.403 W/PIF     (16411): DroidGuard invoke engineGetCertificateChain! Throwing exception...  @529s
+  e7_prefs: lst_err [Errno 2] No such file or directory: '/tmp/tf_prefs'  @529s
+  e7_tfa: {}  @529s
+  lspdmod: ----part 1 start----
+[ 2026-12-25T07:36:46.306     1000: 15104: 15104 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3b00-1a2ac217fe1-2-1,0,1] [PairIPFix] Module loaded for package: com.android.settings
+[ 2026-12-25T07:36:46.307     1000: 15104: 15104 I/LSPosedFramework ] (com.android.settings)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,3b00-1a2ac217fe1-2-2,0,1] [PairIPFix] App with package name com.android.settings does not have Pairip protection, or protection is not recognized, exiting.
+[ 2026-12-25T07:37:13.305    10095: 17361: 17361 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,43d1-1a2ac21e959-2-1,0,1] [PairIPFix] Module loaded for package: com.pinger.textfree
+[ 2026-12-25T07:37:13.310    10095: 17361: 17361 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,43d1-1a2ac21e959-2-2,0,1] [PairIPFix] SignatureBypass applied successfully
+[ 2026-12-25T07:37:13.314    10095: 17361: 17361 I/LSPosedFramework ] (com.pinger.textfree)[io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix,XposedBridge,43d1-1a2ac21e959-2-3,0,1] [PairIPFix] LicenseClientBypass applied successfully
+[ 2026-12-25T07:37:13.320    10095: 17361: 17361 I/LSPosedFramework ] (com.p  @529s
+  lspdverb: at android.os.Handler.handleCallback(Handler.java:942)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+[ 2026-12-25T07:38:04.543    10078: 18307: 18307 E/AndroidRuntime  ] FATAL EXCEPTION: main
+Process: com.google.android.setupwizard, PID: 18307
+java.lang.SecurityException: WifiService: Permission denied
+	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+	at android.os.Parcel.createException(Parcel.java:2995)
+	at android.os.Parcel.readException(Parcel.java:2978)
+	at android.os.Parcel.readException(Parcel.java:2920)
+	at android.net.wifi.IWifiManager$Stub$Proxy.getCurrentNetwork(IWifiManager.java:3599)
+	at android.net.wifi.WifiManager.getCurrentNetwork(WifiManager.java:6967)
+	at com.android.settingslib.compat.WifiManagerImpl.getCurrentNetwork(PG:1)
+	at ws.a(PG:1)
+	at com.android.settingslib.wifi.WifiTracker.c(PG:3)
+	at bua.f(PG:1)
+	at blh.run(PG:21)
+	at android.os.Handler.handleCallback(Handler.java:942)
+	at android.os.Handler.dispatchMessage(Handler.java:99)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7918)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+Caused by: android.os.RemoteException: Remote stack trace:
+	at com.android.server.wifi.WifiServic  @529s
