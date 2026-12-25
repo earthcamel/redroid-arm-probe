@@ -305,3 +305,9 @@ Do not build apps or unattended integrations against it.  @311s
 === 86b.9 pairipfix enable ===  @311s
   ppkg: package:io.github.ahmedmani.io.github.ahmedmani.pairipfixio.github.ahmedmani.pairipfix  @311s
   mlist: developer commands are only allowed from an ADB root shell  @311s
+  men: developer commands are only allowed from an ADB root shell  @311s
+  sad: developer commands are only allowed from an ADB root shell  @311s
+  slist: developer commands are only allowed from an ADB root shell  @312s
+  am: Starting: Intent { cmp=com.pinger.textfree/.call.activities.TFSplash }
+Error type 3
+Error: Activity class {com.pinger.textfree/com.pinger.textfree.call.activities.TFSplash} does not exist.  @314s
