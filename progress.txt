@@ -488,3 +488,12 @@ Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
   d5_top: topResumedActivity=ActivityRecord{bfa7b0c u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity} t33}  @502s
   d5_log:   @502s
   e6_btn: tap None  @504s
+  e6_lc_n: total=140 keep=13  @512s
+  e6_lc000: 12-25 01:26:56.403 E/StorageManager(15352): Failed to set extended attributes for /storage/emulated/0/ui_z15d6.xml to set project id.: Operation not supported on transport endpoint // 12-25 01:26:56.403 W/MediaProvider(15352): Failed to update quota type for /storage/emulated/0/ui_z15d6.xml // 12-25 01:26:56.403 W/MediaProvider(15352): java.io.IOException: Failed to update quota type for /storage/emulated/0/ui_z15d6.xml // 12-25 01:26:56.403 W/MediaProvider(15352): 	at <long68>(StorageManager.java:2618) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at <long72>(MediaProvider.java:716) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at <long48>$onFileCreatedForFuse$17(MediaProvider.java:1723) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at <long42>$r8$lambda$RwX1jyw0H1CYPm6NAX9_DxGu3Co(Unknown Source:0) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at <long41>$$ExternalSyntheticLambda7.run(Unknown Source:4) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at android.os.Handler.handleCallback(Handler.java:942) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at android.os.Handler.dispatchMessage(Handler.java:99) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at android.os.Looper.loopOnce(Looper.java:201) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at android.os.Looper.loop(Looper.java:288) // 12-25 01:26:56.403 W/MediaProvider(15352): 	at android.os.HandlerThread.run(HandlerThread.java:67)  @512s
+  e6_texts: Sign in - Google Accounts | Google | Sign in | Use your Google Account. The account will be added to this device and available to other Google apps. | &#10; | Learn more about using your account | Forgot email? | Create account | NEXT  @514s
+  e6_top: topResumedActivity=ActivityRecord{bfa7b0c u0 com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity} t33}  @514s
+  e6_ls:   @514s
+  e6_prefs_keys: parse_err:no element found: line 1, column 0,   @514s
+  e6_ver: versionCode=260183 minSdk=32 targetSdk=37
+    versionName=13.33
+      firstInstallTime=2026-12-25 01:20:08  @514s
